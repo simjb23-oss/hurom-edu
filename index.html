@@ -169,7 +169,7 @@ header{background:#fff;backdrop-filter:none;border-bottom:1px solid #1a1a1a}
 #topbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;pointer-events:none;overflow:hidden}
 #topbar i{display:block;height:100%;width:40%;background:var(--g);animation:load .5s ease-out}
 #sbar{position:fixed;left:0;top:0;height:2px;background:var(--ink);z-index:79;width:0;transition:width .1s linear}
-header{transition:box-shadow .25s}header.sc{box-shadow:0 1px 0 #1a1a1a,0 6px 18px rgba(0,0,0,.06)}
+header{transition:box-shadow .25s}header.hsc{box-shadow:0 1px 0 #1a1a1a,0 6px 18px rgba(0,0,0,.06)}
 .gnb a{position:relative;transition:color .2s}.gnb a:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .gnb a:hover,.gnb a[aria-current]{box-shadow:none!important}.gnb a:hover:after,.gnb a[aria-current]:after{transform:scaleX(1)}
 main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
@@ -509,7 +509,7 @@ function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 
 (function(){const tb=document.createElement('div');tb.id='topbar';document.body.appendChild(tb);
  const sb=document.createElement('div');sb.id='sbar';document.body.appendChild(sb);
  const hd=document.querySelector('header');
- addEventListener('scroll',()=>{const h=document.documentElement;sb.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';hd&&hd.classList.toggle('sc',h.scrollTop>4)},{passive:true});
+ addEventListener('scroll',()=>{const h=document.documentElement;sb.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';hd&&hd.classList.toggle('hsc',h.scrollTop>4)},{passive:true});
  const R=route;let first=true;
  window.route=function(){const run=()=>{R();stagger()};
   tb.innerHTML='<i></i>';
