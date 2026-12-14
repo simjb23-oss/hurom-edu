@@ -312,7 +312,7 @@ const META={
  creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
  m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생 과장'},
  m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
-let PF='all';const PFS=[['all','전체'],['free','무료'],['paid','유료']];
+let PF='all';const PFS=[['all','모든 가격'],['free','무료'],['paid','유료']];
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
 const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};
 const tut=s=>TUT.find(t=>t.id==meta(s).t);
@@ -475,9 +475,9 @@ function guard(sid){const s=S.find(x=>x.id==sid),v=document.getElementById('v');
  const stop=()=>{if(v.currentTime<PREVIEW_SEC)return;v.pause();v.currentTime=PREVIEW_SEC;if(box.querySelector('.pvo'))return;
   const o=document.createElement('div');o.className='pvo';o.innerHTML=`<div><div style="font-size:34px">🔒</div><h3>유료 강좌입니다 · ${won(biz(s).price)}</h3><p>앞 ${PREVIEW_SEC}초 미리보기가 끝났어요. 결제는 준비 중입니다.</p><a class="btn p" href="#c/${s.id}">강좌로 돌아가기</a></div>`;box.append(o)};
  v.addEventListener('timeupdate',stop);v.addEventListener('seeking',stop)}
-function priceTags(s){const b=biz(s);return (b.price?`<span class="paid">유료 ${won(b.price)}</span>`:'<span class="free">무료</span>')+(b.gov?'<span class="gov">정부지원</span>':'')}
+function priceTags(s){const b=biz(s);return (b.price?`<span class="paid">유료 ${won(b.price)}(안)</span>`:'<span class="free">무료</span>')+(b.gov?'<span class="gov">정부지원(안)</span>':'')}
 function bizBanner(s){const b=biz(s);if(!b.price&&!b.gov)return '';
- return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}</b> — 강의마다 앞 30초는 무료 미리보기입니다. 시범 운영 기간에는 회사 계정으로 로그인하면 끝까지 열립니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
+ return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}(안)</b> — 강의마다 앞 30초는 무료 미리보기입니다. 시범 운영 기간에는 회사 계정으로 로그인하면 끝까지 열립니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
 const GOV_PASS=(pr,sc)=>pr>=80&&sc>=60;
 function govRows(){return S.filter(s=>biz(s).gov).map(s=>{const secs=s.items.reduce((a,i)=>a+((P[key(s,i.n)]||{}).t||0),0);
  const qs=s.items.filter(i=>window.QZK&&QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),sc=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):0;
