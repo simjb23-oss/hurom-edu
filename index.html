@@ -232,6 +232,8 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .reel .ac{position:absolute;right:12px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:2}.reel .ac button{width:46px;height:46px;border-radius:50%;border:0;background:#0005;color:#fff;font-size:20px}
 .reel .ft{position:absolute;left:16px;bottom:18px;right:70px;font-size:13px;opacity:.85}
 .ns .step::before,.ns .step::after{content:none!important;display:none!important}
+/* v25: 스크롤해도 내용이 늘 보이게 — 숨겼다 나타나는 효과 끔 */
+.rv,.rv.in,.card,.grid>*,.cur>*,.pl>*,.mine>*,.road>*,.tg>*{opacity:1!important;transform:none!important;animation:none!important}
 </style>
 </head>
 <body>
@@ -295,7 +297,7 @@ function card(s){
  <h3>${esc(fix(s.name))}</h3><div class="meta">${t?`${t.name} ${t.role}`:'AI 에듀랩'} · ${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강`}</div>
  <div class="tags"><span class="free">무료</span><span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
 
-function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','숏강의'],['road','road','로드맵'],['tutors','tutors','강사진'],['join','join','함께 만들기'],['me','me','내 학습']].map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
+function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','숏강의'],['road','road','로드맵'],['tutors','tutors','강사진'],['join','join','함께 만들기'],['me','me','내 학습']].concat(isAdmin()?[['admin','admin','관리']]:[]).map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
  const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a><button class="btn" onclick="logout()" style="margin-left:8px">로그아웃</button>`:`<button class="btn" id="login">이름 넣기</button>`;
  const b=$('#login');if(b)b.onclick=()=>{const n=prompt('이름을 적어 주세요 (수료증·진도에 쓰여요)','');if(n){localStorage.edu_name=n.trim();route()}}}
 
@@ -313,8 +315,9 @@ function home(){
  app.innerHTML=hero+`<div class="wrap">
  <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div>
  ${cont}
+ ${introSec()}
  <section class="sec"><div class="sh"><h2>${CAT=='all'?'전체 강좌':CATS.find(c=>c[0]==CAT)[1]}</h2><span class="sub">${list.length}개 강좌</span></div><div class="grid">${list.map(card).join('')}</div></section>
- ${srow()}${ad(0)}<section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
+ ${srow()}${trendSec()}${ad(0)}<section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
  <section class="sec rv"><div class="sh"><h2>강사진</h2><span class="sub">모두 AI로 만든 가상 강사입니다</span><a href="#tutors">모두 보기 →</a></div>${tgrid(TUT.slice(0,6))}</section></div>
  <div class="band rv"><div class="wrap"><div><b data-n="${S.length}">0</b><span>강좌</span></div><div><b data-n="${all}">0</b><span>강의</span></div><div><b data-n="${Math.round(min/60)}">0</b><span>분 분량</span></div><div><b data-n="${S.reduce((a,s)=>a+done(s),0)}">0</b><span>내가 들은 강의</span></div></div></div>`;
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
@@ -374,7 +377,7 @@ function room(sid,n){
 
 function mine(){
  const L=S.filter(s=>s.items.some(i=>P[key(s,i.n)]));
- app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>내 학습</h2><span class="sub">${esc(localStorage.edu_name||'이름을 넣으면 수료증에 쓰여요')} · <a href="javascript:void 0" onclick="const n=prompt('수료증에 쓸 이름',localStorage.edu_name||'');if(n&&n.trim()){localStorage.edu_name=n.trim();route()}">이름 고치기</a> · <a href="javascript:void 0" onclick="wipeMe()">내 기록 지우기</a></span></div>
+ app.innerHTML=`<div class="wrap">${badges()}<section class="sec"><div class="sh"><h2>내 학습</h2><span class="sub">${esc(localStorage.edu_name||'이름을 넣으면 수료증에 쓰여요')} · <a href="javascript:void 0" onclick="const n=prompt('수료증에 쓸 이름',localStorage.edu_name||'');if(n&&n.trim()){localStorage.edu_name=n.trim();route()}">이름 고치기</a> · <a href="javascript:void 0" onclick="wipeMe()">내 기록 지우기</a></span></div>
  <p class="note" style="margin:-6px 0 14px">${localStorage.edu_owner&&localStorage.edu_owner!=='guest'?'학습 기록을 위해 이메일과 이름만 저장합니다. 전화번호 · 회사 · 생일 · 주소 · 사진은 받지 않아요.':'둘러보기 중이에요. 로그인하지 않으면 기록이 남지 않아요.'}</p>
  ${L.length?`<div class="mine">${L.map(s=>`<div class="mi">${thumb(s,1)}<div><b>${esc(fix(s.name))}</b><div class="bar" style="margin:10px 0 6px"><i style="width:${pct(s)}%"></i></div><div class="meta">${done(s)}/${s.items.length}강 · ${pct(s)}%${qN(s)?` · 퀴즈 ${qN(s)-qLeft(s)}/${qN(s)} · 실습 ${prN(s)}개`:''}</div></div><div style="display:flex;gap:8px">${certOK(s)?`<button class="btn" data-cert="${s.id}">🎓 수료증</button>`:pct(s)==100?`<span class="note">퀴즈 ${qLeft(s)}개 남음</span>`:''}<a class="btn p" href="#c/${s.id}">이어 학습</a></div></div>`).join('')}</div>`:`<div class="empty">아직 들은 강의가 없어요.<br><br><a class="btn p" href="#">강좌 둘러보기</a></div>`}</section></div>`;
  document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>cert(S.find(x=>x.id==b.dataset.cert)));
@@ -384,14 +387,51 @@ function cert(s){let n=localStorage.edu_name||prompt('수료증에 넣을 이름
  const qs=s.items.filter(i=>QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),avg=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):null;
  const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증 ${no}</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;min-height:96vh;margin:0;background:#f4f4f2"><div style="width:820px;background:#fff;padding:56px 64px;border:1px solid #1f5c3a;outline:6px solid #fff;box-shadow:0 0 0 7px #1f5c3a;text-align:center"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>제 ${no} 호</span><span>AI EDU LAB</span></div><h1 style="font-size:46px;letter-spacing:.4em;margin:36px 0 8px">수료증</h1><div style="color:#1f5c3a;letter-spacing:.3em;font-size:13px">CERTIFICATE OF COMPLETION</div><p style="font-size:28px;font-weight:800;margin:40px 0 6px">${esc(n)}</p><p style="font-size:18px;line-height:1.9;margin:24px 0">위 사람은 AI 에듀랩 「${esc(fix(s.name))}」 과정 ${s.items.length}${isDoc(s)?'개 교안':'강'}을 모두 마치고<br>${avg!=null?`확인 퀴즈(평균 ${avg}점)를 통과하였기에`:'과정을 수료하였기에'} 이 증서를 드립니다.</p><table style="margin:10px auto;font-size:14px;color:#444;border-collapse:collapse">${avg!=null?`<tr><td style="padding:4px 14px">퀴즈 평균</td><td>${avg}점</td></tr><tr><td style="padding:4px 14px">실습 과제</td><td>${prN(s)} / ${qN(s)}개 제출</td></tr>`:''}<tr><td style="padding:4px 14px">난이도</td><td>${meta(s).lv}</td></tr></table><p style="margin-top:40px;font-size:16px">${new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}</p><p style="font-size:22px;font-weight:800;margin:8px 0 0">AI 에듀랩</p><p style="font-size:13px;color:#666;margin:4px 0 0">운영 · 주식회사 휴롬 AX팀</p><p style="font-size:12px;color:#888;margin-top:30px">이 수료증은 AI 에듀랩 학습 기록을 바탕으로 발급되었습니다.</p></div><script>setTimeout(print,300)<\/script>`)}
 function tutors(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>강사진</h2><span class="sub">강의 중 ${TUT.filter(t=>t.on).length}명 · 대기 중 ${TUT.filter(t=>!t.on).length}명 · 모두 AI로 만든 가상 강사입니다</span></div>${tgrid(TUT)}</section></div>`}
-function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section><section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
+/* v25 기획서 반영: 목적 · 두 갈래 · 배지 · 직무 로드맵 · 트렌드 · 협업처 · 관리자 */
+const ADMINS={'simjb23@hurom.com':'심준보','msg@hurom.com':'민선경'};
+const isAdmin=()=>!!ADMINS[(localStorage.edu_owner||'').toLowerCase()];
+const TRACKS=[{k:'ai',h:'AI 기초 · 콘텐츠 크리에이터 트랙',p:'AI랑 친해지기부터 광고 · 영상 · 마케팅 콘텐츠를 AI로 직접 만드는 실무까지',ids:['native','creator'],own:'심준보'},
+ {k:'m365',h:'M365 업무 활용 트랙',p:'OneDrive · Copilot · Word · Excel — 매일 쓰는 업무 도구를 AI와 함께',ids:['m365','m365doc'],own:'민선경'}];
+function introSec(){return `<section class="sec rv"><div class="sh"><h2>AI 에듀랩은</h2><span class="sub">바깥 누구나 듣는 실무 AI 교육 · 에이전트가 만들고 사람 둘이 운영</span></div>
+<div class="road ns"><div class="step"><h4>① 누구나 듣는 실무 AI</h4><p>회사 안에 머물지 않고, 회사 밖 사람도 듣는 실무 AI 교육을 만듭니다.</p></div>
+<div class="step"><h4>② 에이전트가 만들고 운영</h4><p>강의 PPT → 영상 · 숏강의 → 올리기 → 퀴즈 · 수료 관리까지 AI 에이전트가 하고, 사람 둘이 정하고 확인합니다.</p></div>
+<div class="step"><h4>③ 작게 먼저</h4><p>두 갈래 과정으로 먼저 시험 운영하고, 퀴즈 · 수료 · 후기 결과를 보고 넓힙니다.</p></div></div>
+<div class="road ns" style="margin-top:14px">${TRACKS.map(t=>`<div class="step"><h4>${t.h}</h4><p>${t.p}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${t.ids.map(id=>{const s=S.find(x=>x.id==id);return s?`<a class="btn" href="#c/${id}">${esc(fix(s.name))} · ${s.items.length}강</a>`:''}).join('')}</div></div>`).join('')}</div></section>`}
+/* 배지 3단계 */
+function badges(){const C=JSON.parse(localStorage.edu_cert||'{}'),n=Object.keys(C).length;let pr=0;S.forEach(s=>s.items.forEach(i=>{const p=P[key(s,i.n)];if(p&&p.pr)pr++}));
+ const B=[['🌱','AI 입문','강좌 1개 수료',n>=1],['🔧','AI 실무','강좌 2개 수료 + 실습 5개',n>=2&&pr>=5],['🏅','AI 리더','강좌 3개 수료 + 실습 10개',n>=3&&pr>=10]];
+ return `<section class="sec"><div class="sh"><h2>내 배지</h2><span class="sub">수료 ${n}개 · 실습 ${pr}개</span></div><div class="road ns">${B.map(([i,t,d,ok])=>`<div class="step" style="${ok?'':'opacity:.45'}"><h4>${i} ${t}</h4><p>${d}</p><div class="note" style="margin-top:8px">${ok?'● 받음':'아직'}</div></div>`).join('')}</div></section>`}
+/* 직무별 로드맵 */
+const JOBS=[['영업','native','m365','creator','고객 메일 · 제안서 · 회의록을 AI로'],['마케팅','native','creator','m365','광고 문구 · 숏폼 · 상세페이지를 AI로'],['R&D','native','m365','creator','자료 조사 · 실험 기록 · 문서 정리를 AI로'],['생산 · 품질','native','m365','creator','작업 표준 · 불량 보고 · 데이터 정리를 AI로'],['경영지원','m365','native','creator','엑셀 · 보고서 · 결재 문서를 AI로']];
+function jobRoad(){const nm=id=>{const s=S.find(x=>x.id==id);return s?`<a href="#c/${id}">${esc(fix(s.name))}</a>`:''};
+ return `<section class="sec"><div class="sh"><h2>직무별 로드맵</h2><span class="sub">입문 → 실무 → 심화</span></div><div class="road ns">${JOBS.map(([j,a,b,c,d])=>`<div class="step"><h4>${j}</h4><p>${d}</p><div class="note" style="margin-top:10px;line-height:1.9">① ${nm(a)}<br>② ${nm(b)}<br>③ ${nm(c)}</div></div>`).join('')}</div></section>`}
+/* 최신 트렌드 */
+const TREND=[['AI 에이전트','on'],['MCP','on'],['바이브 코딩','on'],['Copilot 프롬프트','on'],['AI 사기 구별','on'],['AI 숏폼 영상','on'],['AI 회의록','on'],['Copilot 새 기능',''],['AI 이미지 · 영상 생성',''],['AI 보안 · 개인정보',''],['데이터 분석 AI','']];
+function trendSec(){return `<section class="sec rv"><div class="sh"><h2>최신 AI 트렌드</h2><span class="sub">트렌드를 내 업무로 다시 만든 1분 강의 · 매주 2편</span><a href="#short">숏강의 보기 →</a></div><div class="chips">${TREND.map(([t,o])=>o?`<a class="chip" href="#short">${t}</a>`:`<span class="chip" style="opacity:.5">${t} · 준비 중</span>`).join('')}</div></section>`}
+/* 협업처 */
+function partnerSec(){const R=[['온라인 교육 플랫폼','「현업 AI」 과정 공동 개설 · 입점'],['기업교육 업체','협력사 · 대리점 교육 위탁 · 공동 운영'],['현업 강사 · 크리에이터','숏강의 · 특강 출연, 공동 제작'],['Microsoft · AI 도구 회사','공식 교안 · 세미나'],['대학 · 지역 기관','중소기업 대상 공개 과정, 산학 협력'],['직업능력개발 지원','교육비 환급 · 훈련 과정 인정']];
+ return `<section class="sec"><div class="sh"><h2>함께하고 싶은 곳</h2><span class="sub">교육업체 · 강사 · 기관</span></div><div class="road ns">${R.map(([a,b])=>`<div class="step"><h4>${a}</h4><p>${b}</p></div>`).join('')}</div></section>`}
+/* 관리자(마스터) */
+const PLAN=[['① 기본기','퀴즈 3문항 · 실습 과제(강마다)',1],['① 기본기','수료증 · 후기',1],['① 기본기','로그인별 학습 기록 · 개인정보 최소화',1],['① 기본기','학습 기록 서버 저장(어느 기기에서나)',0],['① 기본기','과정 4 → 8개',0],['② 인정','배지 3단계',1],['② 인정','직무별 로드맵 5개',1],['② 인정','팀별 수료율 · 전체 학습자 현황',0],['③ 협업','함께 만들기(강사 · 제휴 · 제안)',1],['③ 협업','외부 강사 2~3명 시범',0],['④ 광고','광고 자리(자체 안내)',1],['④ 광고','애드센스(공개판 · 도메인 · 개인정보처리방침)',0],['⑤ 숏강의','1분 숏강의 8편',1],['⑤ 숏강의','매주 2편 추가',0],['⑥ 트렌드','트렌드 → 우리 업무로 7개',1],['⑥ 트렌드','준비 중 4개(Copilot 새 기능 등)',0],['공개','구글 로그인(OAuth 키)',0]];
+function adminPage(){if(!isAdmin()){app.innerHTML='<div class="wrap"><div class="empty">관리자만 볼 수 있어요.</div></div>';return}
+ const nQ=S.reduce((a,s)=>a+s.items.filter(i=>window.QZK&&QZK(i.title)).length,0),nSh=(window.SHORTS||[]).length,dn=PLAN.filter(x=>x[2]).length;
+ const G=f=>`${REPO}/edit/main/${f}`;
+ app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>관리(마스터)</h2><span class="sub">${esc(ADMINS[localStorage.edu_owner])} 님 · 관리자: ${Object.values(ADMINS).join(' · ')}</span></div>
+ <div class="band" style="position:static;margin:0 0 18px"><div class="wrap"><div><b>${S.length}</b><span>강좌</span></div><div><b>${S.reduce((a,s)=>a+s.items.length,0)}</b><span>강의</span></div><div><b>${nQ}</b><span>퀴즈 붙은 강의</span></div><div><b>${nSh}</b><span>숏강의</span></div><div><b>${dn}/${PLAN.length}</b><span>기획서 반영</span></div></div></div></section>
+ <section class="sec"><div class="sh"><h2>기획서 반영 현황</h2></div><table style="width:100%;border-collapse:collapse;font-size:14px">${PLAN.map(([g,t,d])=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:9px 6px;color:#5b6470;width:110px">${g}</td><td style="padding:9px 6px">${t}</td><td style="padding:9px 6px;width:90px">${d?'✅ 반영':'⏳ 다음'}</td></tr>`).join('')}</table></section>
+ <section class="sec"><div class="sh"><h2>트랙 · 담당</h2></div><table style="width:100%;border-collapse:collapse;font-size:14px">${TRACKS.map(t=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:9px 6px"><b>${t.h}</b></td><td style="padding:9px 6px">담당 ${t.own}</td><td style="padding:9px 6px">${t.ids.map(id=>{const s=S.find(x=>x.id==id);return s?`${esc(fix(s.name))} ${s.items.length}강`:''}).join(' · ')}</td></tr>`).join('')}</table></section>
+ <section class="sec"><div class="sh"><h2>콘텐츠 고치기</h2><span class="sub">GitHub에서 바로 고치면 1~2분 뒤 사이트에 반영됩니다(저장소 권한 필요)</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">
+ <a class="btn" target="_blank" rel="noopener" href="${G('data.js')}">강좌 · 강의 목록</a><a class="btn" target="_blank" rel="noopener" href="${G('quiz.js')}">퀴즈 · 실습</a><a class="btn" target="_blank" rel="noopener" href="${G('shorts.js')}">숏강의</a><a class="btn" target="_blank" rel="noopener" href="${REPO}/issues">제안 게시판</a></div>
+ <p class="note" style="margin-top:12px">쉬운 길: 바꿀 내용을 TeamHub 「휴롬 에듀」 방에 말씀하시면 에이전트가 고쳐 올립니다. 전체 학습자 기록 보기는 기록 서버를 붙인 뒤 열립니다.</p></section></div>`}
+
+function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section>${jobRoad()}<section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
 function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
  app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>「${esc(q)}」 찾은 강의</h2><span class="sub">${R.length}개</span></div>${R.length?`<div class="grid">${R.map(([s,i])=>`<a class="card" href="#${key(s,i.n)}">${thumb(s,i.n,i.dur?`<span class="dur">${mm(i.dur)}</span>`:'')}<h3>${esc(fix(i.title))}</h3><div class="meta">${esc(fix(s.name))} · ${pad(i.n)}강</div></a>`).join('')}</div>`:'<div class="empty">찾은 강의가 없어요. 다른 낱말로 찾아보세요.</div>'}</section></div>`;
  document.querySelectorAll('.card').forEach(c=>c.classList.add('in'))}
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
 function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
- if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='short'||h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
+ if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='short'||h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
  else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b)}else home();
  nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0);if(cur!='short')clearTimeout(RT)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
@@ -461,7 +501,7 @@ const FREE=[['Microsoft Learn','M365 · Copilot · Azure 공식 무료 강의','
 function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 쓴 경험을 3분 영상이나 슬라이드 숏강의로 나눠 주세요. 학생 · 직장인 · 프리랜서 누구나 됩니다.','강사 참여'],['🤝','교육 제휴','학교 · 동아리 · 기관 · 회사가 함께 과정을 만들거나 서로의 무료 강의를 연결합니다.','교육 제휴'],['✍️','숏강의 · 퀴즈 제안','최신 AI 소식, 틀린 내용, 더 좋은 퀴즈 문항을 알려 주세요. 반영되면 이름을 올려 드립니다.','콘텐츠 제안'],['🛠','사이트 같이 만들기','이 사이트 코드는 공개돼 있습니다. 화면 · 기능 개선을 직접 제안하거나 고쳐 주셔도 됩니다.','사이트 개선']];
  app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>함께 만들기</h2><span class="sub">누구나 무료로 참여합니다 · 비용 없음</span></div>
  <div class="road ns">${W.map(([i,t,d,k])=>`<div class="step"><h4>${i} ${t}</h4><p>${d}</p><a class="btn p" style="margin-top:14px" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent('['+k+'] ')}&body=${encodeURIComponent('이름(또는 단체):\n연락 방법:\n하고 싶은 것:\n')}">제안하기 ↗</a></div>`).join('')}</div>
- <p class="note" style="margin-top:14px">제안은 GitHub 무료 게시판(이슈)으로 받습니다. GitHub 계정만 있으면 되고, 올린 글은 누구나 볼 수 있으니 연락처는 메일 대신 링크 등으로 적어 주세요.</p></section>
+ <p class="note" style="margin-top:14px">제안은 GitHub 무료 게시판(이슈)으로 받습니다. GitHub 계정만 있으면 되고, 올린 글은 누구나 볼 수 있으니 연락처는 메일 대신 링크 등으로 적어 주세요.</p></section>${partnerSec()}
  <section class="sec"><div class="sh"><h2>무료로 더 배우기</h2><span class="sub">믿을 만한 바깥 무료 강의</span></div><div class="road ns">${FREE.map(([t,d,u])=>`<a class="step" href="${u}" target="_blank" rel="noopener"><h4>${t} ↗</h4><p>${d}</p></a>`).join('')}</div></section>
  <section class="sec"><div class="sh"><h2>참여해 주신 분</h2></div><div class="empty">첫 참여자를 기다리고 있어요.</div></section></div>`}
 
