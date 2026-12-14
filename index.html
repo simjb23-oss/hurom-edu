@@ -43,6 +43,8 @@ nav a:hover{background:var(--soft);color:var(--ink)}nav a[aria-current]{backgrou
 .sp{flex:1}
 .kbtn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--solid);border-radius:999px;padding:7px 10px 7px 16px;color:var(--sub);min-width:240px}
 .kbtn kbd{margin-left:auto;font:600 11px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.lg{border:0;border-radius:999px;padding:9px 18px;font-weight:700;background:var(--g2);color:#fff;white-space:nowrap}.lg.on{background:var(--soft);color:var(--ink);display:flex;gap:8px;align-items:center}.lg .av{width:24px;height:24px;border-radius:50%;background:var(--g2);color:#fff;display:grid;place-items:center;font-size:12px}
+.lf{padding:28px;display:grid;gap:12px}.lf h3{font-size:22px}.lf input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}.lf .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--solid);display:grid;place-items:center}
 main{max-width:1240px;margin:auto;padding:28px max(20px,env(safe-area-inset-left)) 80px;view-transition-name:main}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:28px 20px;text-align:center}
@@ -50,16 +52,16 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:
 }
 @layer comp{
 /* 히어로 */
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,6vw,64px);color:#fff;isolation:isolate;
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,3.2vw,36px) clamp(22px,4vw,44px);color:#fff;isolation:isolate;
  background:radial-gradient(1200px 400px at 0% 0%,#a6d65a55,transparent),linear-gradient(135deg,#1e3a0c,#3d6d10 55%,#6aae1f)}
 .hero::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from var(--a),transparent 0 70%,#ffffff22 80%,transparent 90%);animation:spin 14s linear infinite}
 @keyframes spin{to{--a:360deg}}
 .hero .eb{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;background:#ffffff1f;border:1px solid #ffffff33;padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.15;margin:18px 0 12px;font-weight:800}
-.hero p{max-width:560px;opacity:.88;font-size:17px;margin:0 0 26px}
+.hero h1{font-size:clamp(24px,3.2vw,36px);line-height:1.2;margin:12px 0 8px;font-weight:800}
+.hero p{max-width:560px;opacity:.88;font-size:15px;margin:0 0 18px}
 .hero .row{display:flex;gap:10px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(16px,4vw,48px);margin-top:36px;justify-content:start}
-.stats b{font-size:clamp(24px,3vw,32px);display:block;font-variant-numeric:tabular-nums}.stats span{opacity:.75;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(16px,3vw,36px);margin-top:20px;justify-content:start}
+.stats b{font-size:clamp(20px,2.2vw,24px);display:block;font-variant-numeric:tabular-nums}.stats span{opacity:.75;font-size:13px}
 @media (max-width:600px){.stats{grid-template-columns:repeat(2,auto)}}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--g2);color:#fff;transition:transform .15s,background .2s}
 .btn:hover{transform:translateY(-1px);background:var(--g)}.btn:active{transform:scale(.97)}
@@ -162,7 +164,7 @@ canvas{width:100%;border-radius:12px;border:1px solid var(--line)}
 @keyframes fl1{to{transform:translate(-90px,70px) scale(1.25)}}@keyframes fl2{to{transform:translate(110px,-60px) scale(.85)}}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(6px);animation:chin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*35ms + 150ms)}
 @keyframes chin{to{opacity:1;transform:none;filter:none}}
-.hero .orb{position:absolute;right:clamp(20px,6vw,80px);top:50%;width:clamp(160px,22vw,280px);aspect-ratio:1;translate:0 -50%;z-index:-1}
+.hero .orb{position:absolute;right:clamp(20px,6vw,80px);top:50%;width:clamp(120px,15vw,190px);aspect-ratio:1;translate:0 -50%;z-index:-1}
 .hero .orb svg{width:100%;height:100%;animation:spin2 30s linear infinite}@keyframes spin2{to{rotate:360deg}}
 .hero .orb .dot{transform-origin:50% 50%;animation:spin2 6s linear infinite}
 @media (max-width:860px){.hero .orb{opacity:.35}}
@@ -211,12 +213,17 @@ canvas{width:100%;border-radius:12px;border:1px solid var(--line)}
  <a class="logo" onclick="go('')"><i>H</i><span>휴롬 <b style="color:var(--g2)">에듀</b></span></a>
  <nav id="nav" aria-label="주 메뉴"></nav><div class="sp"></div>
  <button class="kbtn" onclick="openCP()" aria-label="검색 열기">⌕ <span>강의 찾기</span><kbd>Ctrl K</kbd></button>
+ <button class="lg" id="lgb" onclick="openLogin()">로그인</button>
  <button class="ib" onclick="theme()" aria-label="밝게·어둡게" id="thb">◐</button>
 </div></header>
 <main id="app"></main>
 <footer>휴롬 에듀 · 사내 시험판 · 강사는 모두 AI로 만든 가상 인물입니다 · <span class="kbd"><kbd>Ctrl K</kbd> 찾기 · <kbd>Space</kbd> 재생 · <kbd>←/→</kbd> 5초 · <kbd>N</kbd> 다음 강</span></footer>
 
 <dialog id="cp" class="cp" aria-label="강의 찾기"><input id="cpq" placeholder="강의 이름이나 낱말 (예: 프롬프트, Copilot)" autocomplete="off"><ul id="cpl" role="listbox"></ul></dialog>
+<dialog id="lgd"><form class="lf" method="dialog" onsubmit="doLogin(event)"><h3>휴롬 에듀 로그인</h3><p class="sub" style="margin:0">이름과 사번(또는 회사 메일)으로 들어오면 진도와 수료증이 내 이름으로 남습니다.</p>
+ <input id="lgn" placeholder="이름 (예: 홍길동)" required autocomplete="name"><input id="lgi" placeholder="사번 또는 회사 메일" required autocomplete="username">
+ <p class="sub" style="margin:0;font-size:12px">시험판: 기록은 이 기기 브라우저에만 저장됩니다.</p>
+ <div class="row2"><button type="button" class="btn gh" onclick="lgd.close()">닫기</button><button class="btn">로그인</button></div></form></dialog>
 <div id="cert" popover><h3 style="margin-bottom:12px">수료증</h3><canvas id="cv" width="1400" height="990"></canvas>
  <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="btn gh" popovertarget="cert" popovertargetaction="hide">닫기</button><button class="btn" onclick="dlCert()">PNG로 받기</button></div></div>
 
@@ -335,6 +342,12 @@ function cert(id){const s=S.find(x=>x.id==id);const nm=localStorage.edu_name||pr
  $('#cert').showPopover()}
 function dlCert(){const a=document.createElement('a');a.download='휴롬에듀_수료증.png';a.href=$('#cv').toDataURL('image/png');a.click()}
 
+/* 로그인(이 기기 저장) */
+const ME=()=>JSON.parse(localStorage.edu_me||'null');
+function drawLg(){const m=ME(),b=$('#lgb');if(m){b.className='lg on';b.innerHTML=`<span class="av">${m.name[0]}</span>${m.name} 님`}else{b.className='lg';b.textContent='로그인'}}
+function openLogin(){const m=ME();if(m){if(confirm(m.name+' 님, 로그아웃할까요?')){localStorage.removeItem('edu_me');drawLg();toast('로그아웃했어요')}return}$('#lgd').showModal()}
+function doLogin(e){e.preventDefault();const n=$('#lgn').value.trim(),i=$('#lgi').value.trim();if(!n||!i)return;localStorage.edu_me=JSON.stringify({name:n,id:i,at:Date.now()});localStorage.edu_name=n;$('#lgd').close();drawLg();toast(n+' 님, 반가워요!')}
+drawLg();
 /* 테마 */
 function theme(){const r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),nx=cur=='dark'?'light':'dark';
  const f=()=>{r.dataset.theme=nx;localStorage.edu_theme=nx};document.startViewTransition?document.startViewTransition(f):f()}
