@@ -46,7 +46,7 @@ nav a:hover{background:var(--soft);color:var(--ink)}nav a[aria-current]{backgrou
 .lg{border:0;border-radius:999px;padding:9px 18px;font-weight:700;background:var(--g2);color:#fff;white-space:nowrap}.lg.on{background:var(--soft);color:var(--ink);display:flex;gap:8px;align-items:center}.lg .av{width:24px;height:24px;border-radius:50%;background:var(--g2);color:#fff;display:grid;place-items:center;font-size:12px}
 .lf{padding:28px;display:grid;gap:12px}.lf h3{font-size:22px}.lf input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink)}.lf .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--solid);display:grid;place-items:center}
-main{max-width:1240px;margin:auto;padding:28px max(20px,env(safe-area-inset-left)) 80px;view-transition-name:main}
+main{max-width:1240px;margin:auto;padding:28px max(20px,env(safe-area-inset-left)) 80px}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:28px 20px;text-align:center}
 @media (max-width:760px){.kbtn{min-width:0}.kbtn span,.kbtn kbd{display:none}nav a{padding:8px 10px}.top{gap:12px}.logo span{display:none}}
 }
@@ -203,6 +203,41 @@ canvas{width:100%;border-radius:12px;border:1px solid var(--line)}
 }
 ::view-transition-old(main){animation:.18s ease-out both fadeo}::view-transition-new(main){animation:.28s ease-out both fadei}
 @keyframes fadeo{to{opacity:0;transform:translateY(-6px)}}@keyframes fadei{from{opacity:0;transform:translateY(8px)}}
+
+/* ── v17 더 많은 움직임 ── */
+#net{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.7}
+.cur-glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,color-mix(in oklab,var(--g3) 22%,transparent),transparent 65%);transition:opacity .3s;translate:var(--cx,-999px) var(--cy,-999px)}
+.cur-dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--g2);pointer-events:none;z-index:200;translate:var(--dx,-99px) var(--dy,-99px);transition:width .2s,height .2s,margin .2s,background .2s;mix-blend-mode:multiply}
+.cur-dot.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:color-mix(in oklab,var(--g3) 45%,transparent)}
+@media (pointer:coarse){.cur-glow,.cur-dot{display:none}}
+/* 무지개 테두리 돌기 */
+.card::before{content:"";position:absolute;inset:-2px;border-radius:calc(var(--r) + 2px);z-index:-1;background:conic-gradient(from var(--a),#a6d65a,#3fd0a0,#ffe27a,#6aae1f,#a6d65a);opacity:0;transition:opacity .3s;animation:spin 3s linear infinite}
+.card:hover::before{opacity:1}.cw{position:relative;z-index:0}
+/* 강사 카드 뒤집기 */
+.tut{perspective:900px;background:none;border:0;overflow:visible}
+.tut .in{position:relative;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.tut:hover .in{transform:rotateY(180deg)}
+.tut .fr,.tut .bk{backface-visibility:hidden;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--solid)}
+.tut .bk{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px;text-align:center;background:linear-gradient(160deg,var(--g2),#1e3a0c);color:#fff}
+.tut .bk img{width:74px;height:74px;border-radius:50%;border:3px solid #c9ff7a;filter:none!important;opacity:1!important}
+.tut .bk small{opacity:.8}
+/* 제목 글자 섞였다 풀리기 */
+.sh h2{display:inline-block}
+/* 원으로 퍼지는 장면 전환 */
+::view-transition-new(root){animation:circ .55s cubic-bezier(.6,0,.2,1)}::view-transition-old(root){animation:none}
+@keyframes circ{from{clip-path:circle(0 at var(--vx,50%) var(--vy,50%))}to{clip-path:circle(150% at var(--vx,50%) var(--vy,50%))}}
+/* 카드 안 그림 시차 */
+@supports (animation-timeline:view()){.card .th img{animation:tpar linear both;animation-timeline:view();scale:1.15}@keyframes tpar{from{translate:0 -6%}to{translate:0 6%}}}
+/* 단추 반짝 */
+.btn.w::after,.btn:not(.gh)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff70 50%,transparent 70%);translate:-120% 0;animation:swp 3.5s ease-in-out infinite}
+@keyframes swp{60%,100%{translate:120% 0}}
+/* 흔들리는 이모지·물결 손 */
+.wave{display:inline-block;transform-origin:70% 70%;animation:wv 2.4s ease-in-out infinite}@keyframes wv{0%,60%,100%{rotate:0}10%,30%{rotate:14deg}20%{rotate:-8deg}40%{rotate:-4deg}50%{rotate:10deg}}
+/* 위로 가기 */
+.totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:20px;z-index:40;opacity:0;scale:.6;transition:.3s;box-shadow:var(--sh)}
+.totop.on{opacity:1;scale:1}
+.totop svg{position:absolute;inset:-4px;width:56px;height:56px;rotate:-90deg}.totop circle{fill:none;stroke:var(--g);stroke-width:3;stroke-dasharray:163;stroke-dashoffset:calc(163 - 163 * var(--sp,0))}
+@media (prefers-reduced-motion:reduce){#net,.cur-glow,.cur-dot{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,::view-transition-group(*){animation:none!important;transition:none!important}}
 }
 </style>
@@ -254,9 +289,9 @@ function home(){
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
   if(it)cont=`<section class="sec rv"><div class="sh"><h2>이어서 보기</h2></div><a class="cont" href="#${l}">${thumb(s,n)}<div><div class="sub">${s.name}</div><div class="t">${label(s,it)}</div>${P[l].t&&it.dur?`<div class="bar" style="margin-top:8px;max-width:360px"><i style="width:${Math.min(100,P[l].t/it.dur*100)}%"></i></div>`:''}</div><span class="btn">▶ 이어 학습</span></a></section>`}
  const list=CAT=='all'?S:S.filter(s=>s.id==CAT);
- return `<section class="hero"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+ return `<section class="hero"><canvas id="net" aria-hidden="true"></canvas><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
  <div class="orb" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#ffffff40" stroke-dasharray="2 8"/><circle cx="100" cy="100" r="64" fill="none" stroke="#ffffff30"/><circle cx="100" cy="100" r="38" fill="#ffffff14" stroke="#ffffff55"/><g class="dot"><circle cx="100" cy="10" r="6" fill="#c9ff7a"/></g><g class="dot" style="animation-duration:9s;animation-direction:reverse"><circle cx="164" cy="100" r="4" fill="#fff"/></g><text x="100" y="108" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">AI</text></svg></div>
- <div class="wrap2"><span class="eb">✦ 휴롬 AI 네이티브 학습</span>
+ <div class="wrap2"><span class="eb"><span class="wave">👋</span> 휴롬 AI 네이티브 학습</span>
  <h1>${split('하루 3분,')}<br><span class="shine">${split('AI와 일하는 법을 배워요',9)}</span></h1><p>AI 입문부터 에이전트 · 바이브 코딩 · 마케팅 · M365까지. 짧은 영상과 교안으로 내 속도에 맞춰 배웁니다.</p>
  <div class="row"><a class="btn w" href="#${l||S[0].id+'/1'}">▶ ${l?'이어 학습하기':'첫 강 시작하기'}</a><button class="btn gh" onclick="openCP()">⌕ 강의 찾기</button></div>
  <div class="stats"><div><b data-n="${S.length}">0</b><span>강좌</span></div><div><b data-n="${all}">0</b><span>강의</span></div><div><b data-n="${mins}">0</b><span>분 분량</span></div><div><b data-n="${dn}">0</b><span>내가 들은 강의</span></div></div></div></section>
@@ -269,7 +304,8 @@ function home(){
 function card(s){/*vt*/const d=done(s),pct=Math.round(d/s.items.length*100);
  return `<div class="cw rv"><a class="card" href="#${s.id}" onclick="this.firstElementChild.style.viewTransitionName='th-${s.id}'">${thumb(s,1,s.kind=='doc'?'교안':'영상')}<div class="b"><div class="t">${s.name}</div><div class="d">${s.desc}</div>
  <div class="meta">${s.items.length}${unit(s)}${totm(s)?' · '+totm(s)+'분':''}${d?` · <b style="color:var(--g2)">${pct}%</b>`:''}</div>${d?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div></a></div>`}
-function tgrid(arr){return `<p class="note">휴롬 에듀 강사는 모두 AI로 만든 가상 인물입니다. 실제 직원이 아닙니다.</p><div class="tgrid">${arr.map(t=>`<div class="tut rv ${t.on?'':'wait'}"><span class="st ${t.on?'on':''}">${t.on?'강의 중':'대기 중'}</span><img loading="lazy" src="t/${t.id}.jpg" alt="${t.name}"><div class="b"><div class="nm">${t.name} <span class="rl">${t.role}</span></div><div class="rl">${t.on?t.what:'맡을 강의를 기다리는 중'}</div></div></div>`).join('')}</div>`}
+function tgrid(arr){return `<p class="note">휴롬 에듀 강사는 모두 AI로 만든 가상 인물입니다. 실제 직원이 아닙니다.</p><div class="tgrid">${arr.map(t=>`<div class="tut rv ${t.on?'':'wait'}"><div class="in"><div class="fr"><span class="st ${t.on?'on':''}">${t.on?'강의 중':'대기 중'}</span><img loading="lazy" src="t/${t.id}.jpg" alt="${t.name}"><div class="b"><div class="nm">${t.name} <span class="rl">${t.role}</span></div><div class="rl">${t.on?t.what:'맡을 강의를 기다리는 중'}</div></div></div>
+ <div class="bk"><img src="t/${t.id}.jpg" alt=""><b style="font-size:18px">${t.name} ${t.role.split(' ·')[0]}</b><small>${t.on?'지금 「'+t.what+'」 강의 중':'곧 새 강의로 찾아올게요'}</small><small>AI로 만든 가상 강사</small></div></div></div>`).join('')}</div>`}
 function tutors(){return `<div class="sh"><h2>강사진</h2><span class="sub">강의 중 ${TUT.filter(t=>t.on).length}명 · 대기 중 ${TUT.filter(t=>!t.on).length}명</span></div>${tgrid(TUT)}`}
 
 /* 강좌 상세 */
@@ -361,6 +397,29 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');document.querySelectorAll('.card[style*="--rx"]').forEach(x=>{if(x!=c)x.style.cssText=''});if(!c||matchMedia('(pointer:coarse)').matches)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.cssText=`--rx:${(.5-py)*7}deg;--ry:${(px-.5)*9}deg;--mx:${px*100}%;--my:${py*100}%`});
 /* 단추 물결 */
 addEventListener('pointerdown',e=>{const b=e.target.closest?.('.btn');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),650)});
+
+/* ── v17 움직임 스크립트 ── */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.body.insertAdjacentHTML('beforeend','<div class="cur-glow"></div><div class="cur-dot"></div><button class="totop" aria-label="맨 위로" onclick="scrollTo({top:0,behavior:\'smooth\'})"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/></svg>↑</button>');
+let pX=-999,pY=-999,dx=-99,dy=-99;
+addEventListener('pointermove',e=>{pX=e.clientX;pY=e.clientY;const big=e.target.closest?.('a,button,.card');$('.cur-dot').classList.toggle('big',!!big)
+ /* 자석 단추 */;document.querySelectorAll('.btn').forEach(b=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(pX-cx,pY-cy);b.style.translate=d<90&&!RM?`${(pX-cx)*.18}px ${(pY-cy)*.25}px`:''})},{passive:true});
+(function loop(){dx+=(pX-dx)*.25;dy+=(pY-dy)*.25;const r=document.documentElement.style;r.setProperty('--dx',dx+'px');r.setProperty('--dy',dy+'px');r.setProperty('--cx',pX+'px');r.setProperty('--cy',pY+'px');requestAnimationFrame(loop)})();
+addEventListener('scroll',()=>{const t=$('.totop'),p=scrollY/(document.documentElement.scrollHeight-innerHeight||1);t.classList.toggle('on',scrollY>500);t.style.setProperty('--sp',p.toFixed(3))},{passive:true});
+/* 원 전환 시작점 = 누른 곳 */
+addEventListener('click',e=>{document.documentElement.style.setProperty('--vx',e.clientX+'px');document.documentElement.style.setProperty('--vy',e.clientY+'px')},true);
+/* 히어로 AI 신경망 */
+let netRaf;function net(){cancelAnimationFrame(netRaf);const c=$('#net');if(!c||RM)return;const x=c.getContext('2d');let W,H;const fit=()=>{W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio};fit();
+ const N=Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5*devicePixelRatio,vy:(Math.random()-.5)*.5*devicePixelRatio}));
+ const step=()=>{if(!c.isConnected)return;x.clearRect(0,0,W,H);const r=c.getBoundingClientRect(),px=(pX-r.left)*devicePixelRatio,py=(pY-r.top)*devicePixelRatio;
+  for(const n of N){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;const d=Math.hypot(n.x-px,n.y-py);if(d<160*devicePixelRatio){n.x+=(n.x-px)/d*1.2;n.y+=(n.y-py)/d*1.2}}
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y),L=140*devicePixelRatio;if(d<L){x.strokeStyle=`rgba(220,255,170,${(1-d/L)*.45})`;x.lineWidth=devicePixelRatio;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  for(const n of N){x.fillStyle='#e6ffc4';x.beginPath();x.arc(n.x,n.y,2.2*devicePixelRatio,0,7);x.fill()}
+  netRaf=requestAnimationFrame(step)};step()}
+/* 제목 글자 섞였다 풀리기 */
+const GL='가나다라마바사아자차카타파하AIX#%&*';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||RM)return;io.unobserve(e.target);const el=e.target,t=el.dataset.t||(el.dataset.t=el.textContent);let f=0;const T=setInterval(()=>{el.textContent=[...t].map((ch,i)=>i<f/2||ch==' '?ch:GL[Math.random()*GL.length|0]).join('');if(++f>t.length*2){clearInterval(T);el.textContent=t}},28)}),{threshold:.6});
+function fx(){net();document.querySelectorAll('.sh h2').forEach(h=>io.observe(h))}
 function countUp(){document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 
 /* 길 찾기 + View Transitions */
@@ -370,7 +429,7 @@ function render(keep){const h=decodeURIComponent(location.hash.slice(1)),[a,b]=h
  $('#nav').innerHTML=[['home','','홈'],['my','my','내 학습'],['tutors','tutors','강사진']].map(([k,hh,n])=>`<a href="#${hh}" ${cur==k&&(!s||!h)?'aria-current="page"':''}>${n}</a>`).join('');
  $('#app').innerHTML=a=='my'?my():a=='tutors'?tutors():!s?home():b?lesson(s,b):course(s);
  document.title=(s?(b?label(s,s.items.find(x=>x.n==b)||{n:b,title:''})+' · ':s.name+' · '):'')+'휴롬 에듀';
- if(!keep)scrollTo({top:0,behavior:'instant'});countUp()}
+ if(!keep)scrollTo({top:0,behavior:'instant'});countUp();fx()}
 function route(keep){document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(()=>render(keep)):render(keep)}
 addEventListener('hashchange',()=>route());render();
 
