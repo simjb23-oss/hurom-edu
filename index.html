@@ -204,6 +204,35 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:900px){.gnb{display:none}.slide{grid-template-columns:1fr;padding-top:36px}.slide .pic{display:none}.cb .wrap,.cd,.room{grid-template-columns:1fr}.side{position:static;margin-top:20px}.pane{position:static;max-height:none}.cont,.mi{grid-template-columns:1fr}.road,.band .wrap{grid-template-columns:1fr 1fr}.srch{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header,footer,.noprint{display:none!important}}
+
+/* v21 퀴즈 · 실습 · 후기 · 광고 · 숏강의 */
+.lx{margin-top:20px;background:#17191e;border:1px solid #2a2d34;border-radius:6px;padding:18px 20px}
+.lt{display:flex;gap:6px;margin-bottom:14px}.lt button{height:36px;padding:0 16px;border-radius:999px;border:1px solid #3a3e47;background:transparent;color:#cbd5e1;font-weight:700}
+.lt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.qq{border:0;margin:0 0 14px;padding:0}.qq legend{font-weight:700;margin-bottom:8px;color:#f3f4f6}
+.qq label{display:flex;gap:8px;align-items:center;padding:8px 12px;margin:4px 0;border:1px solid #2f333b;border-radius:6px;cursor:pointer;color:#d1d5db}
+.qq label:hover{border-color:#4b5563}.qq label.ok{border-color:#22c55e;background:#22c55e1a}.qq label.no{border-color:#ef4444;background:#ef44441a}
+.qq .ex{font-size:13px;color:#9ca3af;margin-top:6px}
+.lx textarea{width:100%;min-height:110px;margin:10px 0;border:1px solid #2f333b;border-radius:6px;background:#0e0f12;color:#e5e7eb;padding:10px 12px;font:inherit}
+.lx .btn{background:var(--g);border-color:var(--g);color:#fff}.lx .rs{margin-left:10px;font-weight:700}
+.stars{display:flex;gap:4px;font-size:28px}.stars button{border:0;background:none;color:#d1d5db;cursor:pointer;padding:0 2px;line-height:1}.stars button.on{color:#f59e0b}
+.rvw{border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:12px}.rvw textarea{width:100%;min-height:80px;margin:10px 0;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
+.ad{position:relative;display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:14px 16px;margin:26px 0;color:var(--ink)}
+.ad .adl{position:absolute;top:6px;right:8px;font-size:11px;color:var(--mut);border:1px solid var(--line);padding:0 5px;border-radius:3px;background:#fff}
+.ad b{display:block}.ad span.d{font-size:13px;color:var(--mut)}.ad .go{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--g)}
+.side .ad{margin:14px 0 0}
+.srow{display:grid;grid-auto-flow:column;grid-auto-columns:170px;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.sc{scroll-snap-align:start;aspect-ratio:9/16;border-radius:10px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.sc small{position:absolute;top:10px;left:10px;font-size:11px;background:#0005;padding:2px 8px;border-radius:99px}.sc b{font-size:16px;line-height:1.35}.sc em{font-style:normal;font-size:12px;opacity:.85;margin-top:6px}
+.sv{height:calc(100vh - 64px);overflow-y:auto;scroll-snap-type:y mandatory;background:#0e0f12}
+.sp{height:calc(100vh - 64px);scroll-snap-align:start;display:grid;place-items:center}
+.reel{position:relative;height:min(86vh,820px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:34px 28px;user-select:none}
+.reel .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}.reel .bars i{flex:1;height:3px;background:#fff5;border-radius:2px;overflow:hidden}.reel .bars i b{display:block;height:100%;width:0;background:#fff}
+.reel .tg{display:inline-block;right:auto;width:auto;position:absolute;top:26px;left:16px;font-size:12px;background:#0004;padding:3px 10px;border-radius:99px}
+.reel .no{font-size:14px;opacity:.8}.reel h2{font-size:clamp(26px,4vh,38px);line-height:1.25;margin:8px 0 14px}.reel p{font-size:clamp(17px,2.4vh,21px);line-height:1.6;opacity:.95}
+.reel .tp{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}.reel .tp button{background:none;border:0}
+.reel .ac{position:absolute;right:12px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:2}.reel .ac button{width:46px;height:46px;border-radius:50%;border:0;background:#0005;color:#fff;font-size:20px}
+.reel .ft{position:absolute;left:16px;bottom:18px;right:70px;font-size:13px;opacity:.85}
 </style>
 </head>
 <body>
@@ -214,8 +243,9 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
  <div class="me" id="me"></div>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap">휴롬 에듀 · 휴롬 임직원 AI 학습 공간 · AX팀 운영<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도와 노트는 이 기기에만 저장됩니다.</div></footer>
+<footer><div class="wrap">휴롬 에듀 · 휴롬 임직원 AI 학습 공간 · AX팀 운영<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도 · 노트 · 퀴즈 · 후기는 지금 이 기기에만 저장됩니다. · 「광고」 표시는 휴롬 안내입니다.</div></footer>
 <script src="data.js"></script>
+<script src="quiz.js"></script><script src="shorts.js"></script>
 <script src="msal-browser.min.js"></script>
 <script>
 const S=(window.EDU&&EDU.series)||[];
@@ -255,7 +285,7 @@ function card(s){
  <h3>${esc(fix(s.name))}</h3><div class="meta">${t?`${t.name} ${t.role}`:'휴롬 AI 아카데미'} · ${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강`}</div>
  <div class="tags"><span class="free">사내 무료</span><span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
 
-function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['road','road','로드맵'],['tutors','tutors','강사진'],['me','me','내 학습']].map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
+function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','숏강의'],['road','road','로드맵'],['tutors','tutors','강사진'],['me','me','내 학습']].map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
  const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a><button class="btn" onclick="logout()" style="margin-left:8px">로그아웃</button>`:`<button class="btn" id="login">이름 넣기</button>`;
  const b=$('#login');if(b)b.onclick=()=>{const n=prompt('이름을 적어 주세요 (수료증·진도에 쓰여요)','');if(n){localStorage.edu_name=n.trim();route()}}}
 
@@ -274,7 +304,7 @@ function home(){
  <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div>
  ${cont}
  <section class="sec"><div class="sh"><h2>${CAT=='all'?'전체 강좌':CATS.find(c=>c[0]==CAT)[1]}</h2><span class="sub">${list.length}개 강좌</span></div><div class="grid">${list.map(card).join('')}</div></section>
- <section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
+ ${srow()}${ad(0)}<section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
  <section class="sec rv"><div class="sh"><h2>강사진</h2><span class="sub">모두 AI로 만든 가상 강사입니다</span><a href="#tutors">모두 보기 →</a></div>${tgrid(TUT.slice(0,6))}</section></div>
  <div class="band rv"><div class="wrap"><div><b data-n="${S.length}">0</b><span>강좌</span></div><div><b data-n="${all}">0</b><span>강의</span></div><div><b data-n="${Math.round(min/60)}">0</b><span>분 분량</span></div><div><b data-n="${S.reduce((a,s)=>a+done(s),0)}">0</b><span>내가 들은 강의</span></div></div></div>`;
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
@@ -293,17 +323,17 @@ function course(id){
  app.innerHTML=`<section class="cb"><div class="wrap"><div><div class="crumb">강좌 › ${CATS.find(c=>c[0]==meta(s).cat)[1]}</div><h1>${esc(fix(s.name))}</h1><p>${esc(fix(s.desc))}</p>
  <div class="meta"><span>${t?`${t.name} ${t.role} (AI 강사)`:'휴롬 AI 아카데미'}</span>·<span>${meta(s).lv}</span>·<span>${s.items.length}${isDoc(s)?'개 교안':'강'}${tot(s)?' · '+hm(tot(s)):''}</span></div></div><div></div></div></section>
  <div class="wrap cd"><div>
- <nav class="tabs"><a href="#c/${id}" class="on2" data-t="cur">커리큘럼</a><a data-t="ins" href="#c/${id}">강사 소개</a><a data-t="rev" href="#c/${id}">내 평가</a></nav>
+ <nav class="tabs"><a href="#c/${id}" class="on2" data-t="cur">커리큘럼</a><a data-t="ins" href="#c/${id}">강사 소개</a><a data-t="rev" href="#c/${id}">수강 후기</a></nav>
  <section class="sec" id="cur" style="padding-top:22px"><div class="sh"><h2>커리큘럼</h2><span class="sub">${done(s)}/${s.items.length} 완료</span></div>
  <div class="cur">${s.items.map(i=>`<a href="#${key(s,i.n)}">${ck((P[key(s,i.n)]||{}).done)}<span class="n">${pad(i.n)}</span><span class="t">${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):'교안'}</span></a>`).join('')}</div></section>
  <section class="sec" id="ins"><div class="sh"><h2>강사 소개</h2></div><div class="ins">${t?`<img src="t/${t.id}.jpg" alt=""><div><b>${t.name} ${t.role}</b><div class="meta" style="margin-top:4px">${t.what||''}</div><div class="note" style="margin-top:6px">AI로 만든 가상 강사입니다. 강의 내용은 휴롬 AX팀이 만들고 검토했습니다.</div></div>`:'휴롬 AI 아카데미'}</div></section>
- <section class="sec" id="rev"><div class="sh"><h2>강좌 평가</h2></div><div class="chips" style="margin:0">${['도움이 됐어요','보통이에요','어려웠어요'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${localStorage['edu_rate_'+id]==r}">${r}</button>`).join('')}</div><p class="note">고를 때마다 이 기기에 남고, 다음 강좌를 고치는 데 씁니다.</p></section>
+ ${review(id)}
  </div>
  <aside class="side">${thumb(s,1)}<div class="in"><div class="meta">내 진도 ${p}%</div><div class="bar" style="margin:8px 0 16px"><i style="width:${p}%"></i></div>
  <a class="btn p big" href="#${key(s,first.n)}">${p?'이어서 학습하기':'지금 바로 시작'} ▶</a>
- <ul><li>📺 ${s.items.length}${isDoc(s)?'개 교안':'개 강의'}${tot(s)?' · 총 '+hm(tot(s)):''}</li><li>🎓 다 들으면 수료증</li><li>📝 강의마다 내 노트</li>${s.items.some(i=>i.sub)?'<li>💬 한국어 자막</li>':''}${s.items.some(i=>i.doc)?'<li>📄 교안 함께 보기</li>':''}<li>♾ 기한 없이 다시 보기</li></ul></div></aside></div>`;
+ <ul><li>📺 ${s.items.length}${isDoc(s)?'개 교안':'개 강의'}${tot(s)?' · 총 '+hm(tot(s)):''}</li>${isDoc(s)?'<li>🎓 다 보면 수료증</li>':'<li>✅ 강의마다 퀴즈 3문항 · 실습 과제</li><li>🎓 다 듣고 퀴즈 통과하면 수료증</li>'}<li>📝 강의마다 내 노트</li>${s.items.some(i=>i.sub)?'<li>💬 한국어 자막</li>':''}${s.items.some(i=>i.doc)?'<li>📄 교안 함께 보기</li>':''}<li>♾ 기한 없이 다시 보기</li></ul>${ad(1)}</div></aside></div>`;
  document.querySelectorAll('.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on2',x==a));document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'start'})});
- document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{localStorage['edu_rate_'+id]=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x==b));toast('고맙습니다!')});
+ bindReview(id);
 }
 
 function room(sid,n){
@@ -313,14 +343,14 @@ function room(sid,n){
  app.innerHTML=`<div class="room"><div class="stage">${media}
  <h1>${pad(it.n)}. ${esc(fix(it.title))}</h1><div class="meta">${esc(fix(s.name))} · ${tut(s)?tut(s).name+' '+tut(s).role:''}${it.dur?' · '+mm(it.dur):''}</div>
  <div class="ctl">${pv?`<button data-go="${pv.n}">← 이전 강의</button>`:''}${isDoc(s)?'':[0.75,1,1.25,1.5,2].map(r=>`<button data-sp="${r}" aria-pressed="${r==(+localStorage.edu_sp||1)}">${r}x</button>`).join('')}
- ${it.doc?`<button onclick="window.open('${it.doc}','_blank','noopener')">📄 교안 보기</button>`:''}<button id="mk">${(P[k]||{}).done?'✓ 다 들음':'다 들음 표시'}</button>${nx?`<button data-go="${nx.n}" style="background:var(--g);border-color:var(--g)">다음 강의 →</button>`:''}</div></div>
+ ${it.doc?`<button onclick="window.open('${it.doc}','_blank','noopener')">📄 교안 보기</button>`:''}<button id="mk">${(P[k]||{}).done?'✓ 다 들음':'다 들음 표시'}</button>${nx?`<button data-go="${nx.n}" style="background:var(--g);border-color:var(--g)">다음 강의 →</button>`:''}</div>${learn(s,it,k)}</div>
  <aside class="pane"><div class="hd"><b>${esc(fix(s.name))}</b><div class="bar"><i style="width:${pct(s)}%"></i></div><div class="note" style="margin-top:6px">${done(s)}/${s.items.length} 완료 · <a href="#c/${s.id}" style="text-decoration:underline">강좌 소개</a></div></div>
  <nav class="pl" aria-label="강의 목록">${s.items.map(i=>`<a href="#${key(s,i.n)}" ${i.n==n?'aria-current="true"':''}>${ck((P[key(s,i.n)]||{}).done)}<span>${pad(i.n)}. ${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):''}</span></a>`).join('')}</nav>
  <div class="nt"><div class="note" style="margin-bottom:6px">📝 내 노트 (이 기기에 저장)</div><textarea id="nt" placeholder="배운 것, 해 볼 것을 적어 두세요">${esc(NOTE[k]||'')}</textarea></div></aside></div>`;
  P[k]=Object.assign(P[k]||{},{at:Date.now()});save();
  const mark=()=>{P[k].done=1;save();const b=$('#mk');if(b)b.textContent='✓ 다 들음';
   if(done(s)==s.items.length)toast('수강 완료. 내 학습에서 수료증을 받을 수 있습니다.')};
- $('#mk').onclick=mark;
+ $('#mk').onclick=mark;bindLearn(s,it,k);
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=key(s,b.dataset.go));
  $('#nt').oninput=e=>{NOTE[k]=e.target.value;localStorage.edu_note=JSON.stringify(NOTE)};
  const v=$('#v');if(v){v.playbackRate=+localStorage.edu_sp||1;
@@ -335,11 +365,13 @@ function room(sid,n){
 function mine(){
  const L=S.filter(s=>s.items.some(i=>P[key(s,i.n)]));
  app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>내 학습</h2><span class="sub">${esc(localStorage.edu_name||'이름을 넣으면 수료증에 쓰여요')}</span></div>
- ${L.length?`<div class="mine">${L.map(s=>`<div class="mi">${thumb(s,1)}<div><b>${esc(fix(s.name))}</b><div class="bar" style="margin:10px 0 6px"><i style="width:${pct(s)}%"></i></div><div class="meta">${done(s)}/${s.items.length}강 · ${pct(s)}%</div></div><div style="display:flex;gap:8px">${pct(s)==100?`<button class="btn" data-cert="${s.id}">🎓 수료증</button>`:''}<a class="btn p" href="#c/${s.id}">이어 학습</a></div></div>`).join('')}</div>`:`<div class="empty">아직 들은 강의가 없어요.<br><br><a class="btn p" href="#">강좌 둘러보기</a></div>`}</section></div>`;
+ ${L.length?`<div class="mine">${L.map(s=>`<div class="mi">${thumb(s,1)}<div><b>${esc(fix(s.name))}</b><div class="bar" style="margin:10px 0 6px"><i style="width:${pct(s)}%"></i></div><div class="meta">${done(s)}/${s.items.length}강 · ${pct(s)}%${qN(s)?` · 퀴즈 ${qN(s)-qLeft(s)}/${qN(s)} · 실습 ${prN(s)}개`:''}</div></div><div style="display:flex;gap:8px">${certOK(s)?`<button class="btn" data-cert="${s.id}">🎓 수료증</button>`:pct(s)==100?`<span class="note">퀴즈 ${qLeft(s)}개 남음</span>`:''}<a class="btn p" href="#c/${s.id}">이어 학습</a></div></div>`).join('')}</div>`:`<div class="empty">아직 들은 강의가 없어요.<br><br><a class="btn p" href="#">강좌 둘러보기</a></div>`}</section></div>`;
  document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>cert(S.find(x=>x.id==b.dataset.cert)));
 }
 function cert(s){let n=localStorage.edu_name||prompt('수료증에 넣을 이름을 적어 주세요','');if(!n)return;localStorage.edu_name=n;
- const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;height:96vh;margin:0"><div style="width:800px;padding:60px;border:10px double #0f7a3d;text-align:center"><div style="color:#0f7a3d;font-weight:800;letter-spacing:.3em">CERTIFICATE</div><h1 style="font-size:44px;margin:16px 0">수 료 증</h1><p style="font-size:22px">${esc(n)}</p><p style="font-size:18px;line-height:1.8">위 사람은 휴롬 에듀 「${esc(fix(s.name))}」 ${s.items.length}강을<br>모두 마쳤기에 이 증서를 드립니다.</p><p style="margin-top:40px">${new Date().toLocaleDateString('ko-KR')}<br><b>휴롬 AX팀</b></p></div><script>print()<\/script>`)}
+ const no='HE-'+new Date().getFullYear()+'-'+(Math.abs([...(n+s.id)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%100000).toString().padStart(5,'0');
+ const qs=s.items.filter(i=>QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),avg=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):null;
+ const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증 ${no}</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;min-height:96vh;margin:0;background:#f4f4f2"><div style="width:820px;background:#fff;padding:56px 64px;border:1px solid #1f5c3a;outline:6px solid #fff;box-shadow:0 0 0 7px #1f5c3a;text-align:center"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>제 ${no} 호</span><span>HUROM EDU</span></div><h1 style="font-size:46px;letter-spacing:.4em;margin:36px 0 8px">수료증</h1><div style="color:#1f5c3a;letter-spacing:.3em;font-size:13px">CERTIFICATE OF COMPLETION</div><p style="font-size:28px;font-weight:800;margin:40px 0 6px">${esc(n)}</p><p style="font-size:18px;line-height:1.9;margin:24px 0">위 사람은 휴롬 에듀 「${esc(fix(s.name))}」 과정 ${s.items.length}${isDoc(s)?'개 교안':'강'}을 모두 마치고<br>${avg!=null?`확인 퀴즈(평균 ${avg}점)를 통과하였기에`:'과정을 수료하였기에'} 이 증서를 드립니다.</p><table style="margin:10px auto;font-size:14px;color:#444;border-collapse:collapse">${avg!=null?`<tr><td style="padding:4px 14px">퀴즈 평균</td><td>${avg}점</td></tr><tr><td style="padding:4px 14px">실습 과제</td><td>${prN(s)} / ${qN(s)}개 제출</td></tr>`:''}<tr><td style="padding:4px 14px">난이도</td><td>${meta(s).lv}</td></tr></table><p style="margin-top:40px;font-size:16px">${new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}</p><p style="font-size:22px;font-weight:800;margin:8px 0 0">주식회사 휴롬 AX팀</p><p style="font-size:12px;color:#888;margin-top:30px">이 수료증은 휴롬 에듀 학습 기록을 바탕으로 발급되었습니다.</p></div><script>setTimeout(print,300)<\/script>`)}
 function tutors(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>강사진</h2><span class="sub">강의 중 ${TUT.filter(t=>t.on).length}명 · 대기 중 ${TUT.filter(t=>!t.on).length}명 · 모두 AI로 만든 가상 강사입니다</span></div>${tgrid(TUT)}</section></div>`}
 function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>휴롬 AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section><section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
 function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
@@ -348,10 +380,68 @@ function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forE
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
 function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
- if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}
+ if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='short'||h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
  else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b)}else home();
- nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0)}
+ nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0);if(cur!='short')clearTimeout(RT)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
+
+/* v21 퀴즈 · 실습 */
+const qN=s=>s.items.filter(i=>QZK(i.title)).length;
+const qLeft=s=>s.items.filter(i=>QZK(i.title)&&!(((P[key(s,i.n)]||{}).qz||0)>=2)).length;
+const prN=s=>s.items.filter(i=>(P[key(s,i.n)]||{}).pr).length;
+const certOK=s=>pct(s)==100&&qLeft(s)==0;
+function learn(s,it,k){if(isDoc(s))return'';const z=QZK(it.title);if(!z)return'';const p=P[k]||{};
+ return `<section class="lx" aria-label="학습 확인"><div class="lt"><button data-lt="q" aria-pressed="true">✅ 확인 퀴즈${p.qz!=null?` · ${p.qz}/3`:''}</button><button data-lt="p" aria-pressed="false">🛠 실습 과제${p.pr?' · 제출함':''}</button></div>
+ <div id="lq">${z.q.map((q,i)=>`<fieldset class="qq" data-a="${q[2]}"><legend>Q${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}<div class="ex" hidden>💡 ${esc(q[3])}</div></fieldset>`).join('')}
+ <button class="btn" id="qgo">채점하기</button><span class="rs" id="qrs">${p.qz!=null?`지난 점수 ${p.qz}/3 ${p.qz>=2?'· 통과':'· 2문항 이상 맞히면 통과'}`:'2문항 이상 맞히면 통과 · 수료증 조건'}</span></div>
+ <div id="lp" hidden><p style="line-height:1.7;color:#e5e7eb">${esc(z.task)}</p><textarea id="prt" placeholder="한 결과 · 쓴 프롬프트 · 느낀 점을 적어 주세요">${esc(p.pr||'')}</textarea><button class="btn" id="prgo">제출하기</button><span class="rs" id="prs">${p.prAt?'제출함 · '+new Date(p.prAt).toLocaleDateString('ko-KR'):''}</span></div></section>`}
+function bindLearn(s,it,k){const g=$('#qgo');if(!g)return;
+ document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-lt]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#lq').hidden=b.dataset.lt!='q';$('#lp').hidden=b.dataset.lt!='p'});
+ g.onclick=()=>{const fs=[...document.querySelectorAll('.qq')];if(fs.some(f=>!f.querySelector('input:checked')))return toast('모든 문항을 골라 주세요');
+  let sc=0;fs.forEach(f=>{const a=+f.dataset.a,c=f.querySelector('input:checked');f.querySelectorAll('label').forEach((l,j)=>l.className=j==a?'ok':(l.contains(c)?'no':''));if(+c.value==a)sc++;f.querySelector('.ex').hidden=false});
+  P[k]=Object.assign(P[k]||{},{qz:Math.max(sc,(P[k]||{}).qz||0)});save();
+  $('#qrs').textContent=`${sc}/3 ${sc>=2?'· 통과했어요':'· 풀이를 보고 다시 해 보세요'}`;toast(sc>=2?'퀴즈 통과!':'아쉬워요. 다시 도전!');
+  if(certOK(s))toast('수료 조건을 모두 채웠어요. 내 학습에서 수료증을 받으세요.')};
+ $('#prgo').onclick=()=>{const t=$('#prt').value.trim();if(t.length<10)return toast('10자 이상 적어 주세요');P[k]=Object.assign(P[k]||{},{pr:t,prAt:Date.now()});save();$('#prs').textContent='제출함 · '+new Date().toLocaleDateString('ko-KR');toast('실습 과제를 제출했어요')}}
+/* v21 수강 후기 */
+const REV=()=>JSON.parse(localStorage.edu_rev||'{}');
+function review(id){const r=REV()[id];
+ return `<section class="sec" id="rev"><div class="sh"><h2>수강 후기</h2>${r?`<span class="sub">내 별점 ${'★'.repeat(r.st)}${'☆'.repeat(5-r.st)}</span>`:''}</div>
+ <div class="rvw"><b>${r?'내 후기 고치기':'이 강좌 어땠나요?'}</b><div class="stars" role="radiogroup" aria-label="별점">${[1,2,3,4,5].map(i=>`<button data-st="${i}" class="${r&&r.st>=i?'on':''}" aria-label="${i}점">★</button>`).join('')}</div>
+ <textarea id="rvt" placeholder="좋았던 점, 아쉬운 점, 다음에 듣고 싶은 강의를 적어 주세요">${esc(r?r.tx:'')}</textarea><button class="btn p" id="rvgo">후기 남기기</button>
+ <p class="note" style="margin-top:10px">지금은 이 기기에만 저장됩니다. 모두가 보는 후기판은 사내 서버 연결 뒤 열립니다.</p></div>
+ ${r&&r.tx?`<div class="rvw"><div class="meta">${esc(localStorage.edu_name||'나')} · ${new Date(r.at).toLocaleDateString('ko-KR')} · ${'★'.repeat(r.st)}</div><p style="margin:8px 0 0;line-height:1.7">${esc(r.tx)}</p></div>`:''}</section>`}
+function bindReview(id){let st=(REV()[id]||{}).st||0;const bs=[...document.querySelectorAll('[data-st]')];
+ bs.forEach(b=>b.onclick=()=>{st=+b.dataset.st;bs.forEach(x=>x.classList.toggle('on',+x.dataset.st<=st))});
+ const g=$('#rvgo');if(g)g.onclick=()=>{if(!st)return toast('별점을 먼저 골라 주세요');const a=REV();a[id]={st,tx:$('#rvt').value.trim(),at:Date.now()};localStorage.edu_rev=JSON.stringify(a);toast('후기 고맙습니다!');course(id)}}
+/* v21 광고 자리 — 지금은 휴롬 자체 안내. 구글 애드센스 승인되면 ADSENSE 에 값만 넣으면 바뀐다 */
+const ADSENSE={client:'',slot:''};
+const HOUSE=[{t:'휴롬 공식몰',d:'착즙기 · 블렌더 전 제품과 신제품 소식',u:'https://hurom.com',g:'보러 가기 ↗'},
+ {t:'AX팀 업무 자동화 상담',d:'반복 업무를 AI로 줄이고 싶다면 AX팀에 알려 주세요',u:'#road',g:'로드맵 보기 →'},
+ {t:'숏강의 새로 나왔어요',d:'1분 슬라이드로 보는 최신 AI 트렌드 8편',u:'#short',g:'지금 보기 →'}];
+function ad(i){if(ADSENSE.client){if(!window._ads){window._ads=1;const sc=document.createElement('script');sc.async=1;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADSENSE.client;document.head.append(sc)}
+  setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50);
+  return `<div class="ad" style="display:block"><span class="adl">광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE.client}" data-ad-slot="${ADSENSE.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`}
+ const a=HOUSE[(i+new Date().getDate())%HOUSE.length],ext=/^http/.test(a.u);
+ return `<a class="ad" href="${a.u}" ${ext?'target="_blank" rel="noopener sponsored"':''}><span class="adl">광고</span><div><b>${a.t}</b><span class="d">${a.d}</span></div><span class="go">${a.g}</span></a>`}
+/* v21 숏강의(릴스형 슬라이드) */
+const SH=window.SHORTS||[];let RT;
+function srow(){return SH.length?`<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">최신 트렌드 · 꿀팁을 슬라이드로</span><a href="#short">모두 보기 →</a></div><div class="srow">${SH.map(x=>`<a class="sc" href="#s/${x.id}" style="background:linear-gradient(160deg,${x.c},#111)"><small>${x.tag}</small><b>${esc(x.t)}</b><em>${x.s.length}장 · 약 ${Math.max(1,Math.round(x.s.length*8/60))}분</em></a>`).join('')}</div></section>`:''}
+function shortsPage(start){const LK=JSON.parse(localStorage.edu_like||'{}');
+ app.innerHTML=`<div class="sv" id="sv">${SH.map((x,si)=>`<div class="sp" data-si="${si}" id="sp-${x.id}"><div class="reel" style="background:linear-gradient(165deg,${x.c} 0%,#0b0c0f 100%)"><div class="bars">${x.s.map(()=>'<i><b></b></i>').join('')}</div><span class="tg">${x.tag}</span><div class="bd"></div>
+ <div class="tp"><button data-dir="-1" aria-label="이전 장"></button><button data-dir="1" aria-label="다음 장"></button></div>
+ <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="ft">휴롬 에듀 숏강의 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
+ const sv=$('#sv');let cur=-1,idx=0,paused=false;
+ const show=()=>{clearTimeout(RT);const x=SH[cur],el=sv.children[cur],[h,p]=x.s[idx];
+  el.querySelector('.bd').innerHTML=`<div class="no">${esc(x.t)} · ${idx+1}/${x.s.length}</div><h2>${esc(h)}</h2><p>${esc(p)}</p>`;
+  el.querySelectorAll('.bars b').forEach((b,j)=>{b.style.transition='none';b.style.width=j<idx?'100%':'0';if(j==idx&&!paused){b.offsetWidth;b.style.transition='width 8s linear';b.style.width='100%'}});
+  if(!paused)RT=setTimeout(()=>{if(idx<x.s.length-1){idx++;show()}else if(cur<SH.length-1)sv.children[cur+1].scrollIntoView({behavior:'smooth'})},8000)};
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&+e.target.dataset.si!=cur){cur=+e.target.dataset.si;idx=0;paused=false;show();history.replaceState(null,'','#s/'+SH[cur].id)}}),{root:sv,threshold:.6});
+ [...sv.children].forEach(c=>io2.observe(c));
+ sv.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{const x=SH[cur];idx=Math.min(x.s.length-1,Math.max(0,idx+ +b.dataset.dir));show()});
+ sv.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{paused=!paused;b.textContent=paused?'▶':'❚❚';show()});
+ sv.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const L=JSON.parse(localStorage.edu_like||'{}');L[b.dataset.like]=!L[b.dataset.like];localStorage.edu_like=JSON.stringify(L);b.textContent=L[b.dataset.like]?'♥':'♡';toast(L[b.dataset.like]?'저장했어요':'저장을 풀었어요')});
+ const t=start&&document.getElementById('sp-'+start);if(t)t.scrollIntoView();}
 
 /* v20 움직임 */
 (function(){const tb=document.createElement('div');tb.id='topbar';document.body.appendChild(tb);
