@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>휴롬 에듀 · AI 아카데미</title>
+<meta name="theme-color" content="#0f7a3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--g:#0f7a3d;--g2:#13a052;--gl:#e8f6ee;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#fff;--soft:#f7f8fa;--r:14px;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+/* 머리줄 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.logo b{color:var(--g)}
+.gnb{display:flex;gap:4px}.gnb a{padding:8px 12px;border-radius:9px;font-weight:600;font-size:15px;color:#374151}
+.gnb a:hover,.gnb a[aria-current]{background:var(--soft);color:var(--g)}
+.srch{flex:1;max-width:420px;position:relative}
+.srch input{width:100%;height:42px;border:1.5px solid var(--line);border-radius:999px;padding:0 44px 0 18px;font:inherit;font-size:14px;background:var(--soft);outline:none;transition:.2s}
+.srch input:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px var(--gl)}
+.srch svg{position:absolute;right:15px;top:11px;color:var(--mut)}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;transition:.15s}
+.btn:hover{border-color:#cbd5e1}.btn.p{background:var(--g);border-color:var(--g);color:#fff}.btn.p:hover{background:#0b6631}
+.btn.big{height:52px;font-size:16px;width:100%;border-radius:12px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800}
+/* 히어로 */
+.hero{position:relative;overflow:hidden;background:#0b1f14;color:#fff}
+.slides{display:flex;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.slide{min-width:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:56px max(20px,calc((100vw - 1160px)/2)) 64px}
+.slide .k{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:16px}
+.slide h1{font-size:clamp(28px,3.6vw,44px);line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+.slide p{color:#c7d2cc;font-size:17px;line-height:1.6;margin:0 0 26px}
+.slide .pic{border-radius:18px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:perspective(900px) rotateY(-6deg)}
+.slide .pic img{width:100%;height:100%;object-fit:cover}
+.hdots{position:absolute;left:max(20px,calc((100vw - 1160px)/2));bottom:24px;display:flex;gap:8px;align-items:center}
+.hdots button{width:8px;height:8px;border-radius:9px;border:0;background:rgba(255,255,255,.35);padding:0;transition:.3s}
+.hdots button[aria-current]{width:28px;background:#fff}
+.hctl{position:absolute;right:max(20px,calc((100vw - 1160px)/2));bottom:18px;display:flex;gap:6px}
+.hctl button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff}
+/* 공통 구획 */
+.sec{padding:44px 0 8px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sh h2{font-size:22px;margin:0;font-weight:800;letter-spacing:-.02em}.sh .sub{color:var(--mut);font-size:14px}.sh a{margin-left:auto;color:var(--mut);font-size:14px;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
+.card{display:block;border-radius:var(--r);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .th img{transform:scale(1.05)}
+.th .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px}
+.th .bdg{position:absolute;left:8px;top:8px;background:var(--g);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:6px}
+.th .pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.4)}.th .pg i{display:block;height:100%;background:var(--g2)}
+.th.doc{display:grid;place-items:center;background:linear-gradient(135deg,#0f7a3d,#0b3d22);color:#fff;font-weight:800;font-size:20px;text-align:center;line-height:1.2}
+.card h3{font-size:16px;line-height:1.4;margin:12px 0 6px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--mut);font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.tags span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--soft);color:#4b5563}
+.tags .free{background:var(--gl);color:var(--g)}
+/* 이어보기 */
+.cont{display:grid;grid-template-columns:300px 1fr auto;gap:24px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.bar{height:6px;border-radius:9px;background:#eef0f3;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));border-radius:9px}
+/* 로드맵 */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:st}
+.step{position:relative;padding:22px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.step:before{counter-increment:st;content:"STEP " counter(st);font-size:12px;font-weight:800;color:var(--g)}
+.step h4{margin:8px 0 6px;font-size:18px}.step p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+/* 숫자 띠 */
+.band{margin-top:48px;background:var(--soft);border-block:1px solid var(--line)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 20px;text-align:center}
+.band b{display:block;font-size:30px;font-weight:800;color:var(--g)}.band span{color:var(--mut);font-size:14px}
+/* 강사 */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tc{text-align:center;padding:18px 10px;border:1px solid var(--line);border-radius:16px}
+.tc img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 10px;background:var(--soft)}
+.tc b{display:block}.tc span{color:var(--mut);font-size:13px}
+.on{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--g);background:var(--gl);padding:3px 9px;border-radius:999px}
+.off{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--mut);background:var(--soft);padding:3px 9px;border-radius:999px}
+/* 강좌 상세 */
+.cb{background:#0b1f14;color:#fff}.cb .wrap{display:grid;grid-template-columns:1fr 360px;gap:40px;padding-top:40px;padding-bottom:40px}
+.crumb{font-size:13px;color:#9fb3a8;margin-bottom:10px}.cb h1{font-size:32px;margin:0 0 12px;line-height:1.3}.cb p{color:#c7d2cc;line-height:1.6;margin:0 0 16px}
+.cb .meta{color:#c7d2cc}
+.cd{display:grid;grid-template-columns:1fr 360px;gap:40px}
+.side{position:sticky;top:84px;margin-top:-220px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(15,23,42,.12);align-self:start}
+.side .in{padding:20px}.side ul{list-style:none;padding:0;margin:16px 0 0;color:#374151;font-size:14px;line-height:2}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);position:sticky;top:64px;background:#fff;z-index:5}
+.tabs a{padding:14px 16px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent}.tabs a.on2{color:var(--ink);border-color:var(--ink)}
+.cur{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.cur a{display:flex;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);font-size:15px}.cur a:first-child{border-top:0}
+.cur a:hover{background:var(--soft)}.cur .n{width:26px;color:var(--mut);font-weight:700;font-size:13px}.cur .t{flex:1}.cur .d{color:var(--mut);font-size:13px}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid #d1d5db;flex:none}.ck.y{background:var(--g2);border-color:var(--g2);box-shadow:inset 0 0 0 3px #fff}
+.ins{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px}
+.ins img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top}
+.note{font-size:12.5px;color:var(--mut)}
+/* 강의실 */
+.room{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 64px);background:#0e0f12;color:#e5e7eb}
+.stage{padding:20px 24px}.stage video,.stage iframe{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;border:0;display:block}
+.stage iframe.doc{aspect-ratio:auto;height:calc(100vh - 220px);background:#fff}
+.stage h1{font-size:20px;margin:16px 0 6px}.stage .meta{color:#9ca3af}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl button{height:36px;padding:0 12px;border-radius:9px;border:1px solid #2a2d35;background:#17191f;color:#e5e7eb;font-weight:600;font-size:13px}
+.ctl button[aria-pressed=true]{background:var(--g);border-color:var(--g)}
+.pane{border-left:1px solid #22252c;background:#14161b;display:flex;flex-direction:column;max-height:calc(100vh - 64px);position:sticky;top:64px}
+.pane .hd{padding:18px;border-bottom:1px solid #22252c}.pane .hd b{display:block;margin-bottom:10px}
+.pane .bar{background:#2a2d35}
+.pl{overflow:auto;flex:1}.pl a{display:flex;gap:10px;align-items:center;padding:12px 18px;font-size:14px;color:#cbd5e1;border-left:3px solid transparent}
+.pl a:hover{background:#1b1e24}.pl a[aria-current]{background:#1b2a21;border-left-color:var(--g2);color:#fff}
+.pl .ck{border-color:#4b5563}.pl .d{margin-left:auto;color:#6b7280;font-size:12px}
+.nt{padding:14px 18px;border-top:1px solid #22252c}.nt textarea{width:100%;height:90px;background:#0e0f12;border:1px solid #2a2d35;border-radius:10px;color:#e5e7eb;padding:10px;font:inherit;font-size:13px;resize:vertical}
+/* 내 학습 */
+.mine{display:grid;gap:14px}.mi{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:99;animation:tin .3s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.empty{padding:50px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:900px){.gnb{display:none}.slide{grid-template-columns:1fr;padding-top:36px}.slide .pic{display:none}.cb .wrap,.cd,.room{grid-template-columns:1fr}.side{position:static;margin-top:20px}.pane{position:static;max-height:none}.cont,.mi{grid-template-columns:1fr}.road,.band .wrap{grid-template-columns:1fr 1fr}.srch{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header,footer,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hb">
+ <a class="logo" href="#"><i>H</i>휴롬 <b>에듀</b></a>
+ <nav class="gnb" id="gnb" aria-label="주 메뉴"></nav>
+ <label class="srch"><input id="q" type="search" placeholder="배우고 싶은 걸 찾아보세요 (예: 프롬프트, OneDrive)" aria-label="강의 찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+ <div class="me" id="me"></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">휴롬 에듀 · 휴롬 임직원 AI 학습 공간 · AX팀 운영<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도와 노트는 이 기기에만 저장됩니다.</div></footer>
+<script src="data.js"></script>
+<script>
+const S=(window.EDU&&EDU.series)||[];
+const $=s=>document.querySelector(s),app=$('#app');
+const pad=n=>String(n).padStart(2,'0'),mm=s=>s?`${Math.floor(s/60)}:${pad(Math.round(s%60))}`:'',hm=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`};
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fix=t=>String(t||'').replace(/윤서아/g,'민선생');
+let P=JSON.parse(localStorage.edu_prog||'{}');const save=()=>localStorage.edu_prog=JSON.stringify(P);
+const NOTE=JSON.parse(localStorage.edu_note||'{}');
+/* 강사진 (모두 AI로 만든 가상 강사) */
+const TUT=[
+ {id:'b',name:'민선생',role:'과장',on:1,what:'M365 아카데미 영상 강의'},
+ {id:'a',name:'강도윤',role:'팀장'},{id:'d',name:'최하은',role:'팀장'},
+ {id:'c',name:'박정석',role:'부장'},{id:'e',name:'이준',role:'선임'},{id:'f',name:'오미선',role:'이사'},{id:'g',name:'서태호',role:'코치'}];
+const META={
+ native:{t:null,lv:'입문',cat:'ai',hero:'AI가 처음이어도 괜찮아요',sub:'3분짜리 13화로 AI 기초부터 에이전트까지'},
+ creator:{t:null,lv:'초급',cat:'mkt',hero:'AI로 만드는 마케팅 콘텐츠',sub:'광고 · 영상 · IMC까지 11화, 바로 써먹는 실전'},
+ m365:{t:'b',lv:'초급',cat:'m365',hero:'민선생 과장의 M365 아카데미',sub:'OneDrive · Copilot · Word→PPT · Excel, 업무에 바로'},
+ m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
+const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
+const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};
+const tut=s=>TUT.find(t=>t.id==meta(s).t);
+const timg=(s,n)=>`v/${s.id}/${pad(n||1)}/thumb.jpg`;
+const isDoc=s=>s.kind=='doc';
+const tot=s=>s.items.reduce((a,i)=>a+(i.dur||0),0);
+const key=(s,n)=>`${s.id}/${n}`;
+const done=s=>s.items.filter(i=>P[key(s,i.n)]&&P[key(s,i.n)].done).length;
+const pct=s=>Math.round(done(s)/s.items.length*100);
+const lastKey=()=>{let l=null;for(const k in P)if(P[k].at&&(!l||P[k].at>P[l].at))l=k;return l};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
+const thumb=(s,n,extra='')=>isDoc(s)?`<div class="th doc">M365<br>교안</div>`:`<div class="th"><img loading="lazy" decoding="async" src="${timg(s,n)}" alt="" onerror="this.remove()">${extra}</div>`;
+const ck=y=>`<span class="ck${y?' y':''}"></span>`;
+
+function card(s){
+ const t=tut(s),p=pct(s);
+ return `<a class="card rv" href="#c/${s.id}">${thumb(s,1,`${isDoc(s)?'':`<span class="dur">${s.items.length}강 · ${hm(tot(s))}</span>`}${p?`<span class="pg"><i style="width:${p}%"></i></span>`:''}${s.id=='m365'?'<span class="bdg">NEW</span>':''}`)}
+ <h3>${esc(fix(s.name))}</h3><div class="meta">${t?`${t.name} ${t.role}`:'휴롬 AI 아카데미'} · ${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강`}</div>
+ <div class="tags"><span class="free">사내 무료</span><span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
+
+function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['road','road','로드맵'],['tutors','tutors','강사진'],['me','me','내 학습']].map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
+ const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a>`:`<button class="btn" id="login">이름 넣기</button>`;
+ const b=$('#login');if(b)b.onclick=()=>{const n=prompt('이름을 적어 주세요 (수료증·진도에 쓰여요)','');if(n){localStorage.edu_name=n.trim();route()}}}
+
+let CAT='all',heroT;
+function home(){
+ const feat=S.filter(s=>meta(s).hero);
+ const hero=`<section class="hero"><div class="slides" id="sl">${feat.map(s=>`<div class="slide"><div><span class="k">${isDoc(s)?'교안':'영상 강좌'} · ${s.items.length}강</span><h1>${esc(meta(s).hero)}</h1><p>${esc(meta(s).sub)}</p><a class="btn p" style="height:50px;padding:0 26px;font-size:16px" href="#c/${s.id}">강좌 보러 가기 →</a></div><div class="pic"><img src="${timg(s,1)}" alt=""></div></div>`).join('')}</div>
+ <div class="hdots">${feat.map((_,i)=>`<button aria-label="${i+1}번 배너" data-i="${i}"></button>`).join('')}</div><div class="hctl"><button data-d="-1" aria-label="이전">‹</button><button data-d="1" aria-label="다음">›</button></div></section>`;
+ const l=lastKey();let cont='';
+ if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
+  if(it){const w=it.dur&&P[l].t?Math.min(100,P[l].t/it.dur*100):pct(s);
+   cont=`<section class="sec rv"><div class="sh"><h2>이어서 학습하기</h2></div><div class="cont">${thumb(s,n)}<div><div class="meta">${esc(fix(s.name))}</div><h3 style="margin:6px 0 12px;font-size:19px">${pad(it.n)}. ${esc(fix(it.title))}</h3><div class="bar" style="max-width:420px"><i style="width:${w}%"></i></div><div class="meta" style="margin-top:8px">강좌 진도 ${pct(s)}% · ${done(s)}/${s.items.length}강</div></div><a class="btn p" href="#${l}">이어 보기 ▶</a></div></section>`}}
+ const list=S.filter(s=>CAT=='all'||meta(s).cat==CAT);
+ const all=S.reduce((a,s)=>a+s.items.length,0),min=S.reduce((a,s)=>a+tot(s),0);
+ app.innerHTML=hero+`<div class="wrap">
+ <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div>
+ ${cont}
+ <section class="sec"><div class="sh"><h2>${CAT=='all'?'전체 강좌':CATS.find(c=>c[0]==CAT)[1]}</h2><span class="sub">${list.length}개 강좌</span></div><div class="grid">${list.map(card).join('')}</div></section>
+ <section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
+ <section class="sec rv"><div class="sh"><h2>강사진</h2><span class="sub">모두 AI로 만든 가상 강사입니다</span><a href="#tutors">모두 보기 →</a></div>${tgrid(TUT.slice(0,6))}</section></div>
+ <div class="band rv"><div class="wrap"><div><b data-n="${S.length}">0</b><span>강좌</span></div><div><b data-n="${all}">0</b><span>강의</span></div><div><b data-n="${Math.round(min/60)}">0</b><span>분 분량</span></div><div><b data-n="${S.reduce((a,s)=>a+done(s),0)}">0</b><span>내가 들은 강의</span></div></div></div>`;
+ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
+ let hi=0;const sl=$('#sl'),dots=[...document.querySelectorAll('.hdots button')];
+ const go=i=>{hi=(i+feat.length)%feat.length;sl.style.transform=`translateX(-${hi*100}%)`;dots.forEach((d,j)=>d.toggleAttribute('aria-current',j==hi))};
+ dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));document.querySelectorAll('.hctl button').forEach(b=>b.onclick=()=>go(hi+ +b.dataset.d));
+ go(0);clearInterval(heroT);heroT=setInterval(()=>document.hidden||go(hi+1),5500);
+}
+function road(){const st=[['native','AI랑 친해지기','AI가 뭔지, 어떻게 시키는지 3분씩'],['m365','매일 쓰는 M365','파일 · 메일 · 문서를 Copilot과 함께'],['creator','콘텐츠 만들기','광고 · 영상 · 마케팅을 AI로 직접']];
+ return `<div class="road">${st.map(([id,h,p])=>{const s=S.find(x=>x.id==id);return s?`<a class="step" href="#c/${id}"><h4>${h}</h4><p>${p}</p><div class="bar" style="margin-top:14px"><i style="width:${pct(s)}%"></i></div><div class="note" style="margin-top:6px">${s.items.length}강 · ${pct(s)}% 완료</div></a>`:''}).join('')}</div>`}
+const tgrid=L=>`<div class="tg">${L.map(t=>`<div class="tc rv"><img loading="lazy" src="t/${t.id}.jpg" alt=""><b>${t.name} ${t.role}</b><span>${t.what||'새 강좌 준비 중'}</span><br><span class="${t.on?'on':'off'}">${t.on?'● 강의 중':'대기 중'}</span></div>`).join('')}</div>`;
+
+function course(id){
+ const s=S.find(x=>x.id==id);if(!s)return location.hash='';
+ const t=tut(s),first=s.items.find(i=>!(P[key(s,i.n)]||{}).done)||s.items[0],p=pct(s);
+ app.innerHTML=`<section class="cb"><div class="wrap"><div><div class="crumb">강좌 › ${CATS.find(c=>c[0]==meta(s).cat)[1]}</div><h1>${esc(fix(s.name))}</h1><p>${esc(fix(s.desc))}</p>
+ <div class="meta"><span>${t?`${t.name} ${t.role} (AI 강사)`:'휴롬 AI 아카데미'}</span>·<span>${meta(s).lv}</span>·<span>${s.items.length}${isDoc(s)?'개 교안':'강'}${tot(s)?' · '+hm(tot(s)):''}</span></div></div><div></div></div></section>
+ <div class="wrap cd"><div>
+ <nav class="tabs"><a href="#c/${id}" class="on2" data-t="cur">커리큘럼</a><a data-t="ins" href="#c/${id}">강사 소개</a><a data-t="rev" href="#c/${id}">내 평가</a></nav>
+ <section class="sec" id="cur" style="padding-top:22px"><div class="sh"><h2>커리큘럼</h2><span class="sub">${done(s)}/${s.items.length} 완료</span></div>
+ <div class="cur">${s.items.map(i=>`<a href="#${key(s,i.n)}">${ck((P[key(s,i.n)]||{}).done)}<span class="n">${pad(i.n)}</span><span class="t">${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):'교안'}</span></a>`).join('')}</div></section>
+ <section class="sec" id="ins"><div class="sh"><h2>강사 소개</h2></div><div class="ins">${t?`<img src="t/${t.id}.jpg" alt=""><div><b>${t.name} ${t.role}</b><div class="meta" style="margin-top:4px">${t.what||''}</div><div class="note" style="margin-top:6px">AI로 만든 가상 강사입니다. 강의 내용은 휴롬 AX팀이 만들고 검토했습니다.</div></div>`:'휴롬 AI 아카데미'}</div></section>
+ <section class="sec" id="rev"><div class="sh"><h2>이 강좌 어땠나요?</h2></div><div class="chips" style="margin:0">${['😍 아주 좋아요','🙂 괜찮아요','🤔 어려워요'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${localStorage['edu_rate_'+id]==r}">${r}</button>`).join('')}</div><p class="note">고를 때마다 이 기기에 남고, 다음 강좌를 고치는 데 씁니다.</p></section>
+ </div>
+ <aside class="side">${thumb(s,1)}<div class="in"><div class="meta">내 진도 ${p}%</div><div class="bar" style="margin:8px 0 16px"><i style="width:${p}%"></i></div>
+ <a class="btn p big" href="#${key(s,first.n)}">${p?'이어서 학습하기':'지금 바로 시작'} ▶</a>
+ <ul><li>📺 ${s.items.length}${isDoc(s)?'개 교안':'개 강의'}${tot(s)?' · 총 '+hm(tot(s)):''}</li><li>🎓 다 들으면 수료증</li><li>📝 강의마다 내 노트</li>${s.items.some(i=>i.sub)?'<li>💬 한국어 자막</li>':''}${s.items.some(i=>i.doc)?'<li>📄 교안 함께 보기</li>':''}<li>♾ 기한 없이 다시 보기</li></ul></div></aside></div>`;
+ document.querySelectorAll('.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on2',x==a));document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'start'})});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{localStorage['edu_rate_'+id]=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x==b));toast('고맙습니다!')});
+}
+
+function room(sid,n){
+ const s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);if(!it)return location.hash='';
+ const k=key(s,n),idx=s.items.indexOf(it),nx=s.items[idx+1],pv=s.items[idx-1],src=`v/${s.id}/${pad(n)}/`;
+ const media=isDoc(s)?`<iframe class="doc" src="${it.file}" title="교안"></iframe>`:`<video id="v" controls playsinline preload="metadata" poster="${src}thumb.jpg"><source src="${src}video.mp4" type="video/mp4">${it.sub?`<track kind="subtitles" srclang="ko" label="한국어" src="${src}sub.vtt" default>`:''}</video>`;
+ app.innerHTML=`<div class="room"><div class="stage">${media}
+ <h1>${pad(it.n)}. ${esc(fix(it.title))}</h1><div class="meta">${esc(fix(s.name))} · ${tut(s)?tut(s).name+' '+tut(s).role:''}${it.dur?' · '+mm(it.dur):''}</div>
+ <div class="ctl">${pv?`<button data-go="${pv.n}">← 이전 강의</button>`:''}${isDoc(s)?'':[0.75,1,1.25,1.5,2].map(r=>`<button data-sp="${r}" aria-pressed="${r==(+localStorage.edu_sp||1)}">${r}x</button>`).join('')}
+ ${it.doc?`<button onclick="window.open('${it.doc}','_blank','noopener')">📄 교안 보기</button>`:''}<button id="mk">${(P[k]||{}).done?'✓ 다 들음':'다 들음 표시'}</button>${nx?`<button data-go="${nx.n}" style="background:var(--g);border-color:var(--g)">다음 강의 →</button>`:''}</div></div>
+ <aside class="pane"><div class="hd"><b>${esc(fix(s.name))}</b><div class="bar"><i style="width:${pct(s)}%"></i></div><div class="note" style="margin-top:6px">${done(s)}/${s.items.length} 완료 · <a href="#c/${s.id}" style="text-decoration:underline">강좌 소개</a></div></div>
+ <nav class="pl" aria-label="강의 목록">${s.items.map(i=>`<a href="#${key(s,i.n)}" ${i.n==n?'aria-current="true"':''}>${ck((P[key(s,i.n)]||{}).done)}<span>${pad(i.n)}. ${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):''}</span></a>`).join('')}</nav>
+ <div class="nt"><div class="note" style="margin-bottom:6px">📝 내 노트 (이 기기에 저장)</div><textarea id="nt" placeholder="배운 것, 해 볼 것을 적어 두세요">${esc(NOTE[k]||'')}</textarea></div></aside></div>`;
+ P[k]=Object.assign(P[k]||{},{at:Date.now()});save();
+ const mark=()=>{P[k].done=1;save();const b=$('#mk');if(b)b.textContent='✓ 다 들음';
+  if(done(s)==s.items.length)toast('🎉 강좌를 다 들었어요! 내 학습에서 수료증을 받으세요')};
+ $('#mk').onclick=mark;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=key(s,b.dataset.go));
+ $('#nt').oninput=e=>{NOTE[k]=e.target.value;localStorage.edu_note=JSON.stringify(NOTE)};
+ const v=$('#v');if(v){v.playbackRate=+localStorage.edu_sp||1;
+  v.addEventListener('loadedmetadata',()=>{if(P[k].t&&P[k].t<v.duration-5)v.currentTime=P[k].t},{once:true});
+  let last=0;v.ontimeupdate=()=>{if(Math.abs(v.currentTime-last)>4){last=v.currentTime;P[k].t=last;save()}if(v.duration&&v.currentTime/v.duration>.9&&!P[k].done)mark()};
+  v.onended=()=>{mark();if(nx){toast('3초 뒤 다음 강의로 넘어가요');setTimeout(()=>{if(location.hash=='#'+k)location.hash=key(s,nx.n)},3000)}};
+  document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.sp;localStorage.edu_sp=b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x==b))})}
+ else mark();
+ document.querySelector('.pl [aria-current]')?.scrollIntoView({block:'center'});
+}
+
+function mine(){
+ const L=S.filter(s=>s.items.some(i=>P[key(s,i.n)]));
+ app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>내 학습</h2><span class="sub">${esc(localStorage.edu_name||'이름을 넣으면 수료증에 쓰여요')}</span></div>
+ ${L.length?`<div class="mine">${L.map(s=>`<div class="mi">${thumb(s,1)}<div><b>${esc(fix(s.name))}</b><div class="bar" style="margin:10px 0 6px"><i style="width:${pct(s)}%"></i></div><div class="meta">${done(s)}/${s.items.length}강 · ${pct(s)}%</div></div><div style="display:flex;gap:8px">${pct(s)==100?`<button class="btn" data-cert="${s.id}">🎓 수료증</button>`:''}<a class="btn p" href="#c/${s.id}">이어 학습</a></div></div>`).join('')}</div>`:`<div class="empty">아직 들은 강의가 없어요.<br><br><a class="btn p" href="#">강좌 둘러보기</a></div>`}</section></div>`;
+ document.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>cert(S.find(x=>x.id==b.dataset.cert)));
+}
+function cert(s){let n=localStorage.edu_name||prompt('수료증에 넣을 이름을 적어 주세요','');if(!n)return;localStorage.edu_name=n;
+ const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;height:96vh;margin:0"><div style="width:800px;padding:60px;border:10px double #0f7a3d;text-align:center"><div style="color:#0f7a3d;font-weight:800;letter-spacing:.3em">CERTIFICATE</div><h1 style="font-size:44px;margin:16px 0">수 료 증</h1><p style="font-size:22px">${esc(n)}</p><p style="font-size:18px;line-height:1.8">위 사람은 휴롬 에듀 「${esc(fix(s.name))}」 ${s.items.length}강을<br>모두 마쳤기에 이 증서를 드립니다.</p><p style="margin-top:40px">${new Date().toLocaleDateString('ko-KR')}<br><b>휴롬 AX팀</b></p></div><script>print()<\/script>`)}
+function tutors(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>강사진</h2><span class="sub">강의 중 ${TUT.filter(t=>t.on).length}명 · 대기 중 ${TUT.filter(t=>!t.on).length}명 · 모두 AI로 만든 가상 강사입니다</span></div>${tgrid(TUT)}</section></div>`}
+function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>휴롬 AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section><section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
+function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
+ app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>「${esc(q)}」 찾은 강의</h2><span class="sub">${R.length}개</span></div>${R.length?`<div class="grid">${R.map(([s,i])=>`<a class="card" href="#${key(s,i.n)}">${thumb(s,i.n,i.dur?`<span class="dur">${mm(i.dur)}</span>`:'')}<h3>${esc(fix(i.title))}</h3><div class="meta">${esc(fix(s.name))} · ${pad(i.n)}강</div></a>`).join('')}</div>`:'<div class="empty">찾은 강의가 없어요. 다른 낱말로 찾아보세요.</div>'}</section></div>`;
+ document.querySelectorAll('.card').forEach(c=>c.classList.add('in'))}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
+function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
+ if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}
+ else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b)}else home();
+ nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0)}
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
+addEventListener('hashchange',route);route();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
