@@ -219,9 +219,25 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .ad .adl{position:absolute;top:6px;right:8px;font-size:11px;color:var(--mut);border:1px solid var(--line);padding:0 5px;border-radius:3px;background:#fff}
 .ad b{display:block}.ad span.d{font-size:13px;color:var(--mut)}.ad .go{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--g)}
 .side .ad{margin:14px 0 0}
-.srow{display:grid;grid-auto-flow:column;grid-auto-columns:170px;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.sc{scroll-snap-align:start;aspect-ratio:9/16;border-radius:10px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.sc small{position:absolute;top:10px;left:10px;font-size:11px;background:#0005;padding:2px 8px;border-radius:99px}.sc b{font-size:16px;line-height:1.35}.sc em{font-style:normal;font-size:12px;opacity:.85;margin-top:6px}
+.srow{display:grid;grid-template-columns:repeat(4,minmax(0,210px));gap:14px;padding-bottom:6px}
+@media(max-width:760px){.srow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory}}
+.shc{scroll-snap-align:start;aspect-ratio:9/16;border-radius:14px;position:relative;overflow:hidden;padding:18px 16px;box-sizing:border-box;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s}
+.shc:hover{transform:translateY(-3px)}
+.shc.d{background:#0d1210;color:#fff}.shc.w{background:#f4f2ec;color:#111}.shc.g{background:#0f7a3d;color:#fff}.shc.y{background:#ffe14d;color:#111}
+.shc .tag{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.75}
+.shc .t{font-size:clamp(22px,2.2vw,27px);line-height:1.16;font-weight:900;letter-spacing:-.04em;margin-top:10px;word-break:keep-all}
+.shc mark{background:linear-gradient(transparent 52%,#3ddc84 52%);color:inherit;padding:0 2px}
+.shc.w mark,.shc.y mark{background:linear-gradient(transparent 52%,#9ff0b9 52%)}.shc.g mark{background:linear-gradient(transparent 52%,#ffe14d 52%);color:#fff}
+.shc .em{font-size:64px;margin-top:auto;line-height:1}
+.shc .ft{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.7;margin-top:10px;font-weight:600}
+.shc .chip{position:absolute;right:14px;top:16px;font-size:10px;font-weight:800;border:1.5px solid currentColor;border-radius:99px;padding:2px 7px}
+.shc .vs2{display:flex;gap:6px;margin-top:auto}.shc .vs2 div{flex:1;border-radius:8px;padding:8px 6px;font-size:11px;font-weight:700;text-align:center}
+.shc .vs2 div:first-child{background:#ffffff1a}.shc .vs2 div:last-child{background:#3ddc84;color:#0d1210}
+.shc.w .vs2 div:first-child,.shc.y .vs2 div:first-child{background:#0000000f}
+.shc .num{font-size:64px;white-space:nowrap;font-weight:900;line-height:.9;margin-top:auto;letter-spacing:-.05em}
+.shc .bub2{margin-top:auto;display:flex;flex-direction:column;gap:6px}.shc .bub2 i{font-style:normal;font-size:11px;padding:7px 10px;border-radius:12px;max-width:85%}
+.shc .bub2 i:nth-child(odd){align-self:flex-end;background:#0b5a2d;color:#fff}.shc .bub2 i:nth-child(even){background:#fff;color:#111}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,210px));gap:14px}
 .sv{height:calc(100vh - 64px);overflow-y:auto;scroll-snap-type:y mandatory;background:#0e0f12}
 .sp{height:calc(100vh - 64px);scroll-snap-align:start;display:grid;place-items:center}
 .reel{position:relative;height:min(86vh,820px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:34px 28px;user-select:none}
@@ -487,7 +503,7 @@ function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forE
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
 function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
- if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='privacy'){cur='';privacyPage()}else if(h=='short'||h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
+ if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='privacy'){cur='';privacyPage()}else if(h=='short'){cur='short';shortsList()}else if(h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
  else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b);guard(a)}else home();
  nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0);if(cur!='short')clearTimeout(RT)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
@@ -533,7 +549,11 @@ function ad(i){if(ADSENSE.client){if(!window._ads){window._ads=1;const sc=docume
  return `<a class="ad" href="${a.u}" ${ext?'target="_blank" rel="noopener sponsored"':''}><span class="adl">광고</span><div><b>${a.t}</b><span class="d">${a.d}</span></div><span class="go">${a.g}</span></a>`}
 /* v21 숏강의(릴스형 슬라이드) */
 const SH=window.SHORTS||[];let RT;
-function srow(){return SH.length?`<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">최신 트렌드 · 꿀팁을 슬라이드로</span><a href="#short">모두 보기 →</a></div><div class="srow">${SH.map(x=>`<a class="sc" href="#s/${x.id}" style="background:linear-gradient(160deg,${x.c},#111)"><small>${x.tag}</small><b>${esc(x.t)}</b><em>${x.s.length}장 · 약 ${Math.max(1,Math.round(x.s.length*8/60))}분</em></a>`).join('')}</div></section>`:''}
+function scover(x){const c=(window.SHORT_COVERS||{})[x.id]||{th:'d',tag:x.tag,t:x.t,ft:'{n}장 · 1분'},n=x.s.length,
+ vis=c.vs?`<div class="vs2">${c.vs.map(v=>`<div>${mk(v)}</div>`).join('')}</div>`:c.num?`<div class="num">${esc(c.num)}</div>`:c.bub?`<div class="bub2">${c.bub.map(v=>`<i>${esc(v)}</i>`).join('')}</div>`:`<div class="em" aria-hidden="true">${c.e||'✨'}</div>`;
+ return `<a class="shc ${c.th}" href="#s/${x.id}" aria-label="${esc(x.t)}">${c.nw?'<span class="chip">NEW</span>':''}<div class="tag">${esc(c.tag)}</div><div class="t">${mk(c.t)}</div>${vis}<div class="ft"><span>${esc(c.ft.replace('{n}',n))}</span><span>▶</span></div></a>`}
+function srow(){return SH.length?`<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span><a href="#short">모두 보기 →</a></div><div class="srow">${SH.map(scover).join('')}</div></section>`:''}
+function shortsList(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span></div><div class="sgrid">${SH.map(scover).join('')}</div></section></div>`}
 /* v28 숏강의 카드뉴스 모양 — 장 종류: cover · vs · chat · steps · end (글 안 ==낱말== 은 형광펜) */
 const mk=t=>esc(t).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\n/g,'<br>');
 function slideHtml(x,i){let d=x.s[i];const n=x.s.length,num=String(i+1).padStart(2,'0');
