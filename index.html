@@ -125,6 +125,41 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 50px;colo
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 .empty{padding:50px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+
+/* v19: AI 티 빼기 — 회사 교육 포털 톤 */
+:root{--g:#1f5c3a;--g2:#2d7a4f;--gl:#eef3ef;--ink:#1a1a1a;--mut:#666;--line:#ddd;--soft:#f6f6f4;--r:4px;--sh:none}
+body{letter-spacing:0}
+header{background:#fff;backdrop-filter:none;border-bottom:1px solid #1a1a1a}
+.hb{height:58px}.logo{font-size:17px;font-weight:700;letter-spacing:.02em}.logo i{display:none}.logo b{color:var(--ink);font-weight:400;border-left:1px solid #bbb;padding-left:9px;margin-left:2px}
+.gnb a{border-radius:0;padding:19px 12px;font-weight:500;font-size:14.5px}.gnb a:hover,.gnb a[aria-current]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.srch input{border-radius:2px;border:1px solid var(--line);background:#fff;height:36px}.srch input:focus{box-shadow:none;border-color:#888}.srch svg{top:9px}
+.btn{border-radius:2px;height:36px;font-weight:600}.btn.big{border-radius:2px;height:46px}
+.av{border-radius:2px}
+.hero{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
+.slide{padding-top:40px;padding-bottom:48px;grid-template-columns:1fr 1fr}
+.slide .k{background:none;border-radius:0;padding:0;color:var(--g);font-weight:600;font-size:13px;margin-bottom:10px}
+.slide h1{font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em}
+.slide p{color:#555;font-size:15.5px}
+.slide .pic{transform:none;border-radius:2px;box-shadow:none;border:1px solid var(--line)}
+.slide .btn.p{height:42px!important;border-radius:2px!important}
+.hdots button{background:#bbb;border-radius:0;height:3px;width:18px}.hdots button[aria-current]{background:var(--ink);width:36px}
+.hctl button{border-color:#bbb;color:#333;border-radius:0}
+.sh h2{font-size:19px;font-weight:700}
+.chips{gap:0;border-bottom:1px solid var(--line)}.chip{border:0;border-radius:0;background:none;height:42px;padding:0 14px;font-weight:500;color:#555}
+.chip[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+.card:hover{transform:none}.card:hover h3{text-decoration:underline}.card:hover .th img{transform:none}
+.th{border-radius:2px;border:1px solid #e6e6e6}.th .dur{border-radius:0;font-weight:500}.th .bdg{border-radius:0;font-weight:600}
+.th.doc{background:#f1efe9;color:var(--ink);font-weight:700;border:1px solid #e0ddd4}
+.tags span{border-radius:0;font-weight:500;background:none;border:1px solid #ddd;color:#555}.tags .free{background:none;color:var(--g);border-color:#c5d6cb}
+.cont,.mi,.tc,.step,.ins,.cur,.empty{border-radius:2px;box-shadow:none}
+.bar,.bar i{border-radius:0}.bar i{background:var(--g)}
+.on,.off{border-radius:0}
+.cb{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}.crumb,.cb p,.cb .meta{color:#555}
+.side{border-radius:2px;box-shadow:none;margin-top:-180px}
+.ck{border-radius:0}.ck.y{box-shadow:none}
+.room{background:#111}.stage video,.stage iframe{border-radius:0}.ctl button{border-radius:2px}
+.toast{border-radius:2px}.rv{transform:none}
+
 @media(max-width:900px){.gnb{display:none}.slide{grid-template-columns:1fr;padding-top:36px}.slide .pic{display:none}.cb .wrap,.cd,.room{grid-template-columns:1fr}.side{position:static;margin-top:20px}.pane{position:static;max-height:none}.cont,.mi{grid-template-columns:1fr}.road,.band .wrap{grid-template-columns:1fr 1fr}.srch{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header,footer,.noprint{display:none!important}}
@@ -132,14 +167,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 50px;colo
 </head>
 <body>
 <header><div class="wrap hb">
- <a class="logo" href="#"><i>H</i>휴롬 <b>에듀</b></a>
+ <a class="logo" href="#"><i>H</i>HUROM <b>교육</b></a>
  <nav class="gnb" id="gnb" aria-label="주 메뉴"></nav>
- <label class="srch"><input id="q" type="search" placeholder="배우고 싶은 걸 찾아보세요 (예: 프롬프트, OneDrive)" aria-label="강의 찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+ <label class="srch"><input id="q" type="search" placeholder="강좌 검색" aria-label="강의 찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
  <div class="me" id="me"></div>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap">휴롬 에듀 · 휴롬 임직원 AI 학습 공간 · AX팀 운영<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도와 노트는 이 기기에만 저장됩니다.</div></footer>
 <script src="data.js"></script>
+<script src="msal-browser.min.js"></script>
 <script>
 const S=(window.EDU&&EDU.series)||[];
 const $=s=>document.querySelector(s),app=$('#app');
@@ -154,9 +190,9 @@ const TUT=[
  {id:'a',name:'강도윤',role:'팀장'},{id:'d',name:'최하은',role:'팀장'},
  {id:'c',name:'박정석',role:'부장'},{id:'e',name:'이준',role:'선임'},{id:'f',name:'오미선',role:'이사'},{id:'g',name:'서태호',role:'코치'}];
 const META={
- native:{t:null,lv:'입문',cat:'ai',hero:'AI가 처음이어도 괜찮아요',sub:'3분짜리 13화로 AI 기초부터 에이전트까지'},
- creator:{t:null,lv:'중급',cat:'mkt',hero:'AI로 만드는 마케팅 콘텐츠',sub:'광고 · 영상 · IMC까지 11화, 바로 써먹는 실전'},
- m365:{t:'b',lv:'초급',cat:'m365',hero:'민선생 과장의 M365 아카데미',sub:'OneDrive · Copilot · Word→PPT · Excel, 업무에 바로'},
+ native:{t:null,lv:'입문',cat:'ai',hero:'AI 네이티브 되기',sub:'AI 기초부터 에이전트까지, 회당 3분 · 13회'},
+ creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
+ m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생 과장'},
  m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
 const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};
@@ -179,13 +215,13 @@ function card(s){
  <div class="tags"><span class="free">사내 무료</span><span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
 
 function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['road','road','로드맵'],['tutors','tutors','강사진'],['me','me','내 학습']].map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
- const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a>`:`<button class="btn" id="login">이름 넣기</button>`;
+ const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a><button class="btn" onclick="logout()" style="margin-left:8px">로그아웃</button>`:`<button class="btn" id="login">이름 넣기</button>`;
  const b=$('#login');if(b)b.onclick=()=>{const n=prompt('이름을 적어 주세요 (수료증·진도에 쓰여요)','');if(n){localStorage.edu_name=n.trim();route()}}}
 
 let CAT='all',heroT;
 function home(){
  const feat=S.filter(s=>meta(s).hero);
- const hero=`<section class="hero"><div class="slides" id="sl">${feat.map(s=>`<div class="slide"><div><span class="k">${isDoc(s)?'교안':'영상 강좌'} · ${s.items.length}강</span><h1>${esc(meta(s).hero)}</h1><p>${esc(meta(s).sub)}</p><a class="btn p" style="height:50px;padding:0 26px;font-size:16px" href="#c/${s.id}">강좌 보러 가기 →</a></div><div class="pic"><img src="${timg(s,1)}" alt=""></div></div>`).join('')}</div>
+ const hero=`<section class="hero"><div class="slides" id="sl">${feat.map(s=>`<div class="slide"><div><span class="k">${isDoc(s)?'교안':'영상 강좌'} · ${s.items.length}강</span><h1>${esc(meta(s).hero)}</h1><p>${esc(meta(s).sub)}</p><a class="btn p" style="height:50px;padding:0 26px;font-size:16px" href="#c/${s.id}">강좌 보기</a></div><div class="pic"><img src="${timg(s,1)}" alt=""></div></div>`).join('')}</div>
  <div class="hdots">${feat.map((_,i)=>`<button aria-label="${i+1}번 배너" data-i="${i}"></button>`).join('')}</div><div class="hctl"><button data-d="-1" aria-label="이전">‹</button><button data-d="1" aria-label="다음">›</button></div></section>`;
  const l=lastKey();let cont='';
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
@@ -220,7 +256,7 @@ function course(id){
  <section class="sec" id="cur" style="padding-top:22px"><div class="sh"><h2>커리큘럼</h2><span class="sub">${done(s)}/${s.items.length} 완료</span></div>
  <div class="cur">${s.items.map(i=>`<a href="#${key(s,i.n)}">${ck((P[key(s,i.n)]||{}).done)}<span class="n">${pad(i.n)}</span><span class="t">${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):'교안'}</span></a>`).join('')}</div></section>
  <section class="sec" id="ins"><div class="sh"><h2>강사 소개</h2></div><div class="ins">${t?`<img src="t/${t.id}.jpg" alt=""><div><b>${t.name} ${t.role}</b><div class="meta" style="margin-top:4px">${t.what||''}</div><div class="note" style="margin-top:6px">AI로 만든 가상 강사입니다. 강의 내용은 휴롬 AX팀이 만들고 검토했습니다.</div></div>`:'휴롬 AI 아카데미'}</div></section>
- <section class="sec" id="rev"><div class="sh"><h2>이 강좌 어땠나요?</h2></div><div class="chips" style="margin:0">${['😍 아주 좋아요','🙂 괜찮아요','🤔 어려워요'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${localStorage['edu_rate_'+id]==r}">${r}</button>`).join('')}</div><p class="note">고를 때마다 이 기기에 남고, 다음 강좌를 고치는 데 씁니다.</p></section>
+ <section class="sec" id="rev"><div class="sh"><h2>강좌 평가</h2></div><div class="chips" style="margin:0">${['도움이 됐어요','보통이에요','어려웠어요'].map(r=>`<button class="chip" data-r="${r}" aria-pressed="${localStorage['edu_rate_'+id]==r}">${r}</button>`).join('')}</div><p class="note">고를 때마다 이 기기에 남고, 다음 강좌를 고치는 데 씁니다.</p></section>
  </div>
  <aside class="side">${thumb(s,1)}<div class="in"><div class="meta">내 진도 ${p}%</div><div class="bar" style="margin:8px 0 16px"><i style="width:${p}%"></i></div>
  <a class="btn p big" href="#${key(s,first.n)}">${p?'이어서 학습하기':'지금 바로 시작'} ▶</a>
@@ -242,7 +278,7 @@ function room(sid,n){
  <div class="nt"><div class="note" style="margin-bottom:6px">📝 내 노트 (이 기기에 저장)</div><textarea id="nt" placeholder="배운 것, 해 볼 것을 적어 두세요">${esc(NOTE[k]||'')}</textarea></div></aside></div>`;
  P[k]=Object.assign(P[k]||{},{at:Date.now()});save();
  const mark=()=>{P[k].done=1;save();const b=$('#mk');if(b)b.textContent='✓ 다 들음';
-  if(done(s)==s.items.length)toast('🎉 강좌를 다 들었어요! 내 학습에서 수료증을 받으세요')};
+  if(done(s)==s.items.length)toast('수강 완료. 내 학습에서 수료증을 받을 수 있습니다.')};
  $('#mk').onclick=mark;
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=key(s,b.dataset.go));
  $('#nt').oninput=e=>{NOTE[k]=e.target.value;localStorage.edu_note=JSON.stringify(NOTE)};
@@ -275,7 +311,15 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterva
  else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b)}else home();
  nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
-addEventListener('hashchange',route);route();
+const MS=new msal.PublicClientApplication({auth:{clientId:'54383497-d81d-487a-8fd4-92dabce3f794',authority:'https://login.microsoftonline.com/9ed88ac7-c72f-409f-ba79-cd1ba89ca471',redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
+function gate(msg){document.body.insertAdjacentHTML('beforeend',`<div id="gate" style="position:fixed;inset:0;z-index:99;background:#f6f7f9;display:grid;place-items:center;font-family:inherit"><div style="width:min(380px,90vw);background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:32px 28px;text-align:center"><div style="font-weight:700;font-size:20px;margin-bottom:6px">휴롬 에듀</div><div style="color:#5b6470;font-size:14px;margin-bottom:22px">휴롬 회사 계정으로 로그인해 주세요</div><button id="msin" style="width:100%;display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;border:1px solid #8c8c8c;border-radius:4px;background:#fff;font-size:15px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 21 21"><rect width="10" height="10" fill="#f25022"/><rect x="11" width="10" height="10" fill="#7fba00"/><rect y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>Microsoft 365로 로그인</button>${msg?`<div style="color:#b42318;font-size:13px;margin-top:14px">${msg}</div>`:''}</div></div>`);
+ $('#msin').onclick=()=>MS.loginRedirect({scopes:['openid','profile'],prompt:'select_account'})}
+function setUser(a){localStorage.edu_name=a.name||a.username;localStorage.edu_mail=a.username}
+window.logout=()=>{localStorage.removeItem('edu_name');MS.logoutRedirect({postLogoutRedirectUri:location.origin+location.pathname})};
+MS.handleRedirectPromise().then(r=>{const a=r&&r.account||MS.getAllAccounts()[0];
+ if(a){MS.setActiveAccount(a);setUser(a);addEventListener('hashchange',route);route()}
+ else gate("")}).catch(e=>{
+ if(/AADSTS50011|AADSTS500113/.test(e.message)){addEventListener('hashchange',route);route()} else gate('로그인하지 못했어요. 다시 눌러 주세요.')});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
