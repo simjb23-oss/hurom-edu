@@ -278,6 +278,7 @@ const META={
  creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
  m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생 과장'},
  m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
+let PF='all';const PFS=[['all','전체'],['free','무료'],['paid','유료']];
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
 const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};
 const tut=s=>TUT.find(t=>t.id==meta(s).t);
@@ -311,17 +312,18 @@ function home(){
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
   if(it){const w=it.dur&&P[l].t?Math.min(100,P[l].t/it.dur*100):pct(s);
    cont=`<section class="sec rv"><div class="sh"><h2>이어서 학습하기</h2></div><div class="cont">${thumb(s,n)}<div><div class="meta">${esc(fix(s.name))}</div><h3 style="margin:6px 0 12px;font-size:19px">${pad(it.n)}. ${esc(fix(it.title))}</h3><div class="bar" style="max-width:420px"><i style="width:${w}%"></i></div><div class="meta" style="margin-top:8px">강좌 진도 ${pct(s)}% · ${done(s)}/${s.items.length}강</div></div><a class="btn p" href="#${l}">이어 보기 ▶</a></div></section>`}}
- const list=S.filter(s=>CAT=='all'||meta(s).cat==CAT);
+ const list=S.filter(s=>(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
  const all=S.reduce((a,s)=>a+s.items.length,0),min=S.reduce((a,s)=>a+tot(s),0);
  app.innerHTML=hero+`<div class="wrap">
- <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div>
+ <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div><div class="chips" role="group" aria-label="가격" style="margin-top:-6px">${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>
  ${cont}
  ${introSec()}
  <section class="sec"><div class="sh"><h2>${CAT=='all'?'전체 강좌':CATS.find(c=>c[0]==CAT)[1]}</h2><span class="sub">${list.length}개 강좌</span></div><div class="grid">${list.map(card).join('')}</div></section>
  ${srow()}${trendSec()}${ad(0)}<section class="sec rv"><div class="sh"><h2>처음이라면 이 순서로</h2><a href="#road">로드맵 전체 →</a></div>${road()}</section>
  <section class="sec rv"><div class="sh"><h2>강사진</h2><span class="sub">모두 AI로 만든 가상 강사입니다</span><a href="#tutors">모두 보기 →</a></div>${tgrid(TUT.slice(0,6))}</section></div>
  <div class="band rv"><div class="wrap"><div><b data-n="${S.length}">0</b><span>강좌</span></div><div><b data-n="${all}">0</b><span>강의</span></div><div><b data-n="${Math.round(min/60)}">0</b><span>분 분량</span></div><div><b data-n="${S.reduce((a,s)=>a+done(s),0)}">0</b><span>내가 들은 강의</span></div></div></div>`;
- document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
+ document.querySelectorAll('.chip.pf').forEach(b=>b.onclick=()=>{PF=b.dataset.pf;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
+ document.querySelectorAll('.chip:not(.pf)').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home();document.querySelector('.chips').scrollIntoView({block:'start'})});
  let hi=0;const sl=$('#sl'),dots=[...document.querySelectorAll('.hdots button')];
  const go=i=>{hi=(i+feat.length)%feat.length;sl.style.transform=`translateX(-${hi*100}%)`;sl.querySelectorAll('.slide').forEach((x,j)=>x.classList.toggle('on2',j==hi));dots.forEach((d,j)=>d.toggleAttribute('aria-current',j==hi))};
  dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));document.querySelectorAll('.hctl button').forEach(b=>b.onclick=()=>go(hi+ +b.dataset.d));
@@ -353,6 +355,7 @@ function course(id){
 function room(sid,n){
  const s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);if(!it)return location.hash='';
  const k=key(s,n),idx=s.items.indexOf(it),nx=s.items[idx+1],pv=s.items[idx-1],src=`v/${s.id}/${pad(n)}/`;
+ if(biz(s).price&&idx>=2&&!unlocked()){app.innerHTML=`<div class="wrap"><div class="empty" style="padding:60px 20px"><div style="font-size:40px">🔒</div><h2 style="margin:10px 0">유료 강의입니다</h2><p>「${esc(fix(s.name))}」은 ${won(biz(s).price)} 유료 과정입니다. 1~2강은 무료 미리보기로 들을 수 있어요.</p><p class="note">결제는 준비 중입니다. 시범 운영 기간에는 회사 계정으로 로그인하면 모두 열립니다.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><a class="btn" href="#${key(s,s.items[0].n)}">1강 미리보기</a><a class="btn p" href="#c/${s.id}">강좌로 돌아가기</a></div></div></div>`;return}
  const media=isDoc(s)?`<iframe class="doc" src="${it.file}" title="교안"></iframe>`:`<video id="v" controls playsinline preload="metadata" poster="${src}thumb.jpg"><source src="${src}video.mp4" type="video/mp4">${it.sub?`<track kind="subtitles" srclang="ko" label="한국어" src="${src}sub.vtt" default>`:''}</video>`;
  app.innerHTML=`<div class="room"><div class="stage">${media}
  <h1>${pad(it.n)}. ${esc(fix(it.title))}</h1><div class="meta">${esc(fix(s.name))} · ${tut(s)?tut(s).name+' '+tut(s).role:''}${it.dur?' · '+mm(it.dur):''}</div>
@@ -403,7 +406,7 @@ function badges(){const C=JSON.parse(localStorage.edu_cert||'{}'),n=Object.keys(
  const B=[['🌱','AI 입문','강좌 1개 수료',n>=1],['🔧','AI 실무','강좌 2개 수료 + 실습 5개',n>=2&&pr>=5],['🏅','AI 리더','강좌 3개 수료 + 실습 10개',n>=3&&pr>=10]];
  return `<section class="sec"><div class="sh"><h2>내 배지</h2><span class="sub">수료 ${n}개 · 실습 ${pr}개</span></div><div class="road ns">${B.map(([i,t,d,ok])=>`<div class="step" style="${ok?'':'opacity:.45'}"><h4>${i} ${t}</h4><p>${d}</p><div class="note" style="margin-top:8px">${ok?'● 받음':'아직'}</div></div>`).join('')}</div></section>`}
 /* 직무별 로드맵 */
-const JOBS=[['영업','native','m365','creator','고객 메일 · 제안서 · 회의록을 AI로'],['마케팅','native','creator','m365','광고 문구 · 숏폼 · 상세페이지를 AI로'],['R&D','native','m365','creator','자료 조사 · 실험 기록 · 문서 정리를 AI로'],['생산 · 품질','native','m365','creator','작업 표준 · 불량 보고 · 데이터 정리를 AI로'],['경영지원','m365','native','creator','엑셀 · 보고서 · 결재 문서를 AI로']];
+const JOBS=[['영업','native','m365','creator','고객 메일 · 제안서 · 회의록을 AI로'],['마케팅','native','creator','m365','광고 문구 · 숏폼 · 상세페이지를 AI로'],['R&D','native','m365','creator','자료 조사 · 실험 기록 · 문서 정리를 AI로'],['생산 · 품질','native','m365','creator','작업 표준 · 불량 보고 · 데이터 정리를 AI로'],['경영지원','m365','native','creator','Excel · 보고서 · 결재 문서를 AI로']];
 function jobRoad(){const nm=id=>{const s=S.find(x=>x.id==id);return s?`<a href="#c/${id}">${esc(fix(s.name))}</a>`:''};
  return `<section class="sec"><div class="sh"><h2>직무별 로드맵</h2><span class="sub">입문 → 실무 → 심화</span></div><div class="road ns">${JOBS.map(([j,a,b,c,d])=>`<div class="step"><h4>${j}</h4><p>${d}</p><div class="note" style="margin-top:10px;line-height:1.9">① ${nm(a)}<br>② ${nm(b)}<br>③ ${nm(c)}</div></div>`).join('')}</div></section>`}
 /* 최신 트렌드 */
@@ -429,9 +432,10 @@ function adminPage(){if(!isAdmin()){app.innerHTML='<div class="wrap"><div class=
 const BIZ={native:{price:0},m365doc:{price:0},creator:{price:39000,gov:1},m365:{price:29000,gov:1}};
 const biz=s=>BIZ[s.id]||{price:0};
 const won=n=>n.toLocaleString('ko-KR')+'원';
+const unlocked=()=>/@hurom\.com$/i.test(localStorage.edu_owner||'');
 function priceTags(s){const b=biz(s);return (b.price?`<span class="paid">유료 ${won(b.price)}</span>`:'<span class="free">무료</span>')+(b.gov?'<span class="gov">정부지원</span>':'')}
 function bizBanner(s){const b=biz(s);if(!b.price&&!b.gov)return '';
- return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}</b> — 1~2강은 무료 미리보기입니다. 지금은 시범 운영 중이라 모든 강의를 무료로 열어 두었습니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
+ return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}</b> — 1~2강은 무료 미리보기입니다. 3강부터는 유료이며, 시범 운영 기간에는 회사 계정으로 로그인하면 모두 열립니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
 const GOV_PASS=(pr,sc)=>pr>=80&&sc>=60;
 function govRows(){return S.filter(s=>biz(s).gov).map(s=>{const secs=s.items.reduce((a,i)=>a+((P[key(s,i.n)]||{}).t||0),0);
  const qs=s.items.filter(i=>window.QZK&&QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),sc=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):0;
