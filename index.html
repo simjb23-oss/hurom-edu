@@ -197,8 +197,6 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .tc img{transition:transform .4s}.tc:hover img{transform:scale(1.05)}
 .toast{animation:up .3s both}
 #gate>div{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-::view-transition-old(root){animation:.22s ease-in both fadeOut}
-::view-transition-new(root){animation:.38s cubic-bezier(.2,.7,.2,1) both up}
 @keyframes fadeOut{to{opacity:0;transform:translateY(-6px)}}
 
 @media(max-width:900px){.gnb{display:none}.slide{grid-template-columns:1fr;padding-top:36px}.slide .pic{display:none}.cb .wrap,.cd,.room{grid-template-columns:1fr}.side{position:static;margin-top:20px}.pane{position:static;max-height:none}.cont,.mi{grid-template-columns:1fr}.road,.band .wrap{grid-template-columns:1fr 1fr}.srch{display:none}}
@@ -463,8 +461,7 @@ function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 
  const R=route;let first=true;
  window.route=function(){const run=()=>{R();stagger()};
   tb.innerHTML='<i></i>';
-  if(first||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){first=false;run();app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');return}
-  document.startViewTransition(run)};
+  first=false;run();app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')};
  function stagger(){document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%8)));
   document.querySelectorAll('.cur,.pl,.mine,.road,.tg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,12))))}
 })();
