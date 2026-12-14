@@ -236,6 +236,23 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .rv,.rv.in,.card,.grid>*,.cur>*,.pl>*,.mine>*,.road>*,.tg>*{opacity:1!important;transform:none!important;animation:none!important}
 .tags .paid{background:#fff4e5;color:#b54708;border:1px solid #fedf89}.tags .gov{background:#eef4ff;color:#1d4ed8;border:1px solid #c7d7fe}.bizb{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;font-size:14px;line-height:1.7}
 .pvt{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;z-index:3}.pvo{position:absolute;inset:0;background:rgba(10,12,16,.86);color:#fff;display:grid;place-items:center;text-align:center;z-index:4;border-radius:inherit}.pvo h3{margin:8px 0}.pvo p{color:#cfd4dc;margin:0 0 14px}
+/* v28 숏강의 카드뉴스 */
+.reel{justify-content:flex-start;padding:46px 26px 60px;font-family:inherit}
+.reel.dk{background:#0d0f0e;color:#fff}.reel.lt{background:#fff;color:#111;box-shadow:0 0 0 1px #e5e7eb}
+.reel.lt .bars i{background:#0002}.reel.lt .bars i b{background:#111}.reel.lt .ft{color:#888}.reel.lt .ac button{background:#0000000f;color:#111}
+.reel .tg{display:none}
+.reel .cn{font-size:13px;font-weight:700;color:#1f9d55;margin-bottom:10px}
+.reel h2{font-size:clamp(26px,3.6vh,34px);line-height:1.3;font-weight:800;margin:0 0 22px;letter-spacing:-.02em}
+.reel h2.cv{font-size:clamp(34px,5.2vh,48px);line-height:1.2}
+.reel mark{background:linear-gradient(transparent 55%,#22c55e 55%);color:inherit;padding:0 2px}.reel.lt mark{background:linear-gradient(transparent 55%,#bbf7d0 55%)}
+.reel .ce{font-size:72px;margin-top:auto}.reel .hook{margin-top:auto;font-size:15px;color:#c9cfcb;line-height:1.6}.reel .ce+.hook{margin-top:14px}
+.reel .sub{font-size:16px;color:#c9cfcb}.reel .tx{font-size:clamp(17px,2.4vh,20px);line-height:1.7;color:#333}
+.reel .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reel .vs>div{background:#f1f3f2;border-radius:12px;padding:16px 14px;font-size:15px;line-height:1.8}.reel .vs>div.on{background:#167a3e;color:#fff}.reel .vs b{display:block;font-size:13px;margin-bottom:8px}
+.reel .bub{margin-left:auto;background:#167a3e;color:#fff;border-radius:16px 16px 4px 16px;padding:11px 16px;font-size:15px;max-width:85%;margin-bottom:14px}
+.reel .stp{list-style:none;counter-reset:n;padding:0;margin:0}.reel .stp li{counter-increment:n;display:flex;gap:12px;align-items:center;padding:11px 0;font-size:15.5px;border-bottom:1px solid #e9ecea}.reel .stp li:last-child{border:0}
+.reel .stp li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:#167a3e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.reel .stp.box{background:#f1f3f2;border-radius:12px;padding:6px 14px}
+.reel.end .ac{display:none}.reel .eb{position:absolute;left:20px;right:20px;bottom:56px;display:flex;gap:10px;z-index:3}.reel .eb[hidden]{display:none}.reel .eb>*{flex:1;height:46px;border-radius:99px;border:1.5px solid #fff;background:none;color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer;text-decoration:none}
 </style>
 </head>
 <body>
@@ -517,20 +534,33 @@ function ad(i){if(ADSENSE.client){if(!window._ads){window._ads=1;const sc=docume
 /* v21 숏강의(릴스형 슬라이드) */
 const SH=window.SHORTS||[];let RT;
 function srow(){return SH.length?`<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">최신 트렌드 · 꿀팁을 슬라이드로</span><a href="#short">모두 보기 →</a></div><div class="srow">${SH.map(x=>`<a class="sc" href="#s/${x.id}" style="background:linear-gradient(160deg,${x.c},#111)"><small>${x.tag}</small><b>${esc(x.t)}</b><em>${x.s.length}장 · 약 ${Math.max(1,Math.round(x.s.length*8/60))}분</em></a>`).join('')}</div></section>`:''}
+/* v28 숏강의 카드뉴스 모양 — 장 종류: cover · vs · chat · steps · end (글 안 ==낱말== 은 형광펜) */
+const mk=t=>esc(t).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\n/g,'<br>');
+function slideHtml(x,i){let d=x.s[i];const n=x.s.length,num=String(i+1).padStart(2,'0');
+ if(Array.isArray(d)){const[h,p]=d;d=i==0?{k:'cover',h:'=='+h+'==',hook:p}:i==n-1?{k:'end',h,sub:p}:{k:'text',lb:'',h,p}}
+ const lb=d.lb!=null?d.lb:'';const top=`<div class="cn">${num}${lb?' · '+esc(lb):''}</div>`;
+ if(d.k=='cover')return {dk:1,h:`<div class="cn">${esc(x.tag)} · 1분</div><h2 class="cv">${mk(d.h)}</h2>${d.e?`<div class="ce">${d.e}</div>`:''}<p class="hook">${mk(d.hook||'')}${d.hook?' →':''}</p>`};
+ if(d.k=='vs')return {h:`${top}<h2>${mk(d.h)}</h2><div class="vs"><div><b>${esc(d.a.t)}</b>${mk(d.a.x)}</div><div class="on"><b>${esc(d.b.t)}</b>${mk(d.b.x)}</div></div>`};
+ if(d.k=='chat')return {h:`${top}<h2>${mk(d.h)}</h2><div class="bub">${mk(d.q)}</div><ol class="stp box">${d.l.map(t=>`<li>${mk(t)}</li>`).join('')}</ol>`};
+ if(d.k=='steps')return {h:`${top}<h2>${mk(d.h)}</h2><ol class="stp">${d.l.map(t=>`<li>${mk(t)}</li>`).join('')}</ol>`};
+ if(d.k=='end')return {dk:1,end:1,h:`<div class="cn">${num} · 오늘 해 볼 것</div><h2 class="cv">${mk(d.h)}</h2><p class="sub">${mk(d.sub||'')}</p>`};
+ return {h:`${top}<h2>${mk(d.h)}</h2><p class="tx">${mk(d.p||'')}</p>`}}
+
 function shortsPage(start){const LK=JSON.parse(localStorage.edu_like||'{}');
- app.innerHTML=`<div class="sv" id="sv">${SH.map((x,si)=>`<div class="sp" data-si="${si}" id="sp-${x.id}"><div class="reel" style="background:linear-gradient(165deg,${x.c} 0%,#0b0c0f 100%)"><div class="bars">${x.s.map(()=>'<i><b></b></i>').join('')}</div><span class="tg">${x.tag}</span><div class="bd"></div>
+ app.innerHTML=`<div class="sv" id="sv">${SH.map((x,si)=>`<div class="sp" data-si="${si}" id="sp-${x.id}"><div class="reel dk"><div class="bars">${x.s.map(()=>'<i><b></b></i>').join('')}</div><span class="tg">${x.tag}</span><div class="bd"></div>
  <div class="tp"><button data-dir="-1" aria-label="이전 장"></button><button data-dir="1" aria-label="다음 장"></button></div>
- <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="ft">AI 에듀랩 숏강의 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
+ <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="eb" hidden><button data-like="${x.id}">📌 저장</button><a href="${x.qz?'#'+x.qz:'#road'}">📝 퀴즈 3문항</a></div><div class="ft">AI 에듀랩 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
  const sv=$('#sv');let cur=-1,idx=0,paused=false;
- const show=()=>{clearTimeout(RT);const x=SH[cur],el=sv.children[cur],[h,p]=x.s[idx];
-  el.querySelector('.bd').innerHTML=`<div class="no">${esc(x.t)} · ${idx+1}/${x.s.length}</div><h2>${esc(h)}</h2><p>${esc(p)}</p>`;
+ const show=()=>{clearTimeout(RT);const x=SH[cur],el=sv.children[cur],r=slideHtml(x,idx),rl=el.querySelector('.reel');
+  rl.classList.toggle('dk',!!r.dk);rl.classList.toggle('lt',!r.dk);rl.classList.toggle('end',!!r.end);
+  el.querySelector('.bd').innerHTML=r.h;const eb=el.querySelector('.eb');eb.hidden=!r.end;
   el.querySelectorAll('.bars b').forEach((b,j)=>{b.style.transition='none';b.style.width=j<idx?'100%':'0';if(j==idx&&!paused){b.offsetWidth;b.style.transition='width 8s linear';b.style.width='100%'}});
   if(!paused)RT=setTimeout(()=>{if(idx<x.s.length-1){idx++;show()}else if(cur<SH.length-1)sv.children[cur+1].scrollIntoView({behavior:'smooth'})},8000)};
  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&+e.target.dataset.si!=cur){cur=+e.target.dataset.si;idx=0;paused=false;show();history.replaceState(null,'','#s/'+SH[cur].id)}}),{root:sv,threshold:.6});
  [...sv.children].forEach(c=>io2.observe(c));
  sv.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{const x=SH[cur];idx=Math.min(x.s.length-1,Math.max(0,idx+ +b.dataset.dir));show()});
  sv.querySelectorAll('[data-pause]').forEach(b=>b.onclick=()=>{paused=!paused;b.textContent=paused?'▶':'❚❚';show()});
- sv.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const L=JSON.parse(localStorage.edu_like||'{}');L[b.dataset.like]=!L[b.dataset.like];localStorage.edu_like=JSON.stringify(L);b.textContent=L[b.dataset.like]?'♥':'♡';toast(L[b.dataset.like]?'저장했어요':'저장을 풀었어요')});
+ sv.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const L=JSON.parse(localStorage.edu_like||'{}');L[b.dataset.like]=!L[b.dataset.like];localStorage.edu_like=JSON.stringify(L);if(!b.closest('.eb'))b.textContent=L[b.dataset.like]?'♥':'♡';toast(L[b.dataset.like]?'저장했어요':'저장을 풀었어요')});
  const t=start&&document.getElementById('sp-'+start);if(t)t.scrollIntoView();}
 
 
