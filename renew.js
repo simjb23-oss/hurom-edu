@@ -98,6 +98,18 @@ window.tutors=function(){const on=TUT.filter(t=>t.on).length+CATS2.filter(c=>c[3
  <p class="note" style="margin:-6px 0 16px">사람 강사 사진 · 목소리는 AI로 만든 가상 인물이고, 고양이 친구들은 휴롬허브 캐릭터입니다. 대기 중인 친구는 새 강좌가 생기면 맡습니다.</p>${ctgrid()}</section></div>`};
 
 /* 첫 화면 */
+/* v33 첫 화면 5구역 — 숏강의 한 줄(전체 · 키워드 사전 탭, 업 많은 순 최대 8) + 퀴즈 */
+let STAB='all';
+function srowT(){if(!SH.length)return'';const L=SH.filter(x=>STAB=='all'||x.kw).slice(0,8);
+ return `<section class="sec" id="shsec"><div class="sh"><h2>1분 숏강의</h2><span class="sub">뉴스 속 AI 낱말 · 따라 하는 꿀팁, 1분이면 끝</span><a href="#short">모두 보기 →</a></div>
+ <div class="chips" role="tablist" style="margin:0 0 14px"><button class="chip st" data-st="all" aria-pressed="${STAB=='all'}">전체</button><button class="chip st" data-st="kw" aria-pressed="${STAB=='kw'}">키워드 사전</button></div>
+ <div class="srow">${L.map(x=>scover(x)).join('')}</div></section>`}
+function bindSrowT(){document.querySelectorAll('.chip.st').forEach(b=>b.onclick=e=>{e.stopPropagation();STAB=b.dataset.st;const o=$('#shsec');if(o){o.outerHTML=srowT();bindSrowT()}})}
+function quizSec(){return `<section class="sec"><div class="sh"><h2>오늘의 퀴즈</h2><span class="sub">3문제 · 1분 · 고양이와 함께</span><a href="#quiz">모두 보기 →</a></div>
+ <a class="qteaser" href="#quiz"><img src="${W(8)}" alt=""><div><b>오늘 배운 거, 3문제로 확인해 볼까요?</b><span>맞히면 +10점 · 연속 정답 보너스</span></div><span class="go">퀴즈 풀기 ▶</span></a></section>`}
+(function(){const c=document.createElement('style');c.textContent=`.qteaser{display:flex;align-items:center;gap:18px;padding:14px 22px;border-radius:18px;background:linear-gradient(120deg,#f1f8e6,#fff8e1);border:1px solid #e6edd6;color:inherit;text-decoration:none}
+.qteaser img{height:110px}.qteaser b{display:block;font-size:19px;margin-bottom:4px}.qteaser span{color:#666;font-size:14px}.qteaser .go{margin-left:auto;background:var(--g);color:#fff;font-weight:800;padding:12px 20px;border-radius:99px;white-space:nowrap}
+#shsec .chip.st{cursor:pointer}#shsec .srow{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:200px;gap:14px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;scroll-snap-type:x mandatory}#shsec .srow>*{scroll-snap-align:start;min-width:0}@media(max-width:640px){.qteaser{flex-wrap:wrap}.qteaser .go{margin-left:0}}`;document.head.appendChild(c)})();
 window.home=function(){
  const first=S.find(s=>s.id=='native')||S[0];
  const hero=`<section class="c-hero"><div class="t"><h1>하루 3분,<br><em>일이 쉬워지는 AI</em></h1><p>짧은 강의 · 퀴즈 · 숏강의로 오늘 바로 써먹는 실무 AI</p>
@@ -106,15 +118,14 @@ window.home=function(){
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
   if(it)cont=`<section class="sec"><div class="sh"><h2>이어서 학습하기</h2></div><div class="cont">${thumb(s,n)}<div><div class="meta">${esc(fix(s.name))}</div><h3 style="margin:6px 0 12px;font-size:19px">${pad(it.n)}. ${esc(fix(it.title))}</h3><div class="bar" style="max-width:420px"><i style="width:${pct(s)}%"></i></div><div class="meta" style="margin-top:8px">강좌 진도 ${pct(s)}% · ${done(s)}/${s.items.length}강</div></div><a class="btn p" href="#${l}">이어 보기 ▶</a></div></section>`}
  const list=S.filter(s=>(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
- app.innerHTML=hero+`<div class="wrap">${cont}
+ app.innerHTML=hero+`<div class="wrap">
  <section class="sec"><div class="sh"><h2>나의 AI 여행 지도</h2><span class="sub">한 칸씩 지나가면 수료증까지</span><a href="#road">자세히 →</a></div>${tmap()}</section>
  <section class="sec"><div class="sh"><h2>오늘의 강좌</h2><span class="sub">${list.length}개 강좌</span></div>
  <div class="chips" role="group" aria-label="분야" style="margin:0 0 16px">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>${cgrid(list)}</section>
- ${srow()}${typeof trendSec=='function'?trendSec():''}${ad(0)}
- <section class="sec"><div class="sh"><h2>강사진</h2><span class="sub">사람 강사 + 휴롬허브 고양이 친구들</span><a href="#tutors">모두 보기 →</a></div>${ctgrid(6)}</section>
- ${introSec()}</div>`;
+ ${srowT()}${quizSec()}</div>`;
+ bindSrowT();
  document.querySelectorAll('.chip.pf').forEach(b=>b.onclick=()=>{PF=b.dataset.pf;home()});
- document.querySelectorAll('.chip:not(.pf)').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home()});
+ document.querySelectorAll('.chip:not(.pf):not(.st)').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;home()});
 };
 window.roadPage=function(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>나의 AI 여행 지도</h2><span class="sub">출발 → 숲 → 보물 → 성 → 수료</span></div>${tmap()}</section><section class="sec"><div class="sh"><h2>전체 강좌</h2></div>${cgrid(S)}</section></div>`};
 
