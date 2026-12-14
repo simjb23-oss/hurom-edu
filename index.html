@@ -277,7 +277,7 @@ const lastKey=()=>{let l=null;for(const k in P)if(P[k].at&&(!l||P[k].at>P[l].at)
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
 let CAT='all';
 const TUT=[
- {id:'b',name:'윤서아',role:'과장 · 30대',on:1,what:'M365 실습 (AI Academy)'},
+ {id:'b',name:'윤서아',role:'과장 · 30대',on:1,what:'M365 아카데미 영상 강의'},
  {id:'a',name:'강도윤',role:'팀장 · 40대'},{id:'d',name:'최하은',role:'팀장 · 40대'},
  {id:'c',name:'박정석',role:'부장 · 50대'},{id:'e',name:'이준',role:'선임 · 30대'},
  {id:'f',name:'오미선',role:'이사 · 50대'},{id:'g',name:'서태호',role:'코치 · 40대'}];
@@ -335,7 +335,7 @@ function lesson(s,n){const it=s.items.find(x=>x.n==n);if(!it)return course(s);co
  queueMicrotask(()=>setupVideo(s,it,k,nx));
  return `${head}<div class="ply"><div><div class="vbox"><video id="vid" controls playsinline preload="metadata" poster="${d}thumb.jpg" src="${d}video.mp4">${it.sub===false?'':`<track kind="subtitles" srclang="ko" label="한국어" src="${d}sub.vtt" default>`}</video></div>
  <div class="vtools"><div class="seg" role="group" aria-label="재생 속도">${[1,1.25,1.5,2].map(r=>`<button data-r="${r}" aria-pressed="${(+localStorage.edu_rate||1)==r}">${r}×</button>`).join('')}</div>
- <button class="btn gh" id="pip">⧉ 작은 창</button><a class="btn gh" href="${d}교안.pptx" download>⇩ 교안(PPT)</a>${nx?`<a class="btn" href="#${s.id}/${nx.n}" style="margin-left:auto">다음 강 →</a>`:`<button class="btn" style="margin-left:auto" onclick="cert('${s.id}')">🎓 수료증</button>`}</div>
+ <button class="btn gh" id="pip">⧉ 작은 창</button>${it.doc?`<a class="btn gh" href="${it.doc}" target="_blank" rel="noopener">↗ 교안 보기</a>`:`<a class="btn gh" href="${d}교안.pptx" download>⇩ 교안(PPT)</a>`}${nx?`<a class="btn" href="#${s.id}/${nx.n}" style="margin-left:auto">다음 강 →</a>`:`<button class="btn" style="margin-left:auto" onclick="cert('${s.id}')">🎓 수료증</button>`}</div>
  ${fbBox(k)}</div>${list}</div>`}
 function setupVideo(s,it,k,nx){const v=$('#vid');if(!v)return;const p=P[k]||{};
  v.playbackRate=+localStorage.edu_rate||1;
