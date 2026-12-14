@@ -281,7 +281,7 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 <main id="app"></main>
 <footer><div class="wrap">AI 에듀랩 · 누구나 듣는 실무 AI 학습 공간 · 운영 휴롬 AX팀<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도 · 노트 · 퀴즈 · 후기는 지금 이 기기에만 저장됩니다. · 「광고」 칸은 운영사 안내입니다. · <a href="#privacy">개인정보처리방침</a></div></footer>
 <script src="data.js"></script>
-<script src="quiz.js"></script><script src="shorts.js"></script>
+<script src="quiz.js"></script><script src="keyword-quiz.js"></script><script src="shorts.js"></script>
 <script src="msal-browser.min.js"></script>
 <script>
 const S=(window.EDU&&EDU.series)||[];
@@ -503,7 +503,7 @@ function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forE
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
 function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
- if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='privacy'){cur='';privacyPage()}else if(h=='short'){cur='short';shortsList()}else if(h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
+ if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='privacy'){cur='';privacyPage()}else if(h=='short'){cur='short';shortsList()}else if(h.startsWith('q/')){cur='short';kwQuizPage(decodeURIComponent(h.slice(2)))}else if(h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
  else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b);guard(a)}else home();
  nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0);if(cur!='short')clearTimeout(RT)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
@@ -569,7 +569,7 @@ function slideHtml(x,i){let d=x.s[i];const n=x.s.length,num=String(i+1).padStart
 function shortsPage(start){const LK=JSON.parse(localStorage.edu_like||'{}');
  app.innerHTML=`<div class="sv" id="sv">${SH.map((x,si)=>`<div class="sp" data-si="${si}" id="sp-${x.id}"><div class="reel dk"><div class="bars">${x.s.map(()=>'<i><b></b></i>').join('')}</div><span class="tg">${x.tag}</span><div class="bd"></div>
  <div class="tp"><button data-dir="-1" aria-label="이전 장"></button><button data-dir="1" aria-label="다음 장"></button></div>
- <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="eb" hidden><button data-like="${x.id}">📌 저장</button><a href="${x.qz?'#'+x.qz:'#road'}">📝 퀴즈 3문항</a></div><div class="ft">AI 에듀랩 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
+ <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="eb" hidden><button data-like="${x.id}">📌 저장</button><a href="${(window.KWQ||{})[x.id]?'#q/'+encodeURIComponent(KWQ[x.id]):x.qz?'#'+x.qz:'#road'}">📝 퀴즈 3문항</a></div><div class="ft">AI 에듀랩 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
  const sv=$('#sv');let cur=-1,idx=0,paused=false;
  const show=()=>{clearTimeout(RT);const x=SH[cur],el=sv.children[cur],r=slideHtml(x,idx),rl=el.querySelector('.reel');
   rl.classList.toggle('dk',!!r.dk);rl.classList.toggle('lt',!r.dk);rl.classList.toggle('end',!!r.end);
@@ -584,6 +584,21 @@ function shortsPage(start){const LK=JSON.parse(localStorage.edu_like||'{}');
  const t=start&&document.getElementById('sp-'+start);if(t)t.scrollIntoView();}
 
 
+
+/* v32 키워드 숏강의 퀴즈(문동은 keyword-quiz.js) — 보기 순서 섞기, 점수는 P['q/키'] */
+function kwQuizPage(t){const z=window.QZ&&QZ[t];if(!z){location.hash='#short';return}const k='q/'+t,p=P[k]||{};
+ const Q=z.q.map(q=>{const o=q[1].map((x,j)=>[x,j]);for(let i=o.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[o[i],o[r]]=[o[r],o[i]]}return[q[0],o.map(x=>x[0]),o.findIndex(x=>x[1]==q[2]),q[3]]});
+ const id=Object.keys(window.KWQ||{}).find(i=>KWQ[i]==t);
+ app.innerHTML=`<div class="wrap" style="max-width:760px"><section class="sec"><div class="sh"><h2>📝 ${esc(t)} 퀴즈</h2><span class="sub">AI 키워드 1분 사전 · 3문항</span>${id?`<a href="#s/${id}">숏강의 다시 보기 →</a>`:''}</div>
+ <div class="lx"><div class="lt"><button data-lt="q" aria-pressed="true">✅ 확인 퀴즈${p.qz!=null?` · ${p.qz}/3`:''}</button><button data-lt="p" aria-pressed="false">🛠 실습 과제${p.pr?' · 제출함':''}</button></div>
+ <div id="lq">${Q.map((q,i)=>`<fieldset class="qq" data-a="${q[2]}"><legend>Q${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}<div class="ex" hidden>💡 ${esc(q[3])}</div></fieldset>`).join('')}
+ <button class="btn" id="qgo">채점하기</button><span class="rs" id="qrs">${p.qz!=null?`지난 점수 ${p.qz}/3`:'2문항 이상 맞히면 통과'}</span></div>
+ <div id="lp" hidden><p style="line-height:1.7;color:#e5e7eb">${esc(z.task||'')}</p><textarea id="prt" placeholder="한 결과 · 느낀 점을 적어 주세요">${esc(p.pr||'')}</textarea><button class="btn" id="prgo">제출하기</button><span class="rs" id="prs">${p.prAt?'제출함 · '+new Date(p.prAt).toLocaleDateString('ko-KR'):''}</span></div></div></section></div>`;
+ document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-lt]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#lq').hidden=b.dataset.lt!='q';$('#lp').hidden=b.dataset.lt!='p'});
+ $('#qgo').onclick=()=>{const fs=[...document.querySelectorAll('.qq')];if(fs.some(f=>!f.querySelector('input:checked')))return toast('모든 문항을 골라 주세요');
+  let sc=0;fs.forEach(f=>{const a=+f.dataset.a,c=f.querySelector('input:checked');f.querySelectorAll('label').forEach((l,j)=>l.className=j==a?'ok':(l.contains(c)?'no':''));if(+c.value==a)sc++;f.querySelector('.ex').hidden=false});
+  P[k]=Object.assign(P[k]||{},{qz:Math.max(sc,(P[k]||{}).qz||0)});save();$('#qrs').textContent=`${sc}/3 ${sc>=2?'· 통과했어요':'· 풀이를 보고 다시 해 보세요'}`;toast(sc>=2?'퀴즈 통과!':'아쉬워요. 다시 도전!')};
+ $('#prgo').onclick=()=>{const v=$('#prt').value.trim();if(v.length<10)return toast('10자 이상 적어 주세요');P[k]=Object.assign(P[k]||{},{pr:v,prAt:Date.now()});save();$('#prs').textContent='제출함 · '+new Date().toLocaleDateString('ko-KR');toast('실습 과제를 제출했어요')}}
 /* v22 함께 만들기 — 바깥과 무료로 협업 */
 const REPO='https://github.com/simjb23-oss/hurom-edu';
 const FREE=[['Microsoft Learn','M365 · Copilot · Azure 공식 무료 강의','https://learn.microsoft.com/ko-kr/training/'],['K-MOOC','국내 대학 · 기관의 무료 온라인 강좌','https://www.kmooc.kr/'],['Google 디지털 학습','구글의 무료 디지털 · AI 기초 과정','https://grow.google/intl/ko_kr/'],['Anthropic 학습 자료','Claude 활용 무료 강좌','https://www.anthropic.com/learn']];
@@ -606,6 +621,9 @@ function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 
  function stagger(){document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%8)));
   document.querySelectorAll('.cur,.pl,.mine,.road,.tg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,12))))}
 })();
+</script>
+<script src="renew.js"></script>
+<script>
 /* 구글 로그인 — 구글 OAuth 클라이언트 ID 를 넣으면 단추가 켜진다 */
 const GOOGLE_CLIENT_ID='';
 const MS=new msal.PublicClientApplication({auth:{clientId:'54383497-d81d-487a-8fd4-92dabce3f794',authority:'https://login.microsoftonline.com/9ed88ac7-c72f-409f-ba79-cd1ba89ca471',redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
