@@ -541,7 +541,7 @@ function bindReview(id){let st=(REV()[id]||{}).st||0;const bs=[...document.query
 const ADSENSE={client:'',slot:''};
 const HOUSE=[{t:'휴롬 공식몰',d:'착즙기 · 블렌더 전 제품과 신제품 소식',u:'https://hurom.com',g:'보러 가기 ↗'},
  {t:'처음이라면 로드맵부터',d:'입문 → 업무 활용 → 콘텐츠 제작 순서로 들어 보세요',u:'#road',g:'로드맵 보기 →'},
- {t:'숏강의 새로 나왔어요',d:'1분 슬라이드로 보는 최신 AI 트렌드 8편',u:'#short',g:'지금 보기 →'}];
+ {t:'숏강의 새로 나왔어요',d:'AI 꿀팁 8편 + AI 키워드 1분 사전 4편',u:'#short',g:'지금 보기 →'}];
 function ad(i){if(ADSENSE.client){if(!window._ads){window._ads=1;const sc=document.createElement('script');sc.async=1;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADSENSE.client;document.head.append(sc)}
   setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},50);
   return `<div class="ad" style="display:block"><span class="adl">광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE.client}" data-ad-slot="${ADSENSE.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`}
@@ -552,8 +552,8 @@ const SH=window.SHORTS||[];let RT;
 function scover(x){const c=(window.SHORT_COVERS||{})[x.id]||{th:'d',tag:x.tag,t:x.t,ft:'{n}장 · 1분'},n=x.s.length,
  vis=c.vs?`<div class="vs2">${c.vs.map(v=>`<div>${mk(v)}</div>`).join('')}</div>`:c.num?`<div class="num">${esc(c.num)}</div>`:c.bub?`<div class="bub2">${c.bub.map(v=>`<i>${esc(v)}</i>`).join('')}</div>`:`<div class="em" aria-hidden="true">${c.e||'✨'}</div>`;
  return `<a class="shc ${c.th}" href="#s/${x.id}" aria-label="${esc(x.t)}">${c.nw?'<span class="chip">NEW</span>':''}<div class="tag">${esc(c.tag)}</div><div class="t">${mk(c.t)}</div>${vis}<div class="ft"><span>${esc(c.ft.replace('{n}',n))}</span><span>▶</span></div></a>`}
-function srow(){return SH.length?`<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span><a href="#short">모두 보기 →</a></div><div class="srow">${SH.map(scover).join('')}</div></section>`:''}
-function shortsList(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span></div><div class="sgrid">${SH.map(scover).join('')}</div></section></div>`}
+function srow(){if(!SH.length)return'';const a=SH.filter(x=>!x.kw),k=SH.filter(x=>x.kw);return `<section class="sec rv"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span><a href="#short">모두 보기 →</a></div><div class="srow">${a.map(scover).join('')}</div></section>`+(k.length?`<section class="sec rv"><div class="sh"><h2>AI 키워드 1분 사전</h2><span class="sub">뉴스에 나오는 그 낱말, 한 편에 하나</span><a href="#short">모두 보기 →</a></div><div class="srow">${k.map(scover).join('')}</div></section>`:'')}
+function shortsList(){const a=SH.filter(x=>!x.kw),k=SH.filter(x=>x.kw);app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>1분 숏강의</h2><span class="sub">저장해 두고 따라 하는 AI 꿀팁</span></div><div class="sgrid">${a.map(scover).join('')}</div></section>${k.length?`<section class="sec"><div class="sh"><h2>AI 키워드 1분 사전</h2><span class="sub">뉴스에 나오는 그 낱말, 한 편에 하나</span></div><div class="sgrid">${k.map(scover).join('')}</div></section>`:''}</div>`}
 /* v28 숏강의 카드뉴스 모양 — 장 종류: cover · vs · chat · steps · end (글 안 ==낱말== 은 형광펜) */
 const mk=t=>esc(t).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\n/g,'<br>');
 function slideHtml(x,i){let d=x.s[i];const n=x.s.length,num=String(i+1).padStart(2,'0');
