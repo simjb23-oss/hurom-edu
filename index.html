@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 에듀랩 · 실무 AI 아카데미</title>
+<title>휴롬 에듀랩 · 실무 AI 아카데미</title>
 <meta name="theme-color" content="#0f7a3d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -273,13 +273,13 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 </head>
 <body>
 <header><div class="wrap hb">
- <a class="logo" href="#"><i>A</i>AI <b>에듀랩</b></a>
+ <a class="logo" href="#"><i>H</i>휴롬 <b>에듀랩</b></a>
  <nav class="gnb" id="gnb" aria-label="주 메뉴"></nav>
  <label class="srch"><input id="q" type="search" placeholder="강좌 검색" aria-label="강의 찾기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
  <div class="me" id="me"></div>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap">AI 에듀랩 · 누구나 듣는 실무 AI 학습 공간 · 운영 휴롬 AX팀<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도 · 노트 · 퀴즈 · 후기는 지금 이 기기에만 저장됩니다. · 「광고」 칸은 운영사 안내입니다. · <a href="#privacy">개인정보처리방침</a></div></footer>
+<footer><div class="wrap">휴롬 에듀랩 · 누구나 듣는 실무 AI 학습 공간 · 운영 휴롬 AX팀<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도 · 노트 · 퀴즈 · 후기는 지금 이 기기에만 저장됩니다. · 「광고」 칸은 운영사 안내입니다. · <a href="#privacy">개인정보처리방침</a></div></footer>
 <script src="data.js"></script>
 <script src="quiz.js"></script><script src="quiz_add.js"></script><script src="keyword-quiz.js"></script><script src="shorts.js"></script>
 <script src="msal-browser.min.js"></script>
@@ -332,7 +332,7 @@ const ck=y=>`<span class="ck${y?' y':''}"></span>`;
 function card(s){
  const t=tut(s),p=pct(s);
  return `<a class="card rv" href="#c/${s.id}">${thumb(s,1,`${isDoc(s)?'':`<span class="dur">${s.items.length}강 · ${hm(tot(s))}</span>`}${p?`<span class="pg"><i style="width:${p}%"></i></span>`:''}${s.id=='m365'?'<span class="bdg">NEW</span>':''}`)}
- <h3>${esc(fix(s.name))}</h3><div class="meta">${t?`${t.name} ${t.role}`:'AI 에듀랩'} · ${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강`}</div>
+ <h3>${esc(fix(s.name))}</h3><div class="meta">${t?`${t.name} ${t.role}`:'휴롬 에듀랩'} · ${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강`}</div>
  <div class="tags">${priceTags(s)}<span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
 
 function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','숏강의'],['road','road','로드맵'],['tutors','tutors','강사진'],['join','join','함께 만들기'],['me','me','내 학습']].concat(isAdmin()?[['admin','admin','관리']]:[]).map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
@@ -373,12 +373,12 @@ function course(id){
  const s=S.find(x=>x.id==id);if(!s)return location.hash='';
  const t=tut(s),first=s.items.find(i=>!(P[key(s,i.n)]||{}).done)||s.items[0],p=pct(s);
  app.innerHTML=`<section class="cb"><div class="wrap"><div><div class="crumb">강좌 › ${CATS.find(c=>c[0]==meta(s).cat)[1]}</div><h1>${esc(fix(s.name))}</h1><p>${esc(fix(s.desc))}</p>
- <div class="meta"><span>${t?`${t.name} ${t.role} (AI 강사)`:'AI 에듀랩'}</span>·<span>${meta(s).lv}</span>·<span>${s.items.length}${isDoc(s)?'개 교안':'강'}${tot(s)?' · '+hm(tot(s)):''}</span></div><div class="tags" style="margin-top:12px">${priceTags(s)}</div>${bizBanner(s)}</div><div></div></div></section>
+ <div class="meta"><span>${t?`${t.name} ${t.role} (AI 강사)`:'휴롬 에듀랩'}</span>·<span>${meta(s).lv}</span>·<span>${s.items.length}${isDoc(s)?'개 교안':'강'}${tot(s)?' · '+hm(tot(s)):''}</span></div><div class="tags" style="margin-top:12px">${priceTags(s)}</div>${bizBanner(s)}</div><div></div></div></section>
  <div class="wrap cd"><div>
  <nav class="tabs"><a href="#c/${id}" class="on2" data-t="cur">커리큘럼</a><a data-t="ins" href="#c/${id}">강사 소개</a><a data-t="rev" href="#c/${id}">수강 후기</a></nav>
  <section class="sec" id="cur" style="padding-top:22px"><div class="sh"><h2>커리큘럼</h2><span class="sub">${done(s)}/${s.items.length} 완료</span></div>
  <div class="cur">${s.items.map(i=>`<a href="#${key(s,i.n)}">${ck((P[key(s,i.n)]||{}).done)}<span class="n">${pad(i.n)}</span><span class="t">${esc(fix(i.title))}</span><span class="d">${i.dur?mm(i.dur):'교안'}</span></a>`).join('')}</div></section>
- <section class="sec" id="ins"><div class="sh"><h2>강사 소개</h2></div><div class="ins">${t?`<img src="t/${t.id}.jpg" alt=""><div><b>${t.name} ${t.role}</b><div class="meta" style="margin-top:4px">${t.what||''}</div><div class="note" style="margin-top:6px">AI로 만든 가상 강사입니다. 강의 내용은 운영팀이 만들고 검토했습니다.</div></div>`:'AI 에듀랩'}</div></section>
+ <section class="sec" id="ins"><div class="sh"><h2>강사 소개</h2></div><div class="ins">${t?`<img src="t/${t.id}.jpg" alt=""><div><b>${t.name} ${t.role}</b><div class="meta" style="margin-top:4px">${t.what||''}</div><div class="note" style="margin-top:6px">AI로 만든 가상 강사입니다. 강의 내용은 운영팀이 만들고 검토했습니다.</div></div>`:'휴롬 에듀랩'}</div></section>
  ${review(id)}
  </div>
  <aside class="side">${thumb(s,1)}<div class="in"><div class="meta">내 진도 ${p}%</div><div class="bar" style="margin:8px 0 16px"><i style="width:${p}%"></i></div>
@@ -425,14 +425,14 @@ function mine(){
 function cert(s){let n=localStorage.edu_name||prompt('수료증에 넣을 이름을 적어 주세요','');if(!n)return;localStorage.edu_name=n;{const C=JSON.parse(localStorage.edu_cert||'{}');if(!C[s.id]){C[s.id]=new Date().toISOString().slice(0,10);localStorage.edu_cert=JSON.stringify(C)}}
  const no='HE-'+new Date().getFullYear()+'-'+(Math.abs([...(n+s.id)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%100000).toString().padStart(5,'0');
  const qs=s.items.filter(i=>QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),avg=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):null;
- const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증 ${no}</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;min-height:96vh;margin:0;background:#f4f4f2"><div style="width:820px;background:#fff;padding:56px 64px;border:1px solid #1f5c3a;outline:6px solid #fff;box-shadow:0 0 0 7px #1f5c3a;text-align:center"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>제 ${no} 호</span><span>AI EDU LAB</span></div><h1 style="font-size:46px;letter-spacing:.4em;margin:36px 0 8px">수료증</h1><div style="color:#1f5c3a;letter-spacing:.3em;font-size:13px">CERTIFICATE OF COMPLETION</div><p style="font-size:28px;font-weight:800;margin:40px 0 6px">${esc(n)}</p><p style="font-size:18px;line-height:1.9;margin:24px 0">위 사람은 AI 에듀랩 「${esc(fix(s.name))}」 과정 ${s.items.length}${isDoc(s)?'개 교안':'강'}을 모두 마치고<br>${avg!=null?`확인 퀴즈(평균 ${avg}점)를 통과하였기에`:'과정을 수료하였기에'} 이 증서를 드립니다.</p><table style="margin:10px auto;font-size:14px;color:#444;border-collapse:collapse">${avg!=null?`<tr><td style="padding:4px 14px">퀴즈 평균</td><td>${avg}점</td></tr><tr><td style="padding:4px 14px">실습 과제</td><td>${prN(s)} / ${qN(s)}개 제출</td></tr>`:''}<tr><td style="padding:4px 14px">난이도</td><td>${meta(s).lv}</td></tr></table><p style="margin-top:40px;font-size:16px">${new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}</p><p style="font-size:22px;font-weight:800;margin:8px 0 0">AI 에듀랩</p><p style="font-size:13px;color:#666;margin:4px 0 0">운영 · 주식회사 휴롬 AX팀</p><p style="font-size:12px;color:#888;margin-top:30px">이 수료증은 AI 에듀랩 학습 기록을 바탕으로 발급되었습니다.</p></div><script>setTimeout(print,300)<\/script>`)}
+ const w=window.open('','_blank');w.document.write(`<meta charset="utf-8"><title>수료증 ${no}</title><body style="font-family:Pretendard,'Malgun Gothic',sans-serif;display:grid;place-items:center;min-height:96vh;margin:0;background:#f4f4f2"><div style="width:820px;background:#fff;padding:56px 64px;border:1px solid #1f5c3a;outline:6px solid #fff;box-shadow:0 0 0 7px #1f5c3a;text-align:center"><div style="display:flex;justify-content:space-between;font-size:13px;color:#666"><span>제 ${no} 호</span><span>HUROM EDU LAB</span></div><h1 style="font-size:46px;letter-spacing:.4em;margin:36px 0 8px">수료증</h1><div style="color:#1f5c3a;letter-spacing:.3em;font-size:13px">CERTIFICATE OF COMPLETION</div><p style="font-size:28px;font-weight:800;margin:40px 0 6px">${esc(n)}</p><p style="font-size:18px;line-height:1.9;margin:24px 0">위 사람은 휴롬 에듀랩 「${esc(fix(s.name))}」 과정 ${s.items.length}${isDoc(s)?'개 교안':'강'}을 모두 마치고<br>${avg!=null?`확인 퀴즈(평균 ${avg}점)를 통과하였기에`:'과정을 수료하였기에'} 이 증서를 드립니다.</p><table style="margin:10px auto;font-size:14px;color:#444;border-collapse:collapse">${avg!=null?`<tr><td style="padding:4px 14px">퀴즈 평균</td><td>${avg}점</td></tr><tr><td style="padding:4px 14px">실습 과제</td><td>${prN(s)} / ${qN(s)}개 제출</td></tr>`:''}<tr><td style="padding:4px 14px">난이도</td><td>${meta(s).lv}</td></tr></table><p style="margin-top:40px;font-size:16px">${new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}</p><p style="font-size:22px;font-weight:800;margin:8px 0 0">휴롬 에듀랩</p><p style="font-size:13px;color:#666;margin:4px 0 0">운영 · 주식회사 휴롬 AX팀</p><p style="font-size:12px;color:#888;margin-top:30px">이 수료증은 휴롬 에듀랩 학습 기록을 바탕으로 발급되었습니다.</p></div><script>setTimeout(print,300)<\/script>`)}
 function tutors(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>강사진</h2><span class="sub">강의 중 ${TUT.filter(t=>t.on).length}명 · 대기 중 ${TUT.filter(t=>!t.on).length}명 · 모두 AI로 만든 가상 강사입니다</span></div>${tgrid(TUT)}</section></div>`}
 /* v25 기획서 반영: 목적 · 두 갈래 · 배지 · 직무 로드맵 · 트렌드 · 협업처 · 관리자 */
 const ADMINS={'simjb23@hurom.com':'심준보','msg@hurom.com':'민선경'};
 const isAdmin=()=>!!ADMINS[(localStorage.edu_owner||'').toLowerCase()];
 const TRACKS=[{k:'ai',h:'AI 기초 · 콘텐츠 크리에이터 트랙',p:'AI랑 친해지기부터 광고 · 영상 · 마케팅 콘텐츠를 AI로 직접 만드는 실무까지',ids:['native','creator'],own:'심준보'},
  {k:'m365',h:'M365 업무 활용 트랙',p:'OneDrive · Copilot · Word · Excel — 매일 쓰는 업무 도구를 AI와 함께',ids:['m365','m365doc'],own:'민선경'}];
-function introSec(){return `<section class="sec rv"><div class="sh"><h2>AI 에듀랩은</h2><span class="sub">바깥 누구나 듣는 실무 AI 교육 · 에이전트가 만들고 사람 둘이 운영</span></div>
+function introSec(){return `<section class="sec rv"><div class="sh"><h2>휴롬 에듀랩은</h2><span class="sub">바깥 누구나 듣는 실무 AI 교육 · 에이전트가 만들고 사람 둘이 운영</span></div>
 <div class="road ns"><div class="step"><h4>① 누구나 듣는 실무 AI</h4><p>회사 안에 머물지 않고, 회사 밖 사람도 듣는 실무 AI 교육을 만듭니다.</p></div>
 <div class="step"><h4>② 에이전트가 만들고 운영</h4><p>강의 PPT → 영상 · 숏강의 → 올리기 → 퀴즈 · 수료 관리까지 AI 에이전트가 하고, 사람 둘이 정하고 확인합니다.</p></div>
 <div class="step"><h4>③ 작게 먼저</h4><p>두 갈래 과정으로 먼저 시험 운영하고, 퀴즈 · 수료 · 후기 결과를 보고 넓힙니다.</p></div></div>
@@ -491,7 +491,7 @@ window.govCsv=()=>{const R=govRows(),h='﻿이름,이메일,과정,진도(%),학
  const b=R.map(r=>[localStorage.edu_name||'',localStorage.edu_owner&&localStorage.edu_owner!='guest'?localStorage.edu_owner:'',r.name,r.pr,r.min,r.sc,r.ok?'충족':'진행 중',d].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h+b],{type:'text/csv'}));a.download='이수기록_'+d+'.csv';a.click()};
 function privacyPage(){app.innerHTML=`<div class="wrap"><section class="sec" style="max-width:760px"><h2>개인정보처리방침</h2>
-<p class="note">시행일 2026-12-14 · 운영: 휴롬 AX팀(AI 에듀랩)</p>
+<p class="note">시행일 2026-12-14 · 운영: 휴롬 AX팀</p>
 <h3>1. 받는 정보</h3><p>로그인할 때 이메일과 이름만 받습니다. 전화번호 · 회사 · 생일 · 주소 · 사진은 받지 않습니다.</p>
 <h3>2. 쓰는 곳</h3><p>학습 기록(진도 · 퀴즈 점수 · 수료한 날 · 후기)과 수료증 · 이수 기록을 만드는 데만 씁니다.</p>
 <h3>3. 저장 위치 · 기간</h3><p>지금은 이용자 기기의 브라우저에만 저장됩니다. 「내 학습 → 내 기록 지우기」로 언제든 지울 수 있습니다.</p>
@@ -571,7 +571,7 @@ function slideHtml(x,i){let d=x.s[i];const n=x.s.length,num=String(i+1).padStart
 function shortsPage(start){const LK=JSON.parse(localStorage.edu_like||'{}');
  app.innerHTML=`<div class="sv" id="sv">${SH.map((x,si)=>`<div class="sp" data-si="${si}" id="sp-${x.id}"><div class="reel dk"><div class="bars">${x.s.map(()=>'<i><b></b></i>').join('')}</div><span class="tg">${x.tag}</span><div class="bd"></div>
  <div class="tp"><button data-dir="-1" aria-label="이전 장"></button><button data-dir="1" aria-label="다음 장"></button></div>
- <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="eb" hidden><button data-like="${x.id}">📌 저장</button><a href="${(window.KWQ||{})[x.id]?'#q/'+encodeURIComponent(KWQ[x.id]):x.qz?'#'+x.qz:'#road'}">📝 퀴즈 3문항</a></div><div class="ft">AI 에듀랩 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
+ <div class="ac"><button data-like="${x.id}" aria-label="저장">${LK[x.id]?'♥':'♡'}</button><button data-pause aria-label="멈춤">❚❚</button></div><div class="eb" hidden><button data-like="${x.id}">📌 저장</button><a href="${(window.KWQ||{})[x.id]?'#q/'+encodeURIComponent(KWQ[x.id]):x.qz?'#'+x.qz:'#road'}">📝 퀴즈 3문항</a></div><div class="ft">휴롬 에듀랩 · ${si+1}/${SH.length} · 위아래로 넘기기</div></div></div>`).join('')}</div>`;
  const sv=$('#sv');let cur=-1,idx=0,paused=false;
  const show=()=>{clearTimeout(RT);const x=SH[cur],el=sv.children[cur],r=slideHtml(x,idx),rl=el.querySelector('.reel');
   rl.classList.toggle('dk',!!r.dk);rl.classList.toggle('lt',!r.dk);rl.classList.toggle('end',!!r.end);
@@ -629,7 +629,7 @@ function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 
 /* 구글 로그인 — 구글 OAuth 클라이언트 ID 를 넣으면 단추가 켜진다 */
 const GOOGLE_CLIENT_ID='';
 const MS=new msal.PublicClientApplication({auth:{clientId:'54383497-d81d-487a-8fd4-92dabce3f794',authority:'https://login.microsoftonline.com/9ed88ac7-c72f-409f-ba79-cd1ba89ca471',redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
-function gate(msg){document.body.insertAdjacentHTML('beforeend',`<div id="gate" style="position:fixed;inset:0;z-index:99;background:#f6f7f9;display:grid;place-items:center;font-family:inherit"><div style="width:min(380px,90vw);background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:32px 28px;text-align:center"><div style="font-weight:700;font-size:20px;margin-bottom:6px">AI 에듀랩</div><div style="color:#5b6470;font-size:14px;margin-bottom:22px">로그인하면 진도 · 수료증이 내 이름으로 남아요</div><div id="gsin" style="display:flex;justify-content:center;margin-bottom:10px"></div><button id="msin" style="width:100%;display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;border:1px solid #8c8c8c;border-radius:4px;background:#fff;font-size:15px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 21 21"><rect width="10" height="10" fill="#f25022"/><rect x="11" width="10" height="10" fill="#7fba00"/><rect y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>Microsoft 365로 로그인</button><button id="guest" style="width:100%;margin-top:10px;padding:11px;border:0;background:none;color:#5b6470;text-decoration:underline;cursor:pointer;font-size:14px">로그인 없이 둘러보기</button><div style="color:#5b6470;font-size:12.5px;line-height:1.6;margin-top:16px;border-top:1px solid #eef0f3;padding-top:14px">학습 기록을 위해 이메일과 이름만 저장합니다.<br>둘러보기는 기록이 남지 않아요. 기록은 「내 학습 → 내 기록 지우기」로 언제든 지울 수 있어요.</div>${msg?`<div style="color:#b42318;font-size:13px;margin-top:14px">${msg}</div>`:''}</div></div>`);
+function gate(msg){document.body.insertAdjacentHTML('beforeend',`<div id="gate" style="position:fixed;inset:0;z-index:99;background:#f6f7f9;display:grid;place-items:center;font-family:inherit"><div style="width:min(380px,90vw);background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:32px 28px;text-align:center"><div style="font-weight:700;font-size:20px;margin-bottom:6px">휴롬 에듀랩</div><div style="color:#5b6470;font-size:14px;margin-bottom:22px">로그인하면 진도 · 수료증이 내 이름으로 남아요</div><div id="gsin" style="display:flex;justify-content:center;margin-bottom:10px"></div><button id="msin" style="width:100%;display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;border:1px solid #8c8c8c;border-radius:4px;background:#fff;font-size:15px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 21 21"><rect width="10" height="10" fill="#f25022"/><rect x="11" width="10" height="10" fill="#7fba00"/><rect y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>Microsoft 365로 로그인</button><button id="guest" style="width:100%;margin-top:10px;padding:11px;border:0;background:none;color:#5b6470;text-decoration:underline;cursor:pointer;font-size:14px">로그인 없이 둘러보기</button><div style="color:#5b6470;font-size:12.5px;line-height:1.6;margin-top:16px;border-top:1px solid #eef0f3;padding-top:14px">학습 기록을 위해 이메일과 이름만 저장합니다.<br>둘러보기는 기록이 남지 않아요. 기록은 「내 학습 → 내 기록 지우기」로 언제든 지울 수 있어요.</div>${msg?`<div style="color:#b42318;font-size:13px;margin-top:14px">${msg}</div>`:''}</div></div>`);
  $('#msin').onclick=()=>MS.loginRedirect({scopes:['openid','profile'],prompt:'select_account'});gInit();$('#guest').onclick=()=>{localStorage.edu_auth='guest';if(swapTo('guest'))return location.reload();document.getElementById('gate')?.remove();addEventListener('hashchange',route);route()}}
 function gInit(){if(!GOOGLE_CLIENT_ID)return;const go=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>{try{const j=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));localStorage.edu_mail=j.email;localStorage.edu_auth='google';if(swapTo(j.email))localStorage.edu_name=localStorage.edu_name||j.name||j.email;else localStorage.edu_name=localStorage.edu_name||j.name||j.email;location.reload()}catch(e){alert('구글 로그인을 읽지 못했어요. 다시 해 주세요.')}}});
  google.accounts.id.renderButton(document.getElementById('gsin'),{theme:'outline',size:'large',width:324,text:'signin_with',locale:'ko'})};
