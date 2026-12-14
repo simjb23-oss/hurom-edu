@@ -90,6 +90,7 @@ window.road=tmap;
 /* 강사진 — 사람 강사(민선생) + 친구 고양이 */
 const CATS2=[[12,'박사냥','데이터 · 엑셀 박사'],[13,'잿빛이','AI 기초 길잡이',1,'AI 네이티브 되기'],[14,'베레','디자인 · 이미지'],[15,'까망이','보안 · 개인정보'],[16,'삼색이','마케팅 · 광고'],[17,'귤냥','콘텐츠 · 영상',1,'AI 콘텐츠 크리에이터'],[18,'초코','영업 · 고객 응대'],
  [57,'얼룩이','회의 · 협업'],[58,'호두','문서 · 보고서'],[59,'깜짝이','AI 트렌드 · 뉴스'],[60,'먹물이','개발 · 자동화'],[61,'단풍이','기획 · 아이디어'],[62,'당근이','숏폼 · 릴스'],[63,'코코아','품질 · 생산'],[64,'안경냥','에이전트 · 고급']];
+CATS2.forEach(c=>c[1]+='(안)'); /* 고양이 이름도 선경 님 확인 전 임시 */
 function ctgrid(lim){const ppl=TUT.filter(t=>t.on).map(t=>`<div class="ctc"><span class="st2 on">강의 중</span><img class="ph" src="t/${t.id}.jpg" alt=""><b>${t.name} ${t.role}</b><span>${t.what||''}</span></div>`);
  const cats=CATS2.map(([n,nm,w,on,c])=>`<div class="ctc ${on?'':'wt'}"><span class="st2 ${on?'on':''}">${on?'강의 중':'대기 중'}</span><img loading="lazy" src="${W(n)}" alt=""><b>${nm}</b><span>${on?c+' 길잡이':w}</span></div>`);
  const all=ppl.concat(cats);return `<div class="ctg">${(lim?all.slice(0,lim):all).join('')}</div>`}
@@ -184,4 +185,59 @@ const N0=nav;window.nav=function(cur){N0(cur);const g=$('#gnb');if(!g)return;con
  const rd=g.querySelector('a[href="#road"]');if(rd)rd.textContent='여행 지도'};
 const R1=window.route;window.route=function(){const h=decodeURIComponent(location.hash.slice(1));
  if(h=='quiz'){clearInterval(heroT);quizPage();nav('quiz');scrollTo(0,0);return}if(h!='quiz')QS=QS&&QS.end?null:QS;R1()};
+/* v35 — 문동은 v3 시안 모양: 크림 바탕 · Jua 제목 · 게임 단추 · 지도+강좌 한 구역 · 첫 화면 퀴즈 바로 풀기 (2026-12-14 준보 「두팔 ㄱㄱ」) */
+(function(){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jua&display=swap';document.head.appendChild(l);
+const c=document.createElement('style');c.textContent=`
+:root{--o:#f29a2e;--o2:#d97f12;--cr:#fff8ee}
+body,header{background:var(--cr)!important}
+.c-hero h1,.sh h2,.logo b,.hq .bub,.ccard h3,.cst b,.qteaser b{font-family:"Jua","Pretendard Variable",sans-serif!important;font-weight:400!important;letter-spacing:-.01em}
+.c-hero h1{font-size:clamp(32px,3.8vw,48px)}.sh h2{font-size:26px}
+.c-hero{background-color:#fff;border:4px solid #fff;box-shadow:0 12px 32px #b4824014}
+.c-hero .badge{display:inline-block;background:#fff;border:2px solid #efe3cf;color:var(--g);font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.c-hero .say{position:absolute;right:290px;top:44px;background:#fff;color:var(--o2);font-family:"Jua",sans-serif;font-size:19px;padding:10px 18px;border-radius:18px;box-shadow:0 6px 18px #0000000f;z-index:2}
+.btn.p{box-shadow:0 5px 0 #2b5a14!important;transition:transform .08s,box-shadow .08s}.btn.p:active{transform:translateY(4px);box-shadow:0 1px 0 #2b5a14!important}
+.c-hero .btn.gh{box-shadow:0 5px 0 #d5e8bf}.c-hero .btn{font-family:"Jua",sans-serif;font-size:17px;height:50px}
+.trip .cmap{background:#ecf8dc;border:2px solid #d8eebd;margin-bottom:22px}
+.cst .me{background:var(--o)!important}.cst.on b{color:var(--o2)!important}
+.trip .sub2{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.trip .sub2 b{font-family:"Jua",sans-serif;font-size:20px;font-weight:400}.trip .sub2 span{color:#888;font-size:14px}
+.ccard{border:2px solid #f1e8d8;border-radius:22px;box-shadow:0 6px 0 #f1e8d8}.ccard:hover{box-shadow:0 10px 0 #eadcc4}
+.hq{background:#fff;border:2px solid #f1e8d8;border-radius:24px;padding:22px 24px;box-shadow:0 6px 0 #f1e8d8}
+.hq .top{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--g)}.hq .top .pt{color:var(--o2)}.hq .top .dots{margin-left:auto;display:flex;gap:6px}
+.hq .dots i{width:30px;height:8px;border-radius:9px;background:#eee}.hq .dots i.now{background:var(--o)}.hq .dots i.ok{background:var(--g2)}.hq .dots i.no{background:#f19c9c}
+.hq .row{display:flex;gap:16px;align-items:center;margin:16px 0}.hq .row img{height:100px}
+.hq .bub{flex:1;border:3px solid var(--g2);border-radius:20px;padding:16px 20px;font-size:21px;line-height:1.4;position:relative}
+.hq .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hq .op{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid #efe3cf;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:600;box-shadow:0 4px 0 #efe3cf}
+.hq .op:hover:not([disabled]){border-color:var(--g2)}.hq .op i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#f6efe2;display:grid;place-items:center;font-size:13px;flex:none}
+.hq .op.ok{border-color:var(--g2);background:#f1f9e6}.hq .op.ok i{background:var(--g2);color:#fff}.hq .op.no{border-color:#f19c9c;background:#fff3f3}
+.hq .fb{display:flex;gap:12px;align-items:center;margin-top:14px;background:#fff6e8;border-radius:16px;padding:12px 16px}.hq .fb img{height:56px}.hq .fb b{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;color:var(--o2)}.hq .fb.no b{color:#d05050}.hq .fb p{margin:2px 0 0;color:#666;font-size:14px}
+.hq .nx{margin-left:auto;white-space:nowrap}
+@media(max-width:900px){.c-hero .t{position:relative!important;z-index:1;left:0!important;top:0!important;max-width:none}.c-hero .cta .btn{flex:1}.c-hero:before{background:linear-gradient(180deg,#fff 48%,#fff0 78%)!important}.c-hero{padding-bottom:200px!important}.c-hero>img{height:200px!important}}
+@media(max-width:640px){.c-hero .say{display:none}.hq .opts{grid-template-columns:1fr}.hq .row img{height:70px}.hq .bub{font-size:18px}.hq .fb{flex-wrap:wrap}.hq .nx{margin-left:0;width:100%}}
+`;document.head.appendChild(c)})();
+quizSec=function(){if(!QS||QS.end)QS={L:pickQ(),i:0,r:[],pt:0};const x=QS.L[QS.i];
+ if(!x)return `<section class="sec"><div class="sh"><h2>오늘의 퀴즈</h2></div><a class="qteaser" href="#quiz"><b>퀴즈 풀기 ▶</b></a></section>`;
+ const ans=QS.r[QS.i],[q,opts,a,ex]=x.q;
+ const dots=QS.L.map((_,j)=>`<i class="${j<QS.r.length?(QS.r[j].ok?'ok':'no'):j==QS.i?'now':''}"></i>`).join('');
+ return `<section class="sec" id="hqs"><div class="sh"><h2>오늘의 퀴즈</h2><span class="sub">맞히면 +10점</span><a href="#quiz">퀴즈 화면 →</a></div>
+ <div class="hq"><div class="top">퀴즈 ${QS.i+1} / ${QS.L.length}<span class="pt">${QS.pt}점</span><span class="dots">${dots}</span></div>
+ <div class="row"><img src="${W(ans==null?8:ans.ok?65:51)}" alt=""><div class="bub">${esc(q)}</div></div>
+ <div class="opts">${opts.map((o,j)=>`<button class="op ${ans!=null?(j==a?'ok':j==ans.c?'no':''):''}" data-hj="${j}" ${ans!=null?'disabled':''}><i>${j+1}</i>${esc(o)}${ans!=null&&j==a?' ✓':''}</button>`).join('')}</div>
+ ${ans!=null?`<div class="fb ${ans.ok?'':'no'}"><img src="${W(ans.ok?65:51)}" alt=""><div><b>${ans.ok?'정답이에요! +10점':'아쉬워요, 정답은 '+(a+1)+'번'}</b><p>${esc(ex)}</p></div><button class="btn p nx" id="hqn">${QS.i<QS.L.length-1?'다음 문제 →':'결과 보기'}</button></div>`:''}
+ </div></section>`};
+function bindHQ(){document.querySelectorAll('.op[data-hj]').forEach(b=>b.onclick=()=>{const x=QS.L[QS.i],a=x.q[2],c=+b.dataset.hj,ok=c==a;QS.r[QS.i]={c,ok};if(ok)QS.pt+=10;
+  const s=$('#hqs');s.outerHTML=quizSec();bindHQ()});
+ const n=$('#hqn');if(n)n.onclick=()=>{if(QS.i<QS.L.length-1){QS.i++;const s=$('#hqs');s.outerHTML=quizSec();bindHQ()}else{location.hash='#quiz'}}}
+const _home=window.home;
+window.home=function(){_home();
+ /* 지도 + 오늘의 강좌를 한 구역으로 */
+ const secs=[...document.querySelectorAll('#app .wrap>section.sec, .wrap>section.sec')];
+ const mapS=secs.find(s=>s.querySelector('.cmap')),crs=secs.find(s=>s.querySelector('.ccards')&&!s.querySelector('.cmap'));
+ if(mapS&&crs){mapS.classList.add('trip');const h=mapS.querySelector('.sh h2');if(h)h.textContent='나의 AI 여행';const sb=mapS.querySelector('.sh .sub');if(sb)sb.textContent='한 칸씩 지나가면 수료증까지 · 아래에서 강좌를 골라 시작';
+  const n=crs.querySelector('.sh .sub');const t=document.createElement('div');t.className='sub2';t.innerHTML=`<b>오늘의 강좌</b><span>${n?n.textContent:''}</span>`;
+  mapS.appendChild(t);[...crs.children].forEach(ch=>{if(!ch.classList.contains('sh'))mapS.appendChild(ch)});crs.remove()}
+ /* 첫 화면 말풍선 · 배지 */
+ const hr=document.querySelector('.c-hero');if(hr&&!hr.querySelector('.say')){const t=hr.querySelector('.t');t.insertAdjacentHTML('afterbegin','<span class="badge">하루 3분 · 실무 AI</span>');hr.insertAdjacentHTML('beforeend','<span class="say">안녕! 같이 가자옹</span>')}
+ bindHQ()};
+
 })();

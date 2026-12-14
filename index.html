@@ -281,14 +281,14 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 <main id="app"></main>
 <footer><div class="wrap">AI 에듀랩 · 누구나 듣는 실무 AI 학습 공간 · 운영 휴롬 AX팀<br>강사 사진과 목소리는 AI로 만든 것입니다. 진도 · 노트 · 퀴즈 · 후기는 지금 이 기기에만 저장됩니다. · 「광고」 칸은 운영사 안내입니다. · <a href="#privacy">개인정보처리방침</a></div></footer>
 <script src="data.js"></script>
-<script src="quiz.js"></script><script src="keyword-quiz.js"></script><script src="shorts.js"></script>
+<script src="quiz.js"></script><script src="quiz_add.js"></script><script src="keyword-quiz.js"></script><script src="shorts.js"></script>
 <script src="msal-browser.min.js"></script>
 <script>
 const S=(window.EDU&&EDU.series)||[];
 const $=s=>document.querySelector(s),app=$('#app');
 const pad=n=>String(n).padStart(2,'0'),mm=s=>s?`${Math.floor(s/60)}:${pad(Math.round(s%60))}`:'',hm=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`};
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fix=t=>String(t||'').replace(/윤서아/g,'민선생');
+const fix=t=>String(t||''); /* 영상 목소리가 「윤서아입니다」라 이름을 바꾸지 않음 (2026-12-14 문동은) */
 /* 계정별 학습 기록 — 이메일 · 이름만 저장, 둘러보기는 기록 안 남김 */
 const UKEYS=['edu_prog','edu_note','edu_rev','edu_like','edu_name','edu_cert'];
 function swapTo(o){const c=localStorage.edu_owner||'';if(c===o)return false;
@@ -304,13 +304,15 @@ let P=JSON.parse(localStorage.edu_prog||'{}');const save=()=>localStorage.edu_pr
 const NOTE=JSON.parse(localStorage.edu_note||'{}');
 /* 강사진 (모두 AI로 만든 가상 강사) */
 const TUT=[
- {id:'b',name:'민선생',role:'과장',on:1,what:'M365 아카데미 영상 강의'},
+ {id:'b',name:'윤서아',role:'',on:1,what:'M365 아카데미 영상 강의'},
  {id:'a',name:'강도윤',role:'팀장'},{id:'d',name:'최하은',role:'팀장'},
  {id:'c',name:'박정석',role:'부장'},{id:'e',name:'이준',role:'선임'},{id:'f',name:'오미선',role:'이사'},{id:'g',name:'서태호',role:'코치'}];
+/* 이름 · 직급은 민선경 님 확인 전 임시 — (안) 표시. 윤서아는 직급 빼고 「윤서아(안)」 (2026-12-14 문동은) */
+TUT.forEach(t=>{if(t.role)t.role+='(안)';else t.name+='(안)'});
 const META={
  native:{t:null,lv:'입문',cat:'ai',hero:'AI 네이티브 되기',sub:'AI 기초부터 에이전트까지, 회당 3분 · 13회'},
  creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
- m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생 과장'},
+ m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 윤서아(안)'},
  m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
 let PF='all';const PFS=[['all','모든 가격'],['free','무료'],['paid','유료']];
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
