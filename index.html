@@ -235,6 +235,7 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 /* v25: 스크롤해도 내용이 늘 보이게 — 숨겼다 나타나는 효과 끔 */
 .rv,.rv.in,.card,.grid>*,.cur>*,.pl>*,.mine>*,.road>*,.tg>*{opacity:1!important;transform:none!important;animation:none!important}
 .tags .paid{background:#fff4e5;color:#b54708;border:1px solid #fedf89}.tags .gov{background:#eef4ff;color:#1d4ed8;border:1px solid #c7d7fe}.bizb{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;font-size:14px;line-height:1.7}
+.pvt{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;z-index:3}.pvo{position:absolute;inset:0;background:rgba(10,12,16,.86);color:#fff;display:grid;place-items:center;text-align:center;z-index:4;border-radius:inherit}.pvo h3{margin:8px 0}.pvo p{color:#cfd4dc;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -355,7 +356,7 @@ function course(id){
 function room(sid,n){
  const s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);if(!it)return location.hash='';
  const k=key(s,n),idx=s.items.indexOf(it),nx=s.items[idx+1],pv=s.items[idx-1],src=`v/${s.id}/${pad(n)}/`;
- if(biz(s).price&&idx>=2&&!unlocked()){app.innerHTML=`<div class="wrap"><div class="empty" style="padding:60px 20px"><div style="font-size:40px">🔒</div><h2 style="margin:10px 0">유료 강의입니다</h2><p>「${esc(fix(s.name))}」은 ${won(biz(s).price)} 유료 과정입니다. 1~2강은 무료 미리보기로 들을 수 있어요.</p><p class="note">결제는 준비 중입니다. 시범 운영 기간에는 회사 계정으로 로그인하면 모두 열립니다.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><a class="btn" href="#${key(s,s.items[0].n)}">1강 미리보기</a><a class="btn p" href="#c/${s.id}">강좌로 돌아가기</a></div></div></div>`;return}
+ 
  const media=isDoc(s)?`<iframe class="doc" src="${it.file}" title="교안"></iframe>`:`<video id="v" controls playsinline preload="metadata" poster="${src}thumb.jpg"><source src="${src}video.mp4" type="video/mp4">${it.sub?`<track kind="subtitles" srclang="ko" label="한국어" src="${src}sub.vtt" default>`:''}</video>`;
  app.innerHTML=`<div class="room"><div class="stage">${media}
  <h1>${pad(it.n)}. ${esc(fix(it.title))}</h1><div class="meta">${esc(fix(s.name))} · ${tut(s)?tut(s).name+' '+tut(s).role:''}${it.dur?' · '+mm(it.dur):''}</div>
@@ -432,10 +433,18 @@ function adminPage(){if(!isAdmin()){app.innerHTML='<div class="wrap"><div class=
 const BIZ={native:{price:0},m365doc:{price:0},creator:{price:39000,gov:1},m365:{price:29000,gov:1}};
 const biz=s=>BIZ[s.id]||{price:0};
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const unlocked=()=>/@hurom\.com$/i.test(localStorage.edu_owner||'');
+/* 유료 켜기: true 면 유료 강좌 영상은 앞 30초만 무료. STAFF_FREE 가 true 면 회사(@hurom.com) 계정은 끝까지 열림 */
+const PAID_ON=true,PREVIEW_SEC=30,STAFF_FREE=true;
+const unlocked=()=>STAFF_FREE&&/@hurom\.com$/i.test(localStorage.edu_owner||'');
+function guard(sid){const s=S.find(x=>x.id==sid),v=document.getElementById('v');if(!s||!v||!PAID_ON||!biz(s).price||unlocked())return;
+ const box=v.parentElement;box.style.position='relative';
+ const tip=document.createElement('div');tip.className='pvt';tip.textContent='무료 미리보기 '+PREVIEW_SEC+'초';box.append(tip);
+ const stop=()=>{if(v.currentTime<PREVIEW_SEC)return;v.pause();v.currentTime=PREVIEW_SEC;if(box.querySelector('.pvo'))return;
+  const o=document.createElement('div');o.className='pvo';o.innerHTML=`<div><div style="font-size:34px">🔒</div><h3>유료 강좌입니다 · ${won(biz(s).price)}</h3><p>앞 ${PREVIEW_SEC}초 미리보기가 끝났어요. 결제는 준비 중입니다.</p><a class="btn p" href="#c/${s.id}">강좌로 돌아가기</a></div>`;box.append(o)};
+ v.addEventListener('timeupdate',stop);v.addEventListener('seeking',stop)}
 function priceTags(s){const b=biz(s);return (b.price?`<span class="paid">유료 ${won(b.price)}</span>`:'<span class="free">무료</span>')+(b.gov?'<span class="gov">정부지원</span>':'')}
 function bizBanner(s){const b=biz(s);if(!b.price&&!b.gov)return '';
- return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}</b> — 1~2강은 무료 미리보기입니다. 3강부터는 유료이며, 시범 운영 기간에는 회사 계정으로 로그인하면 모두 열립니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
+ return `<div class="bizb">${b.price?`<b>유료 과정 · ${won(b.price)}</b> — 강의마다 앞 30초는 무료 미리보기입니다. 시범 운영 기간에는 회사 계정으로 로그인하면 끝까지 열립니다.`:''}${b.gov?`<br><b>정부지원(환급) 과정 준비 중</b> — 수료 기준: 진도 80% 이상 + 평가 평균 60점 이상. 내 학습에서 이수 기록을 내려받을 수 있습니다.`:''}</div>`}
 const GOV_PASS=(pr,sc)=>pr>=80&&sc>=60;
 function govRows(){return S.filter(s=>biz(s).gov).map(s=>{const secs=s.items.reduce((a,i)=>a+((P[key(s,i.n)]||{}).t||0),0);
  const qs=s.items.filter(i=>window.QZK&&QZK(i.title)).map(i=>(P[key(s,i.n)]||{}).qz||0),sc=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/(qs.length*3)*100):0;
@@ -456,13 +465,13 @@ function privacyPage(){app.innerHTML=`<div class="wrap"><section class="sec" sty
 
 function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section>${jobRoad()}<section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
 function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
- app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>「${esc(q)}」 찾은 강의</h2><span class="sub">${R.length}개</span></div>${R.length?`<div class="grid">${R.map(([s,i])=>`<a class="card" href="#${key(s,i.n)}">${thumb(s,i.n,i.dur?`<span class="dur">${mm(i.dur)}</span>`:'')}<h3>${esc(fix(i.title))}</h3><div class="meta">${esc(fix(s.name))} · ${pad(i.n)}강</div></a>`).join('')}</div>`:'<div class="empty">찾은 강의가 없어요. 다른 낱말로 찾아보세요.</div>'}</section></div>`;
+ app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>「${esc(q)}」 찾은 강의</h2><span class="sub">${R.length}개</span></div>${R.length?`<div class="grid">${R.map(([s,i])=>`<a class="card" href="#${key(s,i.n)}">${thumb(s,i.n,i.dur?`<span class="dur">${mm(i.dur)}</span>`:'')}<h3>${esc(fix(i.title))}</h3><div class="meta">${esc(fix(s.name))} · ${pad(i.n)}강</div><div class="tags">${priceTags(s)}</div></a>`).join('')}</div>`:'<div class="empty">찾은 강의가 없어요. 다른 낱말로 찾아보세요.</div>'}</section></div>`;
  document.querySelectorAll('.card').forEach(c=>c.classList.add('in'))}
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(b=>{const t=+b.dataset.n,t0=performance.now();const f=x=>{const r=Math.min(1,(x-t0)/900);b.textContent=Math.round(t*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.12});
 function route(){const h=decodeURIComponent(location.hash.slice(1));clearInterval(heroT);let cur='home';
  if(h.startsWith('c/'))course(h.slice(2));else if(h=='me'){cur='me';mine()}else if(h=='tutors'){cur='tutors';tutors()}else if(h=='road'){cur='road';roadPage()}else if(h=='join'){cur='join';joinPage()}else if(h=='admin'){cur='admin';adminPage()}else if(h=='privacy'){cur='';privacyPage()}else if(h=='short'||h.startsWith('s/')){cur='short';shortsPage(h.slice(2))}
- else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b)}else home();
+ else if(/^[\w-]+\/\d+$/.test(h)){const[a,b]=h.split('/');room(a,+b);guard(a)}else home();
  nav(cur);document.querySelectorAll('.rv').forEach(e=>io.observe(e));if(!/^[\w-]+\/\d+$/.test(h))scrollTo(0,0);if(cur!='short')clearTimeout(RT)}
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>e.target.value.trim()?search(e.target.value):route(),250)};
 
