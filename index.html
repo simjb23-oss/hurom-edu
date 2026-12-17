@@ -285,6 +285,8 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 <script src="msal-browser.min.js"></script>
 <script>
 const S=(window.EDU&&EDU.series)||[];
+/* v43 휴롬 전용 강좌: 「강좌」 목록 · 검색에서 빼고 「휴롬 전용」 탭에서만. 회사 계정(@hurom.com)이 아니면 강좌 · 강의 화면도 잠금 */
+const HU_ONLY=['m365','m365doc'],pub=s=>!HU_ONLY.includes(s.id),huStaff=()=>/@hurom\.com$/i.test(localStorage.edu_mail||localStorage.edu_owner||'');
 const $=s=>document.querySelector(s),app=$('#app');
 const pad=n=>String(n).padStart(2,'0'),mm=s=>s?`${Math.floor(s/60)}:${pad(Math.round(s%60))}`:'',hm=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`};
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -341,17 +343,17 @@ function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','�
 
 let CAT='all',heroT;
 function home(){
- const feat=S.filter(s=>meta(s).hero);
+ const feat=S.filter(s=>pub(s)&&meta(s).hero);
  const hero=`<section class="hero"><div class="slides" id="sl">${feat.map(s=>`<div class="slide"><div><span class="k">${isDoc(s)?'교안':'영상 강좌'} · ${s.items.length}강</span><h1>${esc(meta(s).hero)}</h1><p>${esc(meta(s).sub)}</p><a class="btn p" style="height:50px;padding:0 26px;font-size:16px" href="#c/${s.id}">강좌 보기</a></div><div class="pic"><img src="${timg(s,1)}" alt=""></div></div>`).join('')}</div>
  <div class="hdots">${feat.map((_,i)=>`<button aria-label="${i+1}번 배너" data-i="${i}"></button>`).join('')}</div><div class="hctl"><button data-d="-1" aria-label="이전">‹</button><button data-d="1" aria-label="다음">›</button></div></section>`;
  const l=lastKey();let cont='';
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
   if(it){const w=it.dur&&P[l].t?Math.min(100,P[l].t/it.dur*100):pct(s);
    cont=`<section class="sec rv"><div class="sh"><h2>이어서 학습하기</h2></div><div class="cont">${thumb(s,n)}<div><div class="meta">${esc(fix(s.name))}</div><h3 style="margin:6px 0 12px;font-size:19px">${pad(it.n)}. ${esc(fix(it.title))}</h3><div class="bar" style="max-width:420px"><i style="width:${w}%"></i></div><div class="meta" style="margin-top:8px">강좌 진도 ${pct(s)}% · ${done(s)}/${s.items.length}강</div></div><a class="btn p" href="#${l}">이어 보기 ▶</a></div></section>`}}
- const list=S.filter(s=>(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
+ const list=S.filter(s=>pub(s)&&(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
  const all=S.reduce((a,s)=>a+s.items.length,0),min=S.reduce((a,s)=>a+tot(s),0);
  app.innerHTML=hero+`<div class="wrap">
- <div class="chips" role="group" aria-label="분야">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div><div class="chips" role="group" aria-label="가격" style="margin-top:-6px">${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>
+ <div class="chips" role="group" aria-label="분야">${CATS.filter(([k])=>k=='all'||S.some(s=>pub(s)&&meta(s).cat==k)).map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}</div><div class="chips" role="group" aria-label="가격" style="margin-top:-6px">${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>
  ${cont}
  ${introSec()}
  <section class="sec"><div class="sh"><h2>${CAT=='all'?'전체 강좌':CATS.find(c=>c[0]==CAT)[1]}</h2><span class="sub">${list.length}개 강좌</span></div><div class="grid">${list.map(card).join('')}</div></section>
@@ -370,7 +372,7 @@ function road(){const st=[['native','AI랑 친해지기','AI가 뭔지, 어떻�
 const tgrid=L=>`<div class="tg">${L.map(t=>`<div class="tc rv"><img loading="lazy" src="t/${t.id}.jpg" alt=""><b>${t.name} ${t.role}</b><span>${t.what||'새 강좌 준비 중'}</span><br><span class="${t.on?'on':'off'}">${t.on?'● 강의 중':'대기 중'}</span></div>`).join('')}</div>`;
 
 function course(id){
- const s=S.find(x=>x.id==id);if(!s)return location.hash='';
+ const s=S.find(x=>x.id==id);if(!s)return location.hash='';if(!pub(s)&&!huStaff())return location.hash='hurom';
  const t=tut(s),first=s.items.find(i=>!(P[key(s,i.n)]||{}).done)||s.items[0],p=pct(s);
  app.innerHTML=`<section class="cb"><div class="wrap"><div><div class="crumb">강좌 › ${CATS.find(c=>c[0]==meta(s).cat)[1]}</div><h1>${esc(fix(s.name))}</h1><p>${esc(fix(s.desc))}</p>
  <div class="meta"><span>${t?`${t.name} ${t.role} (AI 강사)`:'휴롬 에듀랩'}</span>·<span>${meta(s).lv}</span>·<span>${s.items.length}${isDoc(s)?'개 교안':'강'}${tot(s)?' · '+hm(tot(s)):''}</span></div><div class="tags" style="margin-top:12px">${priceTags(s)}</div>${bizBanner(s)}</div><div></div></div></section>
@@ -389,7 +391,7 @@ function course(id){
 }
 
 function room(sid,n){
- const s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);if(!it)return location.hash='';
+ const s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);if(!it)return location.hash='';if(!pub(s)&&!huStaff())return location.hash='hurom';
  const k=key(s,n),idx=s.items.indexOf(it),nx=s.items[idx+1],pv=s.items[idx-1],src=`v/${s.id}/${pad(n)}/`;
  
  const media=isDoc(s)?`<iframe class="doc" src="${it.file}" title="교안"></iframe>`:`<video id="v" controls playsinline preload="metadata" poster="${src}thumb.jpg"><source src="${src}video.mp4" type="video/mp4">${it.sub?`<track kind="subtitles" srclang="ko" label="한국어" src="${src}sub.vtt" default>`:''}</video>`;
@@ -498,8 +500,8 @@ function privacyPage(){app.innerHTML=`<div class="wrap"><section class="sec" sty
 <h3>4. 광고</h3><p>사이트에 Google 애드센스 광고가 붙을 수 있습니다. 이때 Google은 쿠키로 맞춤 광고를 보여 줄 수 있으며, <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있습니다.</p>
 <h3>5. 문의</h3><p>「함께 만들기」 게시판으로 문의해 주세요.</p></section></div>`}
 
-function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section>${jobRoad()}<section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.map(card).join('')}</div></section></div>`}
-function search(q){q=q.trim().toLowerCase();const R=[];S.forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
+function roadPage(){app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>AI 학습 로드맵</h2><span class="sub">이 순서로 들으면 가장 빨라요</span></div>${road()}</section>${jobRoad()}<section class="sec"><div class="sh"><h2>전체 강좌</h2></div><div class="grid">${S.filter(pub).map(card).join('')}</div></section></div>`}
+function search(q){q=q.trim().toLowerCase();const R=[];S.filter(s=>pub(s)||huStaff()).forEach(s=>s.items.forEach(i=>{if((fix(s.name)+' '+fix(i.title)).toLowerCase().includes(q))R.push([s,i])}));
  app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>「${esc(q)}」 찾은 강의</h2><span class="sub">${R.length}개</span></div>${R.length?`<div class="grid">${R.map(([s,i])=>`<a class="card" href="#${key(s,i.n)}">${thumb(s,i.n,i.dur?`<span class="dur">${mm(i.dur)}</span>`:'')}<h3>${esc(fix(i.title))}</h3><div class="meta">${esc(fix(s.name))} · ${pad(i.n)}강</div><div class="tags">${priceTags(s)}</div></a>`).join('')}</div>`:'<div class="empty">찾은 강의가 없어요. 다른 낱말로 찾아보세요.</div>'}</section></div>`;
  document.querySelectorAll('.card').forEach(c=>c.classList.add('in'))}
 

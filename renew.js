@@ -118,11 +118,11 @@ window.home=function(){
  const l=lastKey();let cont='';
  if(l){const[sid,n]=l.split('/'),s=S.find(x=>x.id==sid),it=s&&s.items.find(x=>x.n==n);
   if(it)cont=`<section class="sec"><div class="sh"><h2>이어서 학습하기</h2></div><div class="cont">${thumb(s,n)}<div><div class="meta">${esc(fix(s.name))}</div><h3 style="margin:6px 0 12px;font-size:19px">${pad(it.n)}. ${esc(fix(it.title))}</h3><div class="bar" style="max-width:420px"><i style="width:${pct(s)}%"></i></div><div class="meta" style="margin-top:8px">강좌 진도 ${pct(s)}% · ${done(s)}/${s.items.length}강</div></div><a class="btn p" href="#${l}">이어 보기 ▶</a></div></section>`}
- const list=S.filter(s=>(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
+ const list=S.filter(s=>pub(s)&&(CAT=='all'||meta(s).cat==CAT)&&(PF=='all'||(PF=='paid')==!!biz(s).price));
  app.innerHTML=hero+`<div class="wrap">
  <section class="sec"><div class="sh"><h2>나의 AI 여행 지도</h2><span class="sub">한 칸씩 지나가면 수료증까지</span><a href="#road">자세히 →</a></div>${tmap()}</section>
  <section class="sec"><div class="sh"><h2>오늘의 강좌</h2><span class="sub">${list.length}개 강좌</span></div>
- <div class="chips" role="group" aria-label="분야" style="margin:0 0 16px">${CATS.map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>${cgrid(list)}</section>
+ <div class="chips" role="group" aria-label="분야" style="margin:0 0 16px">${CATS.filter(([k])=>k=='all'||S.some(s=>pub(s)&&meta(s).cat==k)).map(([k,n])=>`<button class="chip" data-c="${k}" aria-pressed="${CAT==k}">${n}</button>`).join('')}${PFS.map(([k,n])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${PF==k}">${n}</button>`).join('')}</div>${cgrid(list)}</section>
  ${srowT()}${quizSec()}</div>`;
  bindSrowT();
  document.querySelectorAll('.chip.pf').forEach(b=>b.onclick=()=>{PF=b.dataset.pf;home()});
