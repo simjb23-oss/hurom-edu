@@ -314,7 +314,7 @@ const META={
  creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
  m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생'},
  m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
-let PF='all';const PFS=[['all','모든 가격'],['free','무료'],['paid','유료']];
+let PF='all';const PFS=[];
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
 const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};
 const tut=s=>TUT.find(t=>t.id==meta(s).t);
@@ -336,8 +336,8 @@ function card(s){
  <div class="tags">${priceTags(s)}<span>${meta(s).lv}</span>${p?`<span>${p}% 들음</span>`:''}${s.items.some(i=>i.sub)?'<span>자막</span>':''}</div></a>`}
 
 function nav(cur){$('#gnb').innerHTML=[['home','','강좌'],['short','short','숏강의'],['road','road','로드맵'],['tutors','tutors','강사진'],['join','join','함께 만들기'],['me','me','내 학습']].concat(isAdmin()?[['admin','admin','관리']]:[]).map(([k,h,n])=>`<a href="#${h}" ${cur==k?'aria-current="page"':''}>${n}</a>`).join('');
- const nm=localStorage.edu_name;$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a><button class="btn" onclick="logout()" style="margin-left:8px">로그아웃</button>`:`<button class="btn" id="login">이름 넣기</button>`;
- const b=$('#login');if(b)b.onclick=()=>{const n=prompt('이름을 적어 주세요 (수료증·진도에 쓰여요)','');if(n){localStorage.edu_name=n.trim();route()}}}
+ const nm=localStorage.edu_mail||localStorage.edu_auth=='google'?localStorage.edu_name:'';$('#me').innerHTML=nm?`<a href="#me" class="av" title="${esc(nm)}">${esc(nm[0])}</a><button class="btn" onclick="logout()" style="margin-left:8px">로그아웃</button>`:`<button class="btn" id="login" style="display:inline-flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 21 21"><rect width="10" height="10" fill="#f25022"/><rect x="11" width="10" height="10" fill="#7fba00"/><rect y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>로그인</button>`;
+ const b=$('#login');if(b)b.onclick=()=>MS.loginRedirect({scopes:['openid','profile'],prompt:'select_account'})}
 
 let CAT='all',heroT;
 function home(){
@@ -465,11 +465,11 @@ function adminPage(){if(!isAdmin()){app.innerHTML='<div class="wrap"><div class=
  <p class="note" style="margin-top:12px">쉬운 길: 바꿀 내용을 TeamHub 「휴롬 에듀」 방에 말씀하시면 에이전트가 고쳐 올립니다. 전체 학습자 기록 보기는 기록 서버를 붙인 뒤 열립니다.</p></section></div>`}
 
 /* v26 유료 표시 · 정부지원(환급) 과정 · 광고 준비 */
-const BIZ={native:{price:0},m365doc:{price:0},creator:{price:39000,gov:1},m365:{price:29000,gov:1}};
+const BIZ={};   /* v41 모든 강좌 무료 */
 const biz=s=>BIZ[s.id]||{price:0};
 const won=n=>n.toLocaleString('ko-KR')+'원';
 /* 유료 켜기: true 면 유료 강좌 영상은 앞 30초만 무료. STAFF_FREE 가 true 면 회사(@hurom.com) 계정은 끝까지 열림 */
-const PAID_ON=true,PREVIEW_SEC=30,STAFF_FREE=true;
+const PAID_ON=false,PREVIEW_SEC=30,STAFF_FREE=true;
 const unlocked=()=>STAFF_FREE&&/@hurom\.com$/i.test(localStorage.edu_owner||'');
 function guard(sid){const s=S.find(x=>x.id==sid),v=document.getElementById('v');if(!s||!v||!PAID_ON||!biz(s).price||unlocked())return;
  const box=v.parentElement;box.style.position='relative';
@@ -635,13 +635,14 @@ function gate(msg){document.body.insertAdjacentHTML('beforeend',`<div id="gate" 
 function gInit(){if(!GOOGLE_CLIENT_ID)return;const go=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>{try{const j=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));localStorage.edu_mail=j.email;localStorage.edu_auth='google';if(swapTo(j.email))localStorage.edu_name=localStorage.edu_name||j.name||j.email;else localStorage.edu_name=localStorage.edu_name||j.name||j.email;location.reload()}catch(e){alert('구글 로그인을 읽지 못했어요. 다시 해 주세요.')}}});
  google.accounts.id.renderButton(document.getElementById('gsin'),{theme:'outline',size:'large',width:324,text:'signin_with',locale:'ko'})};
  if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=1;s.onload=go;document.head.append(s)}}
+function asGuest(){if(localStorage.edu_auth!='guest'){localStorage.edu_auth='guest';if(swapTo('guest')){location.reload();return true}}return false}
 function setUser(a){const m=(a.username||'').toLowerCase();localStorage.edu_mail=m;localStorage.removeItem('edu_auth');if(swapTo(m)){localStorage.edu_name=localStorage.edu_name||a.name||m;location.reload();return true}localStorage.edu_name=localStorage.edu_name||a.name||m}
 window.logout=()=>{swapTo('');localStorage.removeItem('edu_mail');if(localStorage.edu_auth=='google'){localStorage.removeItem('edu_auth');return location.reload()}MS.logoutRedirect({postLogoutRedirectUri:location.origin+location.pathname})};
 MS.handleRedirectPromise().then(r=>{const a=r&&r.account||MS.getAllAccounts()[0];
  if(a){MS.setActiveAccount(a);if(setUser(a))return;addEventListener('hashchange',route);route()}
- else if((localStorage.edu_auth=='google'&&localStorage.edu_name)||localStorage.edu_auth=='guest'){addEventListener('hashchange',route);route()}
- else gate("")}).catch(e=>{
- if(/AADSTS50011|AADSTS500113/.test(e.message)){addEventListener('hashchange',route);route()} else gate('로그인하지 못했어요. 다시 눌러 주세요.')});
+ else if(localStorage.edu_auth=='google'&&localStorage.edu_name){addEventListener('hashchange',route);route()}
+ else{if(asGuest())return;addEventListener('hashchange',route);route()}}).catch(e=>{
+ if(asGuest())return;addEventListener('hashchange',route);route();if(!/AADSTS50011|AADSTS500113/.test(e.message))setTimeout(()=>alert('로그인하지 못했어요. 오른쪽 위 [로그인]을 다시 눌러 주세요.'),300)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
