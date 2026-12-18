@@ -199,6 +199,9 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 #gate>div{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes fadeOut{to{opacity:0;transform:translateY(-6px)}}
 
+.gnb{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}.gnb::-webkit-scrollbar{display:none}.me,.me *{white-space:nowrap;word-break:keep-all}.me{flex:none}.gnb a{white-space:nowrap;word-break:keep-all;flex:none}.logo,.logo .name{white-space:nowrap;flex:none}
+@media(max-width:1180px){.hb{gap:12px}.srch{max-width:170px}.gnb a{padding-left:9px;padding-right:9px;font-size:14px}.gnb a:after{left:9px;right:9px}.srch{min-width:110px}}
+@media(max-width:1060px){.gnb{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 @media(max-width:900px){.gnb{display:none}.slide{grid-template-columns:1fr;padding-top:36px}.slide .pic{display:none}.cb .wrap,.cd,.room{grid-template-columns:1fr}.side{position:static;margin-top:20px}.pane{position:static;max-height:none}.cont,.mi{grid-template-columns:1fr}.road,.band .wrap{grid-template-columns:1fr 1fr}.srch{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{header,footer,.noprint{display:none!important}}
