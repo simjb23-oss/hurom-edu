@@ -286,7 +286,7 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 <script>
 const S=(window.EDU&&EDU.series)||[];
 /* v43 휴롬 전용 강좌: 「강좌」 목록 · 검색에서 빼고 「휴롬 전용」 탭에서만. 회사 계정(@hurom.com)이 아니면 강좌 · 강의 화면도 잠금 */
-const HU_ONLY=['m365','m365doc'],pub=s=>!HU_ONLY.includes(s.id),huStaff=()=>/@hurom\.com$/i.test(localStorage.edu_mail||localStorage.edu_owner||'');
+const HU_ONLY=['hub','hubdoc','m365','m365doc'],pub=s=>!HU_ONLY.includes(s.id),huStaff=()=>/@hurom\.com$/i.test(localStorage.edu_mail||localStorage.edu_owner||'');
 const $=s=>document.querySelector(s),app=$('#app');
 const pad=n=>String(n).padStart(2,'0'),mm=s=>s?`${Math.floor(s/60)}:${pad(Math.round(s%60))}`:'',hm=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`};
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -315,7 +315,9 @@ const META={
  native:{t:null,lv:'입문',cat:'ai',hero:'AI 네이티브 되기',sub:'AI 기초부터 에이전트까지, 회당 3분 · 13회'},
  creator:{t:null,lv:'중급',cat:'mkt',hero:'AI 콘텐츠 크리에이터',sub:'광고 · 영상 · IMC 실무 · 11회'},
  m365:{t:'b',lv:'초급',cat:'m365',hero:'M365 아카데미',sub:'OneDrive · Copilot · Word · Excel 업무 활용 · 민선생'},
- m365doc:{t:'b',lv:'초급',cat:'m365',doc:1}};
+ m365doc:{t:'b',lv:'초급',cat:'m365',doc:1},
+ hub:{t:null,lv:'입문',cat:'m365',hero:'휴롬 허브 첫걸음',sub:'로그인 · 폰 설치 · 채널과 채팅 · 회당 3분 · 3회'},
+ hubdoc:{t:null,lv:'입문',cat:'m365',doc:1}}; /* v44 2026-12-18 준보 「휴롬허브 영상 이쁘게 만들고 교안 넣고」 */
 let PF='all';const PFS=[];
 const CATS=[['all','전체'],['ai','AI 기초'],['mkt','마케팅·콘텐츠'],['m365','M365·업무']];
 const meta=s=>META[s.id]||{t:'b',lv:'입문',cat:'ai'};

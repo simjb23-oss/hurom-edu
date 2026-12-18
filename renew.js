@@ -64,10 +64,10 @@ document.head.insertAdjacentHTML('beforeend',`<style id="renew">${css}</style>`)
 const lg=document.querySelector('.logo i');if(lg)lg.textContent='🌱';
 
 /* 강좌마다 캐릭터 */
-const CC={native:9,creator:5,m365:8,m365doc:20};
+const CC={native:9,creator:5,m365:8,m365doc:20,hub:8,hubdoc:20};
 const cimg=s=>W(CC[s.id]||19);
 window.card=function(s){const p=pct(s),t=tut(s);
- return `<a class="ccard" href="#c/${s.id}"><div class="im"><img loading="lazy" src="${cimg(s)}" alt="">${s.id=='m365'?'<span class="bdg">NEW</span>':''}</div><div class="b"><h3>${esc(fix(s.name))}</h3><p>${esc(fix(s.desc||''))}</p>
+ return `<a class="ccard" href="#c/${s.id}"><div class="im"><img loading="lazy" src="${cimg(s)}" alt="">${s.id=='hub'||s.id=='hubdoc'?'<span class="bdg">NEW</span>':''}</div><div class="b"><h3>${esc(fix(s.name))}</h3><p>${esc(fix(s.desc||''))}</p>
  <div class="tags">${priceTags(s)}<span>${meta(s).lv}</span><span>${isDoc(s)?`교안 ${s.items.length}개`:`${s.items.length}강${tot(s)?' · '+hm(tot(s)):''}`}</span>${t?`<span>${t.name} ${t.role}</span>`:''}</div>
  <div class="bar"><i style="width:${p}%"></i></div><p style="margin-top:6px">${p?p+'% 들음':'아직 시작 전'}</p></div></a>`};
 const cgrid=L=>`<div class="ccards">${L.map(card).join('')}</div>`;
