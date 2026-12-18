@@ -269,6 +269,15 @@ main.enter>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
 .reel .stp li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:#167a3e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
 .reel .stp.box{background:#f1f3f2;border-radius:12px;padding:6px 14px}
 .reel.end .ac{display:none}.reel .eb{position:absolute;left:20px;right:20px;bottom:56px;display:flex;gap:10px;z-index:3}.reel .eb[hidden]{display:none}.reel .eb>*{flex:1;height:46px;border-radius:99px;border:1.5px solid #fff;background:none;color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.jw{grid-template-columns:repeat(4,1fr)}.jw .step{display:flex;flex-direction:column}.jw .step p{flex:1}.jw .step .btn{align-self:flex-start}
+.jp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.jpi{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ji{flex:0 0 44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px}.jpi b{display:block;font-size:15.5px}.jpi small{display:block;color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}
+.jf{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.jfi{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.jfi:hover{transform:translateY(-2px);box-shadow:var(--sh)}.jfd{font-size:11.5px;color:var(--mut);letter-spacing:.02em}.jfi b{font-size:16px}.jfi small{color:var(--mut);font-size:13px;line-height:1.5;flex:1}.jfi em{font-style:normal;color:var(--g);font-weight:700;font-size:13px;margin-top:6px}
+.jm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.jmi{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:inherit}
+.jmi .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}.jmi b{font-size:16px}.jmi small{display:block;color:var(--g);font-size:12.5px;font-weight:700;margin-top:2px}.jmi p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.jadd{border-style:dashed;background:transparent}.jadd .av{background:var(--soft);color:var(--g)}.jadd small{color:var(--mut);font-weight:400}
+@media(max-width:900px){.jw,.jf{grid-template-columns:1fr 1fr}.jp,.jm{grid-template-columns:1fr 1fr}}@media(max-width:600px){.jw,.jf,.jp,.jm{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -454,7 +463,8 @@ const TREND=[['AI 에이전트','on'],['MCP','on'],['바이브 코딩','on'],['C
 function trendSec(){return `<section class="sec rv"><div class="sh"><h2>최신 AI 트렌드</h2><span class="sub">트렌드를 내 업무로 다시 만든 1분 강의 · 매주 2편</span><a href="#short">숏강의 보기 →</a></div><div class="chips">${TREND.map(([t,o])=>o?`<a class="chip" href="#short">${t}</a>`:`<span class="chip" style="opacity:.5">${t} · 준비 중</span>`).join('')}</div></section>`}
 /* 협업처 */
 function partnerSec(){const R=[['온라인 교육 플랫폼','「현업 AI」 과정 공동 개설 · 입점'],['기업교육 업체','협력사 · 대리점 교육 위탁 · 공동 운영'],['현업 강사 · 크리에이터','숏강의 · 특강 출연, 공동 제작'],['Microsoft · AI 도구 회사','공식 교안 · 세미나'],['대학 · 지역 기관','중소기업 대상 공개 과정, 산학 협력'],['직업능력개발 지원','교육비 환급 · 훈련 과정 인정']];
- return `<section class="sec"><div class="sh"><h2>함께하고 싶은 곳</h2><span class="sub">교육업체 · 강사 · 기관</span></div><div class="road ns">${R.map(([a,b])=>`<div class="step"><h4>${a}</h4><p>${b}</p></div>`).join('')}</div></section>`}
+ const IC=['💻','🏢','🎙','🧩','🎓','📑'];
+ return `<section class="sec"><div class="sh"><h2>함께하고 싶은 곳</h2><span class="sub">이런 분들과 연결되고 싶어요 · 위 [교육 제휴]로 제안해 주세요</span></div><div class="jp">${R.map(([a,b],i)=>`<div class="jpi"><span class="ji">${IC[i]}</span><div><b>${a}</b><small>${b}</small></div></div>`).join('')}</div></section>`}
 /* 관리자(마스터) */
 const PLAN=[['① 기본기','퀴즈 3문항 · 실습 과제(강마다)',1],['① 기본기','수료증 · 후기',1],['① 기본기','로그인별 학습 기록 · 개인정보 최소화',1],['① 기본기','학습 기록 서버 저장(어느 기기에서나)',0],['① 기본기','과정 4 → 8개',0],['② 인정','배지 3단계',1],['② 인정','직무별 로드맵 5개',1],['② 인정','팀별 수료율 · 전체 학습자 현황',0],['③ 협업','함께 만들기(강사 · 제휴 · 제안)',1],['③ 협업','외부 강사 2~3명 시범',0],['④ 광고','광고 자리(자체 안내)',1],['④ 광고','애드센스(공개판 · 도메인 · 개인정보처리방침)',0],['⑤ 숏강의','1분 숏강의 8편',1],['⑤ 숏강의','매주 2편 추가',0],['⑥ 트렌드','트렌드 → 우리 업무로 7개',1],['⑥ 트렌드','준비 중 4개(Copilot 새 기능 등)',0],['공개','구글 로그인(OAuth 키)',0],['수익','유료 · 무료 · 정부지원 표시',1],['수익','개인정보처리방침 페이지',1],['수익','정부지원 이수 기록(진도 · 시간 · 평가) · CSV',1],['수익','애드센스 신청 → 게시자 ID 넣기',0],['수익','훈련기관 지정 · 과정 인정 신청(HRD-Net)',0],['수익','결제 붙이기(유료 과정)',0]];
 function adminPage(){if(!isAdmin()){app.innerHTML='<div class="wrap"><div class="empty">관리자만 볼 수 있어요.</div></div>';return}
@@ -608,12 +618,13 @@ function kwQuizPage(t){const z=window.QZ&&QZ[t];if(!z){location.hash='#short';re
 /* v22 함께 만들기 — 바깥과 무료로 협업 */
 const REPO='https://github.com/simjb23-oss/hurom-edu';
 const FREE=[['Microsoft Learn','M365 · Copilot · Azure 공식 무료 강의','https://learn.microsoft.com/ko-kr/training/'],['K-MOOC','국내 대학 · 기관의 무료 온라인 강좌','https://www.kmooc.kr/'],['Google 디지털 학습','구글의 무료 디지털 · AI 기초 과정','https://grow.google/intl/ko_kr/'],['Anthropic 학습 자료','Claude 활용 무료 강좌','https://www.anthropic.com/learn']];
+const PEOPLE=[['심준보','휴롬 AX팀','에듀랩 기획 · 사이트 제작'],['민선경','휴롬 AX팀','강의 진행 · 「민선생」']];
 function joinPage(){const W=[['🎤','강사로 참여','내 업무에서 AI를 쓴 경험을 3분 영상이나 슬라이드 숏강의로 나눠 주세요. 학생 · 직장인 · 프리랜서 누구나 됩니다.','강사 참여'],['🤝','교육 제휴','학교 · 동아리 · 기관 · 회사가 함께 과정을 만들거나 서로의 무료 강의를 연결합니다.','교육 제휴'],['✍️','숏강의 · 퀴즈 제안','최신 AI 소식, 틀린 내용, 더 좋은 퀴즈 문항을 알려 주세요. 반영되면 이름을 올려 드립니다.','콘텐츠 제안'],['🛠','사이트 같이 만들기','이 사이트 코드는 공개돼 있습니다. 화면 · 기능 개선을 직접 제안하거나 고쳐 주셔도 됩니다.','사이트 개선']];
  app.innerHTML=`<div class="wrap"><section class="sec"><div class="sh"><h2>함께 만들기</h2><span class="sub">누구나 무료로 참여합니다 · 비용 없음</span></div>
- <div class="road ns">${W.map(([i,t,d,k])=>`<div class="step"><h4>${i} ${t}</h4><p>${d}</p><a class="btn p" style="margin-top:14px" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent('['+k+'] ')}&body=${encodeURIComponent('이름(또는 단체):\n연락 방법:\n하고 싶은 것:\n')}">제안하기 ↗</a></div>`).join('')}</div>
+ <div class="road ns jw">${W.map(([i,t,d,k])=>`<div class="step"><h4>${i} ${t}</h4><p>${d}</p><a class="btn p" style="margin-top:14px" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent('['+k+'] ')}&body=${encodeURIComponent('이름(또는 단체):\n연락 방법:\n하고 싶은 것:\n')}">제안하기 ↗</a></div>`).join('')}</div>
  <p class="note" style="margin-top:14px">제안은 GitHub 무료 게시판(이슈)으로 받습니다. GitHub 계정만 있으면 되고, 올린 글은 누구나 볼 수 있으니 연락처는 메일 대신 링크 등으로 적어 주세요.</p></section>${partnerSec()}
- <section class="sec"><div class="sh"><h2>무료로 더 배우기</h2><span class="sub">믿을 만한 바깥 무료 강의</span></div><div class="road ns">${FREE.map(([t,d,u])=>`<a class="step" href="${u}" target="_blank" rel="noopener"><h4>${t} ↗</h4><p>${d}</p></a>`).join('')}</div></section>
- <section class="sec"><div class="sh"><h2>참여해 주신 분</h2></div><div class="empty">첫 참여자를 기다리고 있어요.</div></section></div>`}
+ <section class="sec"><div class="sh"><h2>무료로 더 배우기</h2><span class="sub">믿을 만한 바깥 무료 강의 · 모두 무료</span></div><div class="jf">${FREE.map(([t,d,u])=>`<a class="jfi" href="${u}" target="_blank" rel="noopener"><span class="jfd">${new URL(u).hostname.replace('www.','')}</span><b>${t}</b><small>${d}</small><em>바로 가기 ↗</em></a>`).join('')}</div></section>
+ <section class="sec"><div class="sh"><h2>참여해 주신 분</h2><span class="sub">에듀랩을 함께 만든 분들 · ${PEOPLE.length}명</span></div><div class="jm">${PEOPLE.map(([n,r,w])=>`<div class="jmi"><span class="av">${n.slice(1)}</span><div><b>${n}</b><small>${r}</small><p>${w}</p></div></div>`).join('')}<a class="jmi jadd" href="#join" onclick="scrollTo({top:0,behavior:'smooth'});return false"><span class="av">＋</span><div><b>다음은 당신 차례</b><small>위에서 제안하기를 누르면 이름이 올라가요</small></div></a></div></section></div>`}
 
 /* v20 움직임 */
 (function(){const tb=document.createElement('div');tb.id='topbar';document.body.appendChild(tb);
