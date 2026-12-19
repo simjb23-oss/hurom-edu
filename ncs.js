@@ -1,4 +1,4 @@
-/* v58 — 직무 지도(NCS 기반): 기준 문장으로 진단 · 내 개발 계획(인쇄 · 복사) · 다시 진단 비교 · 직무 · 능력 찾기 · 옆으로 넓히기 · NCS 누리집 분류 대조(2026-12-19)
+/* v59(3팀 시범 회사 저장 더함) · v58 — 직무 지도(NCS 기반): 기준 문장으로 진단 · 내 개발 계획(인쇄 · 복사) · 다시 진단 비교 · 직무 · 능력 찾기 · 옆으로 넓히기 · NCS 누리집 분류 대조(2026-12-19)
    공개 주소라 실제 본부 · 팀 이름 · 사람 이름은 넣지 않고 직무 이름만 쓴다. near:1 = NCS 에 꼭 맞는 세분류가 없어 가까운 분류를 붙인 줄, own = 휴롬 고유 능력, o = NCS 공식 능력단위(누리집에서 받음).
    만드는 법: work/hurom-edu/ncs-plan/build_v58.py (데이터 머리 + ncs_tail_v58.js) */
 (function(){
@@ -176,8 +176,9 @@ function groups(q){q=(q||'').trim().toLowerCase();const o=S();let n=0;
 function list(){const o=S(),my=o.job&&J[o.job];
  return `<div class="wrap"><section class="sec"><div class="sh"><h2>직무 지도</h2><span class="sub">국가직무능력표준(NCS)에 맞춘 휴롬 직무 ${Object.keys(J).length}개</span></div>
  <div class="ncsnote"><b>이렇게 씁니다.</b> ① 내 직무와 단계를 고릅니다 ② 능력마다 지금 혼자 할 수 있는 가장 높은 줄을 누릅니다 ③ 차이가 큰 능력부터 개발 계획이 나옵니다 ④ 인쇄하거나 복사해 팀장과 함께 봅니다.<br>
- 고른 내용은 <b>이 기기에만</b> 저장되고 회사 서버로 가지 않습니다.${my?`<br><a href="#ncs/${my.id}">내 직무 「${e(my.n)}」 이어서 보기 →</a>`:''}</div>
+ 고른 내용은 <b>이 기기에만</b> 저장되고 회사 서버로 가지 않습니다(시범 팀은 회사 로그인 뒤 [오늘 진단 저장] 때 회사 저장소에도 저장).${my?`<br><a href="#ncs/${my.id}">내 직무 「${e(my.n)}」 이어서 보기 →</a>`:''}</div>
  <div class="ncsq"><input id="ncsq" type="search" placeholder="직무 · 능력 찾기 (예: 원가, 검사, 영상)" aria-label="직무 · 능력 찾기" autocomplete="off"><span id="ncsqn" role="status"></span></div>
+ <div id="ncsco"></div>
  <div id="ncsgl">${groups('')[0]}</div>
  <div class="sh"><h2>레벨 틀</h2><span class="sub">NCS 8수준 + 휴롬 단계(안)</span></div>
  <div class="ncsx"><table class="ncst"><tr><th>수준</th><th>한마디</th><th>할 수 있는 일</th><th>휴롬 단계(안)</th></tr>
@@ -220,7 +221,7 @@ function sheetHtml(j,o){const s=sheet(j,o);return `<h1>직무 개발 계획</h1>
  <h2>팀장과 정할 것</h2><p class="l">맡을 과제 · 기간:</p><p class="l">도와줄 선배 · 들을 강의:</p><p class="l">다시 볼 날:</p>
  <p class="sg">이름 ________________　　팀장 확인 ________________</p><p class="f">휴롬 에듀랩 직무 지도 · 이 종이는 본인과 팀장만 봅니다</p>`}
 function draw(h,foc){const app=document.getElementById('app'),id=h.split('/')[1],gid=x=>document.getElementById(x);app.innerHTML=id?job(id):list();
- if(!id||!J[id]){const q=gid('ncsq');if(q)q.oninput=()=>{const r=groups(q.value);gid('ncsgl').innerHTML=r[0];gid('ncsqn').textContent=q.value.trim()?`직무 ${r[1]}개`:''};return}
+ if(!id||!J[id]){window.NCS_CO_LEAD&&window.NCS_CO_LEAD(gid('ncsco'));const q=gid('ncsq');if(q)q.oninput=()=>{const r=groups(q.value);gid('ncsgl').innerHTML=r[0];gid('ncsqn').textContent=q.value.trim()?`직무 ${r[1]}개`:''};return}
  const j=J[id],msg=t=>{const m=gid('ncsmsg');if(m)m.textContent=t};
  app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const o=S();o.stage=+b.dataset.st;save(o);draw(h,`[data-st="${b.dataset.st}"]`)});
  app.querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{const o=S();o.now=o.now||{};const m=o.now[id]=o.now[id]||{},i=b.dataset.u,l=+b.dataset.l;
@@ -231,7 +232,7 @@ function draw(h,foc){const app=document.getElementById('app'),id=h.split('/')[1]
  if(gid('ncscopy'))gid('ncscopy').onclick=()=>{const t=sheetText(j,S()),ok=()=>msg('복사했습니다. 팀장과의 대화에 붙여 넣으세요.'),fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let y=false;try{y=document.execCommand('copy')}catch(x){}a.remove();y?ok():msg('복사하지 못했습니다. 인쇄를 써 주세요.')};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,fb):fb()};
  if(gid('ncssave'))gid('ncssave').onclick=()=>{const o=S();o.hist=o.hist||{};const a=o.hist[id]=o.hist[id]||[],d=day(),v=Object.assign({},(o.now||{})[id]||{});
-  if(a.length&&a[a.length-1].d==d)a[a.length-1]={d,st:o.stage,v};else a.push({d,st:o.stage,v});while(a.length>8)a.shift();save(o);draw(h,'#ncssave');msg(`오늘(${d}) 진단을 이 기기에 저장했습니다. 다음에 다시 진단하면 달라진 점을 보여 드립니다.`)};
+  if(a.length&&a[a.length-1].d==d)a[a.length-1]={d,st:o.stage,v};else a.push({d,st:o.stage,v});while(a.length>8)a.shift();save(o);draw(h,'#ncssave');const t0=`오늘(${d}) 진단을 이 기기에 저장했습니다. 다음에 다시 진단하면 달라진 점을 보여 드립니다.`;msg(t0);if(window.NCS_CO_SAVE)window.NCS_CO_SAVE(o,id,j,localStorage.edu_name).then(x=>{if(x)msg(t0+x)})};
  const r=gid('ncsreset');if(r)r.onclick=()=>{if(confirm('이 기기에 저장된 내 직무 점검을 모두 지울까요?')){localStorage.removeItem('edu_ncs');location.hash='ncs'}};
  if(foc){const f=app.querySelector(foc);if(f)try{f.focus({preventScroll:true})}catch(x){}}}
 const R0=window.route;window.route=function(){const h=decodeURIComponent(location.hash.slice(1));
@@ -240,4 +241,37 @@ const R0=window.route;window.route=function(){const h=decodeURIComponent(locatio
   if(my){const R=calc(my,o),D=R.filter(r=>r.nw),t=tops(D)[0];if(D.length)sub=`${ST[o.stage??1][0]} 단계 · 진단 ${D.length}/${R.length} · 목표에 닿음 ${D.filter(r=>r.gap<=0).length}${t?` · 먼저 채울 것: ${t.u.n}`:''}`}
   const html=`<section class="sec myncs"><div class="sh"><h2>내 직무 지도</h2><span class="sub">${e(sub)}</span><a href="#ncs${my?'/'+my.id:''}">${my?e(my.n)+' 이어서 보기':'직무 고르기'} →</a></div></section>`;
   const t=w.querySelector('.mytrip');t?t.insertAdjacentHTML('afterend',html):w.insertAdjacentHTML('afterbegin',html)}}};
+window.NCS_J=J;window.NCS_CALC=calc;
+})();
+
+window.NCS_CO={"site": "hurom.sharepoint.com,5865a51d-9985-4d64-8408-c18cf7fe8c7b,ebba415c-45ff-482a-b0dd-fe4b9129b067", "lists": ["02d264d5-d822-445d-bd52-30f38b8760e9", "1ee43aa9-a070-40b0-a62e-a3a5ba137dd9", "3e01622c-41bd-4393-be85-e12584d7726f"]};
+
+/* v59 3팀 시범: 회사 로그인 뒤 진단을 회사 저장소(SharePoint 목록)에 저장, 팀장은 팀 현황 */
+(()=>{const CO=window.NCS_CO;if(!CO||!CO.site)return;
+const GR='https://graph.microsoft.com/v1.0/sites/'+CO.site+'/lists/',SC=['https://graph.microsoft.com/Sites.Selected'];
+const acct=()=>{try{return typeof MS!='undefined'&&(MS.getActiveAccount()||MS.getAllAccounts()[0])}catch(x){return null}};
+async function tok(){const a=acct();if(!a)return null;try{return (await MS.acquireTokenSilent({scopes:SC,account:a})).accessToken}catch(x){return null}}
+async function g(m,u,b){const t=await tok();if(!t)throw 0;const r=await fetch(GR+u,{method:m,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});if(!r.ok)throw r.status;return r.status==204?{}:r.json()}
+let P=null; // {lid, items, me, lead}
+async function find(){if(P)return P;const a=acct();if(!a)return null;const me=(a.username||'').toLowerCase();
+ for(const lid of CO.lists){try{await g('GET',lid+'?$select=id');const d=await g('GET',lid+'/items?$expand=fields&$top=500'),it=d.value.map(x=>({id:x.id,f:x.fields}));
+  const ro=it.find(x=>x.f.Title=='__roster');P={lid,me,items:it.filter(x=>x.f.Title!='__roster'),roster:ro?JSON.parse(ro.f.data||'[]'):null};P.lead=!!ro||P.items.some(x=>(x.f.upn||'').toLowerCase()!=me);return P}catch(x){}}
+ P={none:1};return P}
+window.NCS_CO_SAVE=async(o,id,j,nm)=>{try{const p=await find();if(!p||p.none)return '';
+  const f={Title:nm||p.me,upn:p.me,job:id,stage:String(o.stage??1),data:JSON.stringify({job:id,stage:o.stage??1,now:(o.now||{})[id]||{},hist:(o.hist||{})[id]||[],d:new Date().toISOString()})};
+  const mine=p.items.find(x=>(x.f.upn||'').toLowerCase()==p.me);
+  if(mine){await g('PATCH',p.lid+'/items/'+mine.id+'/fields',f);mine.f=Object.assign(mine.f,f)}else{const r=await g('POST',p.lid+'/items',{fields:f});p.items.push({id:r.id,f})}
+  return ' 시범 팀이라 회사 저장소에도 저장했고, 팀장이 볼 수 있습니다.'}catch(x){return ' 회사 저장소 저장은 실패했습니다(이 기기에는 저장됨). 다시 로그인한 뒤 저장해 주세요.'}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.NCS_CO_LEAD=async el=>{const p=await find();if(!el)return;
+ if(!p||p.none){el.innerHTML='';return}
+ if(!p.lead){el.innerHTML=`<div class="ncsnote"><b>시범 팀입니다.</b> 진단 뒤 [오늘 진단 저장]을 누르면 회사 저장소(회사 로그인 뒤에만 열림)에 저장되고 팀장이 함께 봅니다.</div>`;return}
+ const rows=p.items.map(x=>{let d={};try{d=JSON.parse(x.f.data||'{}')}catch(e){}const J=window.NCS_J||{},jb=J[d.job],now=d.now||{},n=Object.keys(now).filter(k=>+now[k]).length;
+  let r={n:0,g0:0,top:''};if(jb&&window.NCS_CALC){const R=window.NCS_CALC(jb,{stage:d.stage,now:{[d.job]:now}}).filter(q=>q.nw);r.n=R.length;r.g0=R.filter(q=>q.gap<=0).length;const t=R.filter(q=>q.gap>0).sort((a,b)=>b.gap-a.gap)[0];r.top=t?t.u.n:''}
+  return {nm:x.f.Title,job:jb?jb.n:(d.job||''),tot:jb?jb.u.length:0,...r,day:(d.d||'').slice(0,10),upn:(x.f.upn||'').toLowerCase()}});
+ const ro=p.roster||[],done=new Set(rows.filter(r=>r.n).map(r=>r.upn)),left=ro.filter(u=>!done.has((u[1]||'').toLowerCase()));
+ el.innerHTML=`<section class="sec"><div class="sh"><h2>우리 팀 진단 현황</h2><span class="sub">팀장에게만 보입니다 · 진단 마침 ${done.size}/${ro.length||rows.length}명</span></div>
+ <div class="ncsx"><table class="ncst"><tr><th>이름</th><th>직무</th><th>진단</th><th>목표에 닿음</th><th>먼저 채울 것</th><th>저장일</th></tr>
+ ${rows.sort((a,b)=>b.day.localeCompare(a.day)).map(r=>`<tr><td class="n">${esc(r.nm)}</td><td>${esc(r.job)}</td><td>${r.n}/${r.tot}</td><td>${r.g0}</td><td>${esc(r.top)}</td><td>${esc(r.day)}</td></tr>`).join('')||'<tr><td colspan="6">아직 저장한 사람이 없습니다.</td></tr>'}</table></div>
+ ${left.length?`<div class="ncsnote">아직 안 한 사람 ${left.length}명: ${left.map(u=>esc(u[0])).join(' · ')}</div>`:''}</section>`};
 })();
