@@ -64,7 +64,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="renew">${css}</style>`)
 const lg=document.querySelector('.logo i');if(lg)lg.textContent='🌱';
 
 /* 강좌마다 캐릭터 */
-const CC={native:9,creator:5,eco:25,ai4all:21,book:33,m365:8,m365doc:20,hub:8,hubdoc:20};
+const CC={job:12,native:9,creator:5,eco:25,ai4all:21,book:33,m365:8,m365doc:20,hub:8,hubdoc:20};
 const cimg=s=>W(CC[s.id]||19);
 window.card=function(s){const p=pct(s),t=tut(s);
  return `<a class="ccard" href="#c/${s.id}"><div class="im"><img loading="lazy" src="${cimg(s)}" alt="">${s.id=='hub'||s.id=='hubdoc'?'<span class="bdg">NEW</span>':''}</div><div class="b"><h3>${esc(fix(s.name))}</h3><p>${esc(fix(s.desc||''))}</p>
