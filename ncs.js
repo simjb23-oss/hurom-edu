@@ -187,7 +187,7 @@ document.head.appendChild(st);
 const path=j=>j.p.join(' › ')+(j.p2?' + '+j.p2.join(' + '):'');
 const tag=u=>u.own?'<span class="ncstag">휴롬 고유</span>':'';
 const ntag=j=>j.chk?'<span class="ncstag q">확인 필요</span>':j.near?'<span class="ncstag q" title="NCS에 꼭 맞는 세분류가 없어 가장 가까운 분류를 붙였습니다">가까운 분류</span>':'';
-const VID={"all": 1, "jt": 2, "po": 3, "me": 4, "gs": 5, "gm": 6};
+const VID={"all": 1, "jt": 2, "po": 3, "me": 4, "gs": 5, "gm": 6, "plan": 7, "fin": 8, "hr": 9, "ga": 10, "law": 11, "ip": 12, "esg": 13, "scm": 14, "buy": 15, "mk": 16, "pf": 17, "cd": 18, "ds": 19, "os": 20, "mc": 21, "pm": 22, "pd": 23, "fn": 24, "rd": 25, "ec": 26, "rp": 27, "mf": 28, "qc": 29, "qa": 30, "cs": 31, "as": 32, "op": 33, "fb": 34, "fc": 35, "it": 36, "ax": 37, "sub": 38, "tr": 39, "lsm": 40};
 const vbar=(n,t,d)=>`<a class="ncsv" href="#job/${n}"><img src="v/job/${String(n).padStart(2,'0')}/thumb.jpg" alt=""><span><b>${e(t)}</b><small>${e(d)}</small></span><i aria-hidden="true">▶</i></a>`;
 function groups(q){q=(q||'').trim().toLowerCase();const o=S();let n=0;
  const h=G.map(g=>{const js=g[1].filter(j=>!q||(j.n+' '+g[0]+' '+path(j)+' '+j.u.map(u=>u.n).join(' ')).toLowerCase().includes(q));n+=js.length;
