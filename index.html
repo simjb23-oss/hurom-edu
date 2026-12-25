@@ -429,7 +429,7 @@ function room(sid,n){
   let last=0;v.ontimeupdate=()=>{if(Math.abs(v.currentTime-last)>4){last=v.currentTime;P[k].t=last;save()}if(v.duration&&v.currentTime/v.duration>.9&&!P[k].done)mark()};
   v.onended=()=>{mark();if(nx){toast('3초 뒤 다음 강의로 넘어가요');setTimeout(()=>{if(location.hash=='#'+k)location.hash=key(s,nx.n)},3000)}};
   document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.sp;localStorage.edu_sp=b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x==b))})}
- else mark();
+ else if(it.od)$('.odv').onclick=mark;else mark();
  document.querySelector('.pl [aria-current]')?.scrollIntoView({block:'center'});
 }
 
